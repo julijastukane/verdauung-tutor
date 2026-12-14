@@ -143,6 +143,8 @@ textarea:focus { border-color: var(--accent); }
 :root[lang="ru"] .tutor .model.mine::before { content: "Твой ответ"; }
 #langpick { position: fixed; top: 12px; right: 16px; z-index: 50; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
 #langpick button { padding: 6px 12px; font-size: 0.85rem; }
+.hilfsbild { margin: 0; padding: 12px; border: 1px dashed var(--line); border-radius: 8px; background: var(--bg); }
+.hilfsbild figcaption { text-align: center; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 8px; }
 .model { white-space: pre-line; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
 .thinking { color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem; }
 .notice { font-size: 0.85rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 0; }
@@ -1914,7 +1916,7 @@ var SUBJECTS = [
   { id: "bio", name: "Biologie", hash: "biologie", eyebrow: "Biologie · Ernährung und Verdauung", groups: GROUPS_BIO, key: function (q) { return String(q.n); } },
   { id: "fin", name: "Finanzen", hash: "finanzen", eyebrow: "Finanzen · Rechnungswesen Prüfung 2 · Kapitel 8–9", groups: GROUPS_FIN, key: function (q) { return "f" + q.n; } }
 ];
-SUBJECTS.forEach(function (sj) { sj.groups.forEach(function (g) { g.qs.forEach(function (q) { q.k = sj.key(q); q.sj = sj.id; }); }); });
+SUBJECTS.forEach(function (sj) { sj.groups.forEach(function (g) { g.qs.forEach(function (q) { q.k = sj.key(q); q.sj = sj.id; q.g = g.id; }); }); });
 var CONV = [
   { id: "c1", q: "Rabatt: Er wird schon auf der Rechnung abgezogen und nicht separat gebucht. Gebucht wird nur der Rechnungsbetrag nach Rabatt." },
   { id: "c2", q: "Skonto wird auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendung berechnet." },
@@ -2329,6 +2331,15 @@ function renderQuestion() {
 
   var card = el("section", "qcard");
   card.append(el("p", "qtext", q.q));
+  if (q.n % 3 === 0) {
+    var dh = DIAG.html(q);
+    if (dh) {
+      var fig = document.createElement("figure"); fig.className = "hilfsbild"; fig.setAttribute("aria-label", "Hilfsbild");
+      fig.innerHTML = dh;
+      var cap = document.createElement("figcaption"); cap.textContent = "Hilfsbild (Schema)";
+      fig.append(cap); card.append(fig);
+    }
+  }
   var work = el("div"); work.style.display = "grid"; work.style.gap = "12px";
   card.append(work);
   app.append(card);
@@ -2592,7 +2603,7 @@ var RU = {
   "Zu viele Anfragen oder dein Nutzungslimit ist erreicht. Du bewertest dich selbst; versuche den Tutor später wieder.": "Слишком много запросов или достигнут лимит. Оцени себя сам; попробуй тьютора позже.",
   "Bitte melde dich neu an. Du bewertest dich selbst.": "Пожалуйста, войди заново. Оцени себя сам.",
   "Der Tutor hat gerade nicht geantwortet. Du bewertest dich selbst.": "Тьютор сейчас не ответил. Оцени себя сам.",
-  "Zu den Gruppen": "К группам",
+  "Zu den Gruppen": "К группам", "Hilfsbild (Schema)": "Пояснительная схема",
   "Punkte: vollständig = 1, teilweise = 0,5, offen = 0. Gespeichert nur in diesem Browser.": "Баллы: полностью = 1, частично = 0,5, открыто = 0. Хранится только в этом браузере.",
   "Zuerst: Stimmen diese Regeln mit deinem Lehrbuch überein?": "Сначала: совпадают ли эти правила с твоим учебником?",
   "Die Aufgaben in Finanzen folgen diesen Regeln. Antworte bei jeder Regel mit Ja oder Nein. Erst wenn alle Regeln mit Ja bestätigt sind, kannst du die Tests starten.": "Задания по финансам следуют этим правилам. Ответь на каждое правило «Да» или «Нет». Тесты можно начать только после того, как все правила подтверждены ответом «Да».",
@@ -2688,6 +2699,194 @@ function setLang(l) {
     box.append(b);
   });
   document.body.append(box);
+})();
+
+/* ---------- Hilfsbilder (Schemata, jede 3. Frage) ---------- */
+var DIAG = (function () {
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function svg(w, h, inner) {
+    return '<svg viewBox="0 0 ' + w + " " + h + '" width="100%" style="max-width:' + w + 'px;display:block;margin:0 auto;font:13px var(--font-body);color:var(--muted)" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>' + inner + "</svg>";
+  }
+  function tx(x, y, t, o) {
+    o = o || {};
+    var lines = String(t).split("\n"), s = "";
+    lines.forEach(function (l, i) {
+      s += '<text x="' + x + '" y="' + (y + i * 16) + '" text-anchor="' + (o.a || "middle") + '" fill="' + (o.c || "var(--ink)") + '"' + (o.b ? ' font-weight="700"' : "") + (o.s ? ' font-size="' + o.s + '"' : "") + ">" + esc(l) + "</text>";
+    });
+    return s;
+  }
+  function box(x, y, w, h, t, o) {
+    o = o || {};
+    var n = String(t).split("\n").length;
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + (o.f || "var(--surface)") + '" stroke="' + (o.k || "var(--line)") + '" stroke-width="' + (o.k ? 2 : 1.2) + '"/>' +
+      tx(x + w / 2, y + h / 2 - (n - 1) * 8 + 4.5, t, { b: o.b, c: o.c, s: o.s });
+  }
+  function arrow(x1, y1, x2, y2, lab) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)"/>' +
+      (lab ? tx((x1 + x2) / 2, (y1 + y2) / 2 - 6, lab, { s: 11, c: "var(--muted)" }) : "");
+  }
+  function lines(t) { return String(t).split("\n").length; }
+  function tk(x, y, w, title, soll, haben, hl) {
+    var rows = Math.max(soll.length, haben.length), hs = [], tot = 0, i;
+    for (i = 0; i < rows; i++) { var h0 = Math.max(lines(soll[i] || ""), lines(haben[i] || "")) * 15 + 10; hs.push(h0); tot += h0; }
+    var h = 52 + tot;
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="' + (hl ? "var(--accent-soft)" : "var(--surface)") + '" stroke="' + (hl ? "var(--accent)" : "var(--line)") + '" stroke-width="' + (hl ? 2 : 1.2) + '"/>';
+    s += tx(x + w / 2, y + 20, title, { b: 1 });
+    s += '<line x1="' + x + '" y1="' + (y + 30) + '" x2="' + (x + w) + '" y2="' + (y + 30) + '" stroke="var(--ink)"/><line x1="' + (x + w / 2) + '" y1="' + (y + 30) + '" x2="' + (x + w / 2) + '" y2="' + (y + h - 6) + '" stroke="var(--ink)"/>';
+    s += tx(x + 6, y + 44, "Soll", { a: "start", s: 10, c: "var(--muted)" }) + tx(x + w - 6, y + 44, "Haben", { a: "end", s: 10, c: "var(--muted)" });
+    var yy = y + 62;
+    for (i = 0; i < rows; i++) { s += tx(x + 8, yy, soll[i] || "", { a: "start", s: 11.5 }) + tx(x + w / 2 + 8, yy, haben[i] || "", { a: "start", s: 11.5 }); yy += hs[i]; }
+    return s;
+  }
+  function row(x, y, w, cells, o) { // table row of equal cells
+    var cw = w / cells.length, s = "";
+    cells.forEach(function (c, i) { s += box(x + i * cw, y, cw - 4, o && o.h || 40, c, o); });
+    return s;
+  }
+  var D = {};
+  D.t = function () {
+    return svg(700, 215, tk(10, 8, 330, "FLL (Aktivkonto)", ["Anfangsbestand", "+ Zunahme\n(Verkauf auf Rechnung)"], ["− Abnahme\n(Zahlung,\nRücksendung, Skonto)", "Saldo = Schlussbestand"]) +
+      tk(360, 8, 330, "VLL (Passivkonto)", ["− Abnahme\n(Zahlung,\nRücksendung, Skonto)", "Saldo = Schlussbestand"], ["Anfangsbestand", "+ Zunahme\n(Einkauf auf Rechnung)"]) +
+      tx(350, 205, "Schlusssaldo kommt in die Schlussbilanz (FLL: Aktiven, VLL: Passiven)", { s: 12 }));
+  };
+  D.b = function () {
+    var s = tx(120, 18, "Geschäftsfall", { b: 1, s: 12 }) + tx(400, 18, "Soll", { b: 1, s: 12 }) + tx(580, 18, "Haben", { b: 1, s: 12 });
+    [["Einkauf von Waren auf Rechnung", "Warenaufwand", "VLL"], ["Verkauf von Waren auf Rechnung", "FLL", "Warenerlöse"], ["Dienstleistung bezogen, nicht bezahlt", "Aufwandkonto", "VLL"], ["Dienstleistung erbracht, nicht bezahlt", "FLL", "Dienstleistungserlöse"], ["Kauf einer Sachanlage auf Rechnung", "Sachanlage (Aktivkonto)", "VLL"], ["Kunde bezahlt", "Bank / Post / Kasse", "FLL"], ["Zahlung an Lieferanten", "VLL", "Bank / Post / Kasse"]].forEach(function (r, i) {
+      var y = 28 + i * 40;
+      s += box(10, y, 250, 34, r[0], { s: 12 }) + box(300, y, 200, 34, r[1], { f: "var(--ok-soft)" }) + box(520, y, 170, 34, r[2], { f: "var(--bad-soft)" });
+    });
+    return svg(700, 312, s);
+  };
+  D.z = function () {
+    var s = '<line x1="40" y1="70" x2="660" y2="70" stroke="var(--ink)" stroke-width="2"/>';
+    [[110, "Rechnung"], [350, "Lieferung"], [590, "Zahlung"]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="70" r="9" fill="var(--accent)"/>' + tx(p[0], 50, p[1], { b: 1 }); });
+    s += box(15, 100, 190, 70, "Rabatt\nschon auf der Rechnung\nabgezogen, nicht gebucht", { f: "var(--mid-soft)", s: 12 });
+    s += box(255, 100, 190, 70, "Rücksendung\nfehlerhafte Ware geht\nzurück, Rechnung sinkt", { f: "var(--bad-soft)" });
+    s += box(495, 100, 190, 70, "Skonto\nnur bei Zahlung\ninnerhalb der Frist", { f: "var(--ok-soft)" });
+    s += tx(350, 200, "Skonto-Basis = Rechnungsbetrag nach Rabatt und Rücksendung", { s: 12 });
+    return svg(700, 215, s);
+  };
+  D.w = function (hl) {
+    return svg(700, 290, tk(10, 8, 330, "Warenaufwand", ["Einkäufe (nach Rabatt)", "Bezugskosten", "Bestandesabnahme", ""], ["Rücksendungen\nan Lieferanten", "Skonti", "Bestandeszunahme", "Saldo = EW\nverkaufte Waren"], hl === "e") +
+      tk(360, 8, 330, "Warenerlöse", ["Rücksendungen\nvon Kunden", "Skonti", "Versandkosten", "Saldo =\nNettoerlös"], ["Verkäufe\n(nach Rabatt)", "", "", ""], hl === "v") +
+      tx(350, 275, "Warenvorrat bleibt während des Jahres unverändert (ruhendes Konto)", { s: 12 }));
+  };
+  D.o = function () {
+    var s = tx(350, 18, "Offener Betrag", { b: 1 });
+    s += box(10, 30, 130, 50, "Rechnungsbetrag", { f: "var(--surface)" }) + tx(155, 60, "−", { b: 1, s: 20 }) + box(170, 30, 130, 50, "Rücksendungen", { f: "var(--bad-soft)" }) + tx(315, 60, "−", { b: 1, s: 20 }) + box(330, 30, 130, 50, "bisherige\nZahlungen", { f: "var(--bad-soft)" }) + tx(475, 60, "=", { b: 1, s: 20 }) + box(490, 30, 200, 50, "offener Betrag", { k: "var(--accent)", b: 1 });
+    s += tx(350, 118, "Zahlung mit Skonto", { b: 1 });
+    s += box(10, 130, 150, 50, "Rechnungsbetrag\nnach Rücksendung", {}) + tx(175, 160, "−", { b: 1, s: 20 }) + box(190, 130, 140, 50, "Skonto\n(% vom Rest)", { f: "var(--bad-soft)" }) + tx(345, 160, "=", { b: 1, s: 20 }) + box(360, 130, 160, 50, "Überweisung", { k: "var(--accent)", b: 1 });
+    s += tx(350, 215, "FLL / VLL nehmen um den ganzen Rechnungsbetrag ab (Zahlung + Skonto)", { s: 12 });
+    return svg(700, 230, s);
+  };
+  D.k = function () {
+    var s = tx(170, 18, "Einkaufskalkulation", { b: 1 }) + tx(520, 18, "Verkaufskalkulation", { b: 1 });
+    var E = [["BKAP (Listenpreis)", ""], ["− Rabatt", "m"], ["= NKAP (Rechnung)", ""], ["− Skonto", "m"], ["= NBAP", ""], ["+ Bezugskosten", "p"], ["= EST (Einstandspreis)", "r"]];
+    var V = [["BKVP (Listenpreis)", ""], ["− Rabatt", "m"], ["= NKVP (Rechnung)", ""], ["− Skonto", "m"], ["= NBVP", ""], ["− Versandkosten", "m"], ["= NE (Nettoerlös)", "r"]];
+    function col(x, L) { var o = ""; L.forEach(function (r, i) { var f = r[1] === "m" ? "var(--bad-soft)" : r[1] === "p" ? "var(--ok-soft)" : "var(--surface)"; o += box(x, 28 + i * 38, 320, 32, r[0], { f: f, k: r[1] === "r" ? "var(--accent)" : null, b: r[1] === "r" }); }); return o; }
+    s += col(10, E) + col(360, V);
+    return svg(700, 300, s);
+  };
+  D.v = function () {
+    var s = box(260, 8, 180, 50, "Warenvorrat\n(Bilanz, Aktiven)", { k: "var(--accent)", b: 1 });
+    s += tx(350, 78, "während des Jahres: keine Buchung (ruhendes Konto)", { s: 12 });
+    s += box(10, 110, 180, 50, "Einkauf, Bezugskosten,\nRücksendung, Skonto", {}) + arrow(190, 135, 250, 135) + box(260, 110, 180, 50, "Warenaufwand", { f: "var(--bad-soft)", b: 1 });
+    s += box(10, 175, 180, 50, "Verkauf, Versandkosten,\nRücksendung, Skonto", {}) + arrow(190, 200, 250, 200) + box(260, 175, 180, 50, "Warenerlöse", { f: "var(--ok-soft)", b: 1 });
+    s += box(460, 110, 230, 115, "Jahresende\nInventur → Schlussbestand\nBestandesänderung =\nSchlussbestand − Anfangsbestand", { f: "var(--mid-soft)", s: 12 });
+    return svg(700, 240, s);
+  };
+  D.h = function () {
+    var s = tx(350, 18, "Bestandesänderung = Schlussbestand − Anfangsbestand", { b: 1 });
+    s += box(10, 36, 330, 100, "Schlussbestand > Anfangsbestand\nBestandeszunahme\nWarenvorrat / Warenaufwand\n(Aufwand sinkt, Gewinn steigt)", { f: "var(--ok-soft)" });
+    s += box(360, 36, 330, 100, "Schlussbestand < Anfangsbestand\nBestandesabnahme\nWarenaufwand / Warenvorrat\n(Aufwand steigt, Gewinn sinkt)", { f: "var(--bad-soft)" });
+    s += box(10, 150, 680, 50, "Einstandswert verkaufte Waren = Anfangsbestand + Einstandswert eingekaufte Waren − Schlussbestand", { k: "var(--accent)" });
+    return svg(700, 215, s);
+  };
+  D.g = function () {
+    var s = box(10, 8, 200, 44, "Nettoerlös", {}) + tx(222, 36, "−", { b: 1, s: 20 }) + box(236, 8, 230, 44, "Einstandswert verkaufte Waren", { f: "var(--bad-soft)" }) + tx(478, 36, "=", { b: 1, s: 20 }) + box(492, 8, 198, 44, "Bruttogewinn", { k: "var(--accent)", b: 1 });
+    s += box(10, 70, 330, 50, "BGZ = Bruttogewinn ÷ Einstandswert\n(verkaufte Waren)", {}) + box(360, 70, 330, 50, "BGQ = Bruttogewinn ÷ Nettoerlös", {});
+    s += box(10, 140, 200, 44, "Bruttogewinn", {}) + tx(222, 168, "−", { b: 1, s: 20 }) + box(236, 140, 230, 44, "übriger Aufwand", { f: "var(--bad-soft)" }) + tx(478, 168, "+", { b: 1, s: 20 }) + box(492, 140, 198, 44, "übriger Ertrag", { f: "var(--ok-soft)" });
+    s += arrow(350, 186, 350, 206) + box(190, 208, 320, 40, "Reingewinn (oder Reinverlust, wenn negativ)", { k: "var(--accent)", b: 1 });
+    return svg(700, 262, s);
+  };
+  D.j = function () {
+    var s = tx(120, 18, "Kontoart", { b: 1, s: 12 }) + tx(340, 18, "Zunahme", { b: 1, s: 12 }) + tx(560, 18, "Abnahme", { b: 1, s: 12 });
+    [["Aktivkonto (Vermögen)", "Soll", "Haben"], ["Passivkonto (Kapital, Schulden)", "Haben", "Soll"], ["Aufwandkonto", "Soll", "Haben"], ["Ertragskonto", "Haben", "Soll"]].forEach(function (r, i) {
+      var y = 28 + i * 46;
+      s += box(10, y, 220, 38, r[0], { s: 12 }) + box(250, y, 180, 38, r[1], { f: r[1] === "Soll" ? "var(--ok-soft)" : "var(--bad-soft)" }) + box(450, y, 180, 38, r[2], { f: r[2] === "Soll" ? "var(--ok-soft)" : "var(--bad-soft)" });
+    });
+    s += tx(350, 226, "Aktiv- und Aufwandkonten: Soll links  ·  Passiv- und Ertragskonten: Haben rechts", { s: 12 });
+    return svg(700, 240, s);
+  };
+  /* Biologie */
+  D.b1 = function () {
+    var s = box(10, 40, 140, 70, "Nahrung\nKohlenhydrate,\nFette, Proteine", {}) + arrow(150, 75, 183, 75) + box(188, 40, 140, 70, "Verdauung\nZerlegung in\nBausteine", { f: "var(--mid-soft)" }) + arrow(328, 75, 361, 75) + box(366, 40, 140, 70, "Zellen\nEnergiegewinnung\n(Zellatmung)", { f: "var(--ok-soft)" }) + arrow(506, 75, 534, 75) + box(539, 40, 151, 70, "Energie für\nWärme, Bewegung,\nWachstum", { k: "var(--accent)", s: 12 });
+    return svg(700, 135, s + tx(350, 130, "Schema: Vom Nährstoff zur Energie", { s: 12 }));
+  };
+  D.b2 = function () {
+    var s = tx(350, 18, "Nahrungsbestandteile", { b: 1 });
+    ["Kohlenhydrate", "Fette", "Proteine\n(Eiweisse)"].forEach(function (t, i) { s += box(10 + i * 232, 30, 222, 44, t, { f: "var(--accent-soft)", b: 1 }); });
+    ["Vitamine", "Mineralstoffe", "Wasser", "Ballaststoffe"].forEach(function (t, i) { s += box(10 + i * 174, 94, 166, 44, t, {}); });
+    return svg(700, 155, s);
+  };
+  D.b3 = function () {
+    var s = tx(120, 14, "Verdauungskanal", { b: 1 }) + tx(560, 14, "Anhangsdrüsen", { b: 1 });
+    ["Mundhöhle", "Speiseröhre", "Magen", "Dünndarm", "Dickdarm", "Enddarm / After"].forEach(function (t, i) { s += box(40, 24 + i * 50, 160, 36, t, { f: "var(--surface)", b: 1 }); if (i < 5) s += arrow(120, 60 + i * 50, 120, 74 + i * 50); });
+    s += box(480, 24, 160, 36, "Speicheldrüsen", { f: "var(--accent-soft)" }) + arrow(480, 42, 202, 42);
+    s += box(480, 124, 160, 36, "Bauchspeicheldrüse", { f: "var(--accent-soft)" }) + arrow(480, 142, 202, 174);
+    s += box(480, 174, 160, 36, "Leber → Gallenblase", { f: "var(--accent-soft)" }) + arrow(480, 192, 202, 184);
+    s += tx(350, 330, "Schema: Reihenfolge der Verdauungsorgane und ihre Drüsen", { s: 12 });
+    return svg(700, 345, s);
+  };
+  D.b4 = function () {
+    var s = box(10, 30, 120, 50, "Mundhöhle\nBissen", {}) + arrow(130, 55, 165, 55) + box(170, 30, 120, 50, "Rachen\nKehldeckel\nverschliesst Luftröhre", { f: "var(--mid-soft)", s: 11 }) + arrow(290, 55, 325, 55) + box(330, 30, 160, 50, "Speiseröhre\nPeristaltik", { f: "var(--accent-soft)" }) + arrow(490, 55, 525, 55) + box(530, 30, 160, 50, "Magen", {});
+    s += tx(350, 110, "Peristaltik: Muskelwellen schieben den Speisebrei in eine Richtung", { s: 12 });
+    return svg(700, 125, s);
+  };
+  D.b5 = function () {
+    var s = box(10, 10, 190, 60, "Magen\nMagensaft: Salzsäure,\nPepsin", { f: "var(--mid-soft)" }) + box(10, 85, 190, 60, "Bauchspeicheldrüse\nBauchspeichelsaft:\nVerdauungsenzyme", { f: "var(--mid-soft)" }) + box(10, 160, 190, 60, "Leber\nbildet Galle", { f: "var(--mid-soft)" }) + box(240, 160, 140, 60, "Gallenblase\nspeichert Galle", {}) + arrow(200, 190, 235, 190);
+    s += box(500, 75, 190, 80, "Zwölffingerdarm\n(Dünndarm)", { k: "var(--accent)", b: 1 }) + arrow(200, 115, 495, 115) + arrow(380, 190, 540, 160) + arrow(200, 40, 495, 90);
+    return svg(700, 235, s);
+  };
+  D.b6 = function () {
+    var s = tx(350, 18, "Enzym (Schlüssel-Schloss)", { b: 1 });
+    s += box(10, 30, 110, 50, "Substrat", {}) + tx(135, 60, "+", { b: 1, s: 20 }) + box(150, 30, 110, 50, "Enzym", { f: "var(--accent-soft)" }) + arrow(270, 55, 310, 55) + box(315, 30, 150, 50, "Enzym-Substrat-\nKomplex", { f: "var(--mid-soft)" }) + arrow(470, 55, 510, 55) + box(515, 30, 175, 50, "Produkte + unverändertes\nEnzym", { f: "var(--ok-soft)" });
+    s += tx(350, 120, "Emulgierung durch Galle", { b: 1 });
+    s += box(10, 132, 200, 50, "grosser Fetttropfen", {}) + arrow(210, 157, 260, 157, "Galle") + box(265, 132, 200, 50, "viele feine Tröpfchen", { f: "var(--accent-soft)" }) + arrow(465, 157, 505, 157) + box(510, 132, 180, 50, "grössere Oberfläche\nfür Lipase", { f: "var(--ok-soft)" });
+    return svg(700, 200, s);
+  };
+  D.b7 = function () {
+    var s = box(10, 10, 330, 60, "Dünndarm\nFalten, Zotten, Mikrozotten:\ngrosse Oberfläche für die Resorption", { f: "var(--accent-soft)" }) + box(10, 90, 160, 60, "Zucker,\nAminosäuren,\nWasser → Blut", {}) + box(180, 90, 160, 60, "Fette (Fettsäuren,\nGlycerin)\n→ Lymphe", {});
+    s += box(370, 10, 320, 60, "Dickdarm\nWasser wird zurückgenommen,\nKot wird eingedickt", { f: "var(--mid-soft)" });
+    s += arrow(175, 70, 90, 88) + arrow(175, 70, 260, 88);
+    return svg(700, 165, s);
+  };
+  D.b8 = function () {
+    var s = tx(350, 16, "Regelkreis Blutglukose", { b: 1 });
+    s += box(10, 28, 150, 50, "Blutglukose\nzu hoch", { f: "var(--bad-soft)" }) + arrow(160, 53, 200, 53) + box(205, 28, 150, 50, "Bauchspeicheldrüse\nbildet Insulin", { f: "var(--accent-soft)" }) + arrow(355, 53, 395, 53) + box(400, 28, 290, 50, "Zellen nehmen Glukose auf,\nLeber speichert Glykogen", { f: "var(--ok-soft)" });
+    s += box(10, 108, 150, 50, "Blutglukose\nzu tief", { f: "var(--bad-soft)" }) + arrow(160, 133, 200, 133) + box(205, 108, 150, 50, "Bauchspeicheldrüse\nbildet Glukagon", { f: "var(--accent-soft)" }) + arrow(355, 133, 395, 133) + box(400, 108, 290, 50, "Leber baut Glykogen ab\nund gibt Glukose ans Blut ab", { f: "var(--ok-soft)" });
+    s += tx(350, 188, "Ergebnis: Blutglukose sinkt (oben) bzw. steigt (unten) zurück zum Normalbereich", { s: 12 });
+    return svg(700, 200, s);
+  };
+  D.b9 = function () {
+    var s = tx(120, 18, "", {}) + tx(340, 18, "Typ 1", { b: 1 }) + tx(560, 18, "Typ 2", { b: 1 });
+    [["Insulin", "kein oder fast\nkein Insulin", "Zellen reagieren\nschlechter auf Insulin"], ["Gemeinsam", "Blutglukose bleibt zu hoch,\nZellen nehmen zu wenig Glukose auf", "Blutglukose bleibt zu hoch,\nZellen nehmen zu wenig Glukose auf"]].forEach(function (r, i) {
+      var y = 28 + i * 66;
+      s += box(10, y, 160, 58, r[0], { b: 1 }) + box(190, y, 240, 58, r[1], { f: "var(--accent-soft)" }) + box(440, y, 250, 58, r[2], { f: "var(--mid-soft)" });
+    });
+    return svg(700, 165, s);
+  };
+  var BIO = { g1: "b1", g2: "b2", g3: "b3", g4: "b4", g5: "b5", g6: "b6", g7: "b7", g8: "b8", g9: "b9" };
+  var FIN = { f1: "t", f2: "b", f3: "z", f4: "w", f5: "o", f6: "w:e", f7: "w:v", f8: "k", f9: "v", f10: "h", f11: "g", f12: "j" };
+  return {
+    html: function (q) {
+      var m = (q.sj === "fin" ? FIN : BIO)[q.g];
+      if (!m) return "";
+      var p = m.split(":"); return D[p[0]](p[1]);
+    },
+    all: D
+  };
 })();
 
 window.addEventListener("hashchange", function () {
