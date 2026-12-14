@@ -1893,6 +1893,56 @@ var SUBJECTS = [
   { id: "fin", name: "Finanzen", hash: "finanzen", eyebrow: "Finanzen · Rechnungswesen Prüfung 2 · Kapitel 8–9", groups: GROUPS_FIN, key: function (q) { return "f" + q.n; } }
 ];
 SUBJECTS.forEach(function (sj) { sj.groups.forEach(function (g) { g.qs.forEach(function (q) { q.k = sj.key(q); q.sj = sj.id; }); }); });
+var CONV = [
+  { id: "c1", q: "Rabatt: Er wird schon auf der Rechnung abgezogen und nicht separat gebucht. Gebucht wird nur der Rechnungsbetrag nach Rabatt." },
+  { id: "c2", q: "Skonto wird auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendung berechnet." },
+  { id: "c3", q: "Käufer: Bezugskosten (z. B. Fracht) werden im Soll von Warenaufwand gebucht." },
+  { id: "c4", q: "Käufer: Rücksendung an den Lieferanten = VLL / Warenaufwand. Skonto = VLL / Warenaufwand (Haben-Seite von Warenaufwand)." },
+  { id: "c5", q: "Verkäufer: Rücksendung vom Kunden = Warenerlöse / FLL. Skonto = Warenerlöse / FLL (Soll-Seite von Warenerlöse)." },
+  { id: "c6", q: "Verkäufer: Versandkosten, die er trägt, werden im Soll von Warenerlöse gebucht und mindern den Erlös." },
+  { id: "c7", q: "Warenvorrat ist ein ruhendes Konto. Einkäufe laufen über Warenaufwand, Verkäufe über Warenerlöse. Der Bestand wird erst am Jahresende angepasst." },
+  { id: "c8", q: "Bestandeszunahme = Warenvorrat / Warenaufwand. Bestandesabnahme = Warenaufwand / Warenvorrat." },
+  { id: "c9", q: "Kalkulation: BKAP − Rabatt = NKAP; NKAP − Skonto = NBAP; NBAP + Bezugskosten = EST. BKVP − Rabatt = NKVP; NKVP − Skonto = NBVP; NBVP − Versandkosten = NE." },
+  { id: "c10", q: "Einstandswert der verkauften Waren = Anfangsbestand + Einkäufe (inkl. Bezugskosten, abzüglich Rücksendungen und Skonti) − Schlussbestand. BGZ = Bruttogewinn ÷ Einstandswert, BGQ = Bruttogewinn ÷ Nettoerlös." }
+];
+var CONV_KEY = "pruefungs-tutor-conv-v1";
+var convAns = {};
+try { convAns = JSON.parse(localStorage.getItem(CONV_KEY) || "{}") || {}; } catch (e) { convAns = {}; }
+function convSave() { try { localStorage.setItem(CONV_KEY, JSON.stringify(convAns)); } catch (e) {} }
+function convStatus() {
+  var no = 0, yes = 0;
+  CONV.forEach(function (c) { if (convAns[c.id] === "no") no++; else if (convAns[c.id] === "yes") yes++; });
+  return no ? "blocked" : (yes === CONV.length ? "ok" : "open");
+}
+function gateOpen(sj) { return sj.id !== "fin" || convStatus() === "ok"; }
+function renderConvGate(container) {
+  var st = convStatus();
+  var box = el("section", "notice"); box.style.cssText = "display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:8px";
+  box.append(el("h2", null, "Zuerst: Stimmen diese Regeln mit deinem Lehrbuch überein?"));
+  box.append(el("p", "lead", "Die Aufgaben in Finanzen folgen diesen Regeln. Antworte bei jeder Regel mit Ja oder Nein. Erst wenn alle Regeln mit Ja bestätigt sind, kannst du die Tests starten."));
+  var ol = el("ol"); ol.style.cssText = "list-style:none;margin:0;padding:0;display:grid;gap:12px";
+  CONV.forEach(function (c, i) {
+    var li = el("li"); li.style.cssText = "display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px";
+    li.append(el("div", null, (i + 1) + ". " + c.q));
+    var row = el("div", "row");
+    [["yes", "Ja, stimmt"], ["no", "Nein, stimmt nicht"]].forEach(function (p) {
+      var b = el("button", "btn" + (convAns[c.id] === p[0] ? " primary" : ""), p[1]);
+      b.type = "button"; b.setAttribute("aria-pressed", convAns[c.id] === p[0] ? "true" : "false");
+      b.onclick = function () { convAns[c.id] = p[0]; convSave(); renderHome(); };
+      row.append(b);
+    });
+    li.append(row); ol.append(li);
+  });
+  box.append(ol);
+  if (st === "blocked") {
+    var bad = CONV.filter(function (c) { return convAns[c.id] === "no"; }).map(function (c) { return CONV.indexOf(c) + 1; }).join(", ");
+    var p = el("p", null, "Finanzen ist gesperrt: Regel " + bad + " stimmt nicht mit deinem Lehrbuch überein. Die Fragen dürfen so nicht abgeschlossen werden. Gib diese Rückmeldung an Claude weiter, damit die Aufgaben korrigiert werden. Ändere die Antwort danach auf Ja.");
+    p.style.cssText = "color:var(--bad);font-weight:600"; box.append(p);
+  } else if (st === "open") {
+    box.append(el("p", "hint", "Noch nicht alle Regeln beantwortet. Die Tests sind bis dahin gesperrt."));
+  }
+  container.append(box);
+}
 var SUBJ_KEY = "pruefungs-tutor-subject-v1";
 var subject = SUBJECTS[0];
 (function pickSubject() {
@@ -1972,6 +2022,7 @@ function renderHome() {
     app.append(el("p", "notice", "Der Tutor-Check ist in dieser Ansicht nicht verfügbar. Du siehst nach jeder Antwort die Musterantwort und bewertest dich selbst. Multiple-Choice-Fragen werden weiterhin automatisch ausgewertet."));
   }
 
+  if (!gateOpen(subject)) { renderConvGate(app); }
   var list = el("ol", "groups");
   GROUPS.forEach(function (g, gi) {
     var c = counts(g), n = g.qs.length;
@@ -1994,9 +2045,15 @@ function renderHome() {
     li.append(act);
     list.append(li);
   });
-  app.append(list);
+  if (gateOpen(subject)) app.append(list);
+  else if (convStatus() === "ok") app.append(list);
 
   var foot = el("div", "row");
+  if (subject.id === "fin" && convStatus() === "ok") {
+    var rc = el("button", "btn ghost", "Regeln erneut prüfen");
+    rc.onclick = function () { convAns = {}; convSave(); renderHome(); };
+    foot.append(rc);
+  }
   var reset = el("button", "btn ghost", "Fortschritt zurücksetzen");
   var armed = false;
   reset.onclick = function () {
@@ -2029,7 +2086,7 @@ function fmtDate(iso) {
 }
 function fmtPts(x) { return String(x).replace(".", ","); }
 
-function startSession(g, onlyOpen) { renderName(g, onlyOpen); }
+function startSession(g, onlyOpen) { if (!gateOpen(subject)) { renderHome(); return; } renderName(g, onlyOpen); }
 
 /* Namensabfrage zu Beginn jedes Tests */
 function renderName(g, onlyOpen) {
