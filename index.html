@@ -2148,7 +2148,7 @@ function fillActivity(box) {
     rows.sort(function (a, b) { return a.at < b.at ? 1 : -1; });
   }
   box.append(el("p", "hint", shared
-    ? "Alle Nutzer, live. Sichtbar nur für dich als Besitzerin."
+    ? "Alle Nutzer, live."
     : (activityErr ? "Die gemeinsame Aktivität ist für dich nicht sichtbar. Hier siehst du nur diesen Browser." : "Nur dieser Browser. Die Aktivität aller Nutzer erscheint in der Claude-Version der Seite.")));
   /* Zuletzt aktiv pro Name */
   var last = {};
