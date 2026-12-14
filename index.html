@@ -2110,13 +2110,22 @@ function startSession(g, onlyOpen) { if (!gateOpen(subject)) { renderHome(); ret
 
 /* ---------- Aktivität (geteilt über die Datenbank, nur in Claude) ---------- */
 var activityDb = null, activityRows = null, activityErr = false;
-function logActivity(ev, extra) {
-  if (!activityDb) return;
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbxqFOMta7bBq4GIoAnqKO8f-GwThARTieHPqUZozBuNTmkXCT5iiZ0C0KCJ3R3auJFz/exec";
+function sendToSheet(rec) {
   try {
-    var rec = { event: ev, name: session ? session.name : "", subject: subject.name, group: session ? session.group.title : "", at: new Date().toISOString() };
-    for (var k in (extra || {})) rec[k] = extra[k];
-    activityDb.collection("activity").add(rec).catch(function () {});
+    var when = new Date(rec.at).toLocaleString("de-CH", { timeZone: "Europe/Zurich", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    var res = (rec.event === "start" || rec.total == null) ? "" : String(rec.points).replace(".", ",") + "/" + rec.total + " (" + rec.percent + " %)";
+    var body = new URLSearchParams({ name: rec.name, event: EVSHEET[rec.event] || rec.event, subject: rec.subject, group: rec.group, time: when, result: res });
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: body, keepalive: true }).catch(function () {});
   } catch (e) {}
+}
+var EVSHEET = { start: "gestartet", finish: "beendet", abort: "abgebrochen" };
+function logActivity(ev, extra) {
+  var rec = { event: ev, name: session ? session.name : "", subject: subject.name, group: session ? session.group.title : "", at: new Date().toISOString() };
+  for (var k in (extra || {})) rec[k] = extra[k];
+  sendToSheet(rec);
+  if (!activityDb) return;
+  try { activityDb.collection("activity").add(rec).catch(function () {}); } catch (e) {}
 }
 (function initActivity() {
   try {
