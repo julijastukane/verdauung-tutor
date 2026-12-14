@@ -2084,6 +2084,8 @@ function renderHome() {
   var left = el("div", "homeleft");
   Array.from(app.children).forEach(function (n) { left.append(n); });
   var aside = el("aside", "homeaside");
+  var act = el("section"); act.id = "activity"; act.style.cssText = "display:grid;gap:8px;margin-bottom:28px";
+  fillActivity(act); aside.append(act);
   renderHistory(aside, true);
   var grid = el("div", "homegrid");
   grid.append(left, aside);
@@ -2104,6 +2106,74 @@ function fmtDate(iso) {
 function fmtPts(x) { return String(x).replace(".", ","); }
 
 function startSession(g, onlyOpen) { if (!gateOpen(subject)) { renderHome(); return; } renderName(g, onlyOpen); }
+
+
+/* ---------- Aktivität (geteilt über die Datenbank, nur in Claude) ---------- */
+var activityDb = null, activityRows = null, activityErr = false;
+function logActivity(ev, extra) {
+  if (!activityDb) return;
+  try {
+    var rec = { event: ev, name: session ? session.name : "", subject: subject.name, group: session ? session.group.title : "", at: new Date().toISOString() };
+    for (var k in (extra || {})) rec[k] = extra[k];
+    activityDb.collection("activity").add(rec).catch(function () {});
+  } catch (e) {}
+}
+(function initActivity() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    window.claude.use("db").then(function (db) {
+      if (!db) return;
+      activityDb = db;
+      db.collection("activity").orderBy("at", "desc").limit(200).onSnapshot(function (snap) {
+        activityRows = snap.docs.map(function (d) { return d.data(); }); activityErr = false; refreshActivity();
+      }, function () { activityErr = true; refreshActivity(); });
+    }).catch(function () {});
+  } catch (e) {}
+})();
+var EVLABEL = { start: "hat Test gestartet", finish: "hat Test beendet", abort: "hat Test abgebrochen" };
+function refreshActivity() {
+  var box = document.getElementById("activity");
+  if (box) fillActivity(box);
+}
+function fillActivity(box) {
+  box.textContent = "";
+  box.append(el("h2", null, "Aktivität"));
+  var rows = activityRows, shared = !!rows;
+  if (!rows) {
+    rows = [];
+    history_.forEach(function (h) {
+      rows.push({ event: "start", name: h.name, subject: h.subject || "Biologie", group: h.group, at: h.started || h.date });
+      rows.push({ event: h.done === false ? "abort" : "finish", name: h.name, subject: h.subject || "Biologie", group: h.group, at: h.date, points: h.points, total: h.total, percent: h.percent });
+    });
+    rows.sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+  }
+  box.append(el("p", "hint", shared
+    ? "Alle Nutzer, live. Sichtbar nur für dich als Besitzerin."
+    : (activityErr ? "Die gemeinsame Aktivität ist für dich nicht sichtbar. Hier siehst du nur diesen Browser." : "Nur dieser Browser. Die Aktivität aller Nutzer erscheint in der Claude-Version der Seite.")));
+  /* Zuletzt aktiv pro Name */
+  var last = {};
+  rows.forEach(function (r) { if (r.name && (!last[r.name] || last[r.name].at < r.at)) last[r.name] = r; });
+  var names = Object.keys(last).sort(function (a, b) { return last[a].at < last[b].at ? 1 : -1; });
+  if (!names.length) { box.append(el("p", "hint", "Noch keine Aktivität.")); return; }
+  var t = el("ul"); t.style.cssText = "list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px";
+  names.forEach(function (n) {
+    var li = el("li"); li.style.cssText = "display:flex;justify-content:space-between;gap:12px";
+    var a = el("span", null, n); a.style.fontWeight = "600";
+    li.append(a, el("span", "hint", "zuletzt " + fmtDate(last[n].at)));
+    t.append(li);
+  });
+  box.append(el("h3", null, "Wer war zuletzt aktiv"), t);
+  box.append(el("h3", null, "Letzte Ereignisse"));
+  var ol = el("ol"); ol.style.cssText = "list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-height:320px;overflow:auto";
+  rows.slice(0, 60).forEach(function (r) {
+    var li = el("li"); li.style.cssText = "border-bottom:1px solid var(--line);padding:8px 0;display:grid;gap:2px";
+    var l1 = el("div"); l1.append(el("b", null, r.name || "?"), " " + (EVLABEL[r.event] || r.event));
+    var sc = r.event === "start" || r.total == null ? "" : " · " + fmtPts(r.points) + "/" + r.total + " (" + r.percent + " %)";
+    li.append(l1, el("div", "hint", fmtDate(r.at) + " · " + (r.subject || "") + " · " + (r.group || "") + sc));
+    ol.append(li);
+  });
+  box.append(ol);
+}
 
 /* Namensabfrage zu Beginn jedes Tests */
 function renderName(g, onlyOpen) {
@@ -2131,6 +2201,7 @@ function renderName(g, onlyOpen) {
     try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
     var queue = onlyOpen ? g.qs.filter(function (q) { return progress[q.k] !== "ok"; }) : g.qs.slice();
     session = { group: g, queue: queue, i: 0, results: {}, name: name, started: new Date().toISOString(), saved: false, log: [] };
+    logActivity("start", { total: queue.length });
     renderQuestion();
   });
   app.append(form);
@@ -2151,6 +2222,7 @@ function recordAttempt(done) {
     done: !!done, answered: s.log.length, details: s.log
   });
   saveHistory();
+  logActivity(done ? "finish" : "abort", { points: pts, total: total, percent: total ? Math.round(pts / total * 100) : 0 });
 }
 function leaveSession() { recordAttempt(false); renderHome(); }
 
