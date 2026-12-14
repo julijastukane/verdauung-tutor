@@ -121,6 +121,23 @@ textarea:focus { border-color: var(--accent); }
 .seg button+button { border-left:1px solid var(--line) }
 .seg button[aria-pressed="true"] { background:var(--accent); color:#fff }
 .why { margin-top:10px; border-left:3px solid var(--accent); padding:4px 0 4px 12px }
+.opt.right, .opt.wrong { font-weight: 600; border-width: 2px; }
+.opt.right { color: var(--ok); } .opt.wrong { color: var(--bad); }
+.opt.right::after { content: "  ✓ richtig"; } .opt.wrong::after { content: "  ✗ falsch"; }
+.tutor.ok { border-left: 6px solid var(--ok); } .tutor.mid { border-left: 6px solid var(--mid); } .tutor.bad { border-left: 6px solid var(--bad); }
+.tutor.ok .pill::before { content: "✓ "; } .tutor.bad .pill::before { content: "✗ "; } .tutor.mid .pill::before { content: "~ "; }
+.tutor .pill { font-size: 0.9rem; font-weight: 700; }
+.tutor .good { color: var(--ok); font-weight: 600; }
+.tutor ul.miss li { color: var(--bad); font-weight: 600; }
+.tutor ul.miss li::marker { content: "✗ "; }
+.tutor .model.sol { border: 2px solid var(--ok); background: var(--ok-soft); }
+.tutor .model.sol::before { content: "✓ Richtig"; display: block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--ok); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.tutor .model.mine { border: 2px solid var(--line); }
+.tutor.ok .model.mine { border-color: var(--ok); background: var(--ok-soft); }
+.tutor.mid .model.mine { border-color: var(--mid); background: var(--mid-soft); }
+.tutor.bad .model.mine { border-color: var(--bad); background: var(--bad-soft); }
+.tutor .model.mine::before { content: "Deine Antwort"; display: block; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.tutor.ok .model.mine::before { color: var(--ok); } .tutor.mid .model.mine::before { color: var(--mid); } .tutor.bad .model.mine::before { color: var(--bad); }
 .model { white-space: pre-line; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
 .thinking { color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem; }
 .notice { font-size: 0.85rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; margin: 0; }
@@ -2246,7 +2263,7 @@ function buildMC(q, work, fb) {
   var order = q.mc.o.map(function (t, i) { return { t: t, ok: i === q.mc.c, f: q.mc.f ? q.mc.f[i] : null }; });
   for (var k = order.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)); var tmp = order[k]; order[k] = order[r]; order[r] = tmp; }
   var correctIdx = order.findIndex(function (x) { return x.ok; });
-  var expl = q.a.replace(/^[A-D]\) /, "").replace(/^Richtig: /, "Richtig: ");
+  var expl = q.a.replace(/^[A-D]\) /, "").replace(/^Richtig: /, "");
   q.mc = q.mc; // Auswahl wird bei jedem Anzeigen neu gemischt
   order.map(function (x) { return x.t; }).forEach(function (txt, i) {
     var b = el("button", "opt", letters[i] + ") " + txt);
@@ -2275,7 +2292,7 @@ function buildMC(q, work, fb) {
       box.append(el("p", null, "Richtig ist " + letters[correctIdx] + ")."));
       if (picked >= 0 && order[picked].f) box.append(el("p", null, order[picked].f));
     }
-    box.append(el("div", "model", expl));
+    box.append(el("div", "model sol", expl));
     if (!right && q.why) { var w = el("p", "why"); w.append(el("b", null, "Merke: "), q.why); box.append(w); }
     fb.append(box);
     nextButton(fb);
@@ -2306,7 +2323,7 @@ function buildText(q, work, fb) {
     var box = el("div", "tutor bad");
     box.append(el("div", "pill", "Noch offen"));
     box.append(el("h3", null, "Musterantwort"));
-    box.append(el("div", "model", q.a));
+    box.append(el("div", "model sol", q.a));
     if (q.why) { var w = el("p", "why"); w.append(el("b", null, "Merke: "), q.why); box.append(w); }
     fb.append(box); nextButton(fb);
   };
@@ -2315,7 +2332,7 @@ function buildText(q, work, fb) {
     lock();
     var box = el("div", "tutor");
     box.append(el("h3", null, "Musterantwort"));
-    box.append(el("div", "model", q.a));
+    box.append(el("div", "model sol", q.a));
     if (q.why) { var w = el("p", "why"); w.append(el("b", null, "Merke: "), q.why); box.append(w); }
     box.append(el("h3", null, "Wie gut war deine Antwort?"));
     var r = el("div", "row");
@@ -2365,16 +2382,17 @@ function buildText(q, work, fb) {
       finish(q, v, text);
       var box = el("div", "tutor " + v);
       box.append(el("div", "pill", v === "ok" ? "Vollständig" : v === "mid" ? "Teilweise richtig" : "Noch nicht richtig"));
-      if (res && res.gut) box.append(el("p", null, String(res.gut)));
+      box.append(el("div", "model mine", text));
+      if (res && res.gut) box.append(el("p", "good", "✓ " + String(res.gut)));
       var miss = (res && Array.isArray(res.fehlt)) ? res.fehlt.filter(Boolean) : [];
       if (v !== "ok" && miss.length) {
         box.append(el("h3", null, "Das fehlt noch"));
-        var ul = el("ul"); miss.forEach(function (m) { ul.append(el("li", null, String(m))); });
+        var ul = el("ul", "miss"); miss.forEach(function (m) { ul.append(el("li", null, String(m))); });
         box.append(ul);
       }
       if (v !== "ok") {
         box.append(el("h3", null, isFin ? "Richtige Lösung" : "Kurze vollständige Antwort"));
-        box.append(el("div", "model", (isFin || !(res && res.kurzantwort)) ? q.a : String(res.kurzantwort)));
+        box.append(el("div", "model sol", (isFin || !(res && res.kurzantwort)) ? q.a : String(res.kurzantwort)));
         if (q.why) { var w = el("p", "why"); w.append(el("b", null, "Merke: "), q.why); box.append(w); }
       }
       fb.append(box);
