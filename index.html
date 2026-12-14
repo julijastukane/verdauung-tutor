@@ -2084,13 +2084,13 @@ function renderHome() {
   var left = el("div", "homeleft");
   Array.from(app.children).forEach(function (n) { left.append(n); });
   var aside = el("aside", "homeaside");
-  var act = el("section"); act.id = "activity"; act.style.cssText = "display:grid;gap:8px;margin-bottom:28px";
-  fillActivity(act); aside.append(act);
   renderHistory(aside, true);
   var grid = el("div", "homegrid");
   grid.append(left, aside);
   app.classList.add("wide");
   app.append(grid);
+  var act = el("section"); act.id = "activity"; act.style.cssText = "display:grid;gap:10px;margin-top:40px";
+  fillActivity(act); app.append(act);
 }
 
 /* ---------- Durchgang ---------- */
@@ -2150,29 +2150,39 @@ function fillActivity(box) {
   box.append(el("p", "hint", shared
     ? "Alle Nutzer, live."
     : (activityErr ? "Die gemeinsame Aktivität ist für dich nicht sichtbar. Hier siehst du nur diesen Browser." : "Nur dieser Browser. Die Aktivität aller Nutzer erscheint in der Claude-Version der Seite.")));
-  /* Zuletzt aktiv pro Name */
-  var last = {};
-  rows.forEach(function (r) { if (r.name && (!last[r.name] || last[r.name].at < r.at)) last[r.name] = r; });
-  var names = Object.keys(last).sort(function (a, b) { return last[a].at < last[b].at ? 1 : -1; });
+  function table(heads, body) {
+    var wrap = el("div"); wrap.style.cssText = "overflow-x:auto;border:1px solid var(--line);border-radius:6px";
+    var t = document.createElement("table"); t.style.cssText = "width:100%;border-collapse:collapse;font-size:0.9rem;font-variant-numeric:tabular-nums";
+    var th = document.createElement("thead"), tr = document.createElement("tr");
+    heads.forEach(function (h) { var c = document.createElement("th"); c.textContent = h; c.style.cssText = "text-align:left;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap"; tr.append(c); });
+    th.append(tr); t.append(th);
+    var tb = document.createElement("tbody");
+    body.forEach(function (r) {
+      var row = document.createElement("tr");
+      r.forEach(function (v, i) { var c = document.createElement("td"); c.textContent = v; c.style.cssText = "padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top" + (i === 0 ? ";white-space:nowrap" : ""); row.append(c); });
+      tb.append(row);
+    });
+    t.append(tb); wrap.append(t); return wrap;
+  }
+  /* Zusammenfassung pro Name */
+  var per = {};
+  rows.forEach(function (r) {
+    if (!r.name) return;
+    var p = per[r.name] || (per[r.name] = { last: r.at, st: 0, fin: 0, ab: 0 });
+    if (r.at > p.last) p.last = r.at;
+    if (r.event === "start") p.st++; else if (r.event === "finish") p.fin++; else if (r.event === "abort") p.ab++;
+  });
+  var names = Object.keys(per).sort(function (a, b) { return per[a].last < per[b].last ? 1 : -1; });
   if (!names.length) { box.append(el("p", "hint", "Noch keine Aktivität.")); return; }
-  var t = el("ul"); t.style.cssText = "list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px";
-  names.forEach(function (n) {
-    var li = el("li"); li.style.cssText = "display:flex;justify-content:space-between;gap:12px";
-    var a = el("span", null, n); a.style.fontWeight = "600";
-    li.append(a, el("span", "hint", "zuletzt " + fmtDate(last[n].at)));
-    t.append(li);
-  });
-  box.append(el("h3", null, "Wer war zuletzt aktiv"), t);
+  box.append(el("h3", null, "Nutzer"));
+  box.append(table(["Name", "Zuletzt aktiv", "Gestartet", "Beendet", "Abgebrochen"], names.map(function (n) {
+    var p = per[n]; return [n, fmtDate(p.last), String(p.st), String(p.fin), String(p.ab)];
+  })));
   box.append(el("h3", null, "Letzte Ereignisse"));
-  var ol = el("ol"); ol.style.cssText = "list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-height:320px;overflow:auto";
-  rows.slice(0, 60).forEach(function (r) {
-    var li = el("li"); li.style.cssText = "border-bottom:1px solid var(--line);padding:8px 0;display:grid;gap:2px";
-    var l1 = el("div"); l1.append(el("b", null, r.name || "?"), " " + (EVLABEL[r.event] || r.event));
-    var sc = r.event === "start" || r.total == null ? "" : " · " + fmtPts(r.points) + "/" + r.total + " (" + r.percent + " %)";
-    li.append(l1, el("div", "hint", fmtDate(r.at) + " · " + (r.subject || "") + " · " + (r.group || "") + sc));
-    ol.append(li);
-  });
-  box.append(ol);
+  box.append(table(["Zeit", "Name", "Ereignis", "Fach", "Gruppe", "Ergebnis"], rows.slice(0, 100).map(function (r) {
+    var res = (r.event === "start" || r.total == null) ? "" : fmtPts(r.points) + "/" + r.total + " (" + r.percent + " %)";
+    return [fmtDate(r.at), r.name || "?", (EVLABEL[r.event] || r.event).replace("hat Test ", ""), r.subject || "", r.group || "", res];
+  })));
 }
 
 /* Namensabfrage zu Beginn jedes Tests */
