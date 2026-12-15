@@ -603,26 +603,26 @@ null,
 "qs": [
 {
 "q": "Erkläre die Begriffe Rücksendung, Rabatt und Skonto in je ein bis zwei Sätzen.",
-"a": "Rücksendung: Der Käufer sendet fehlerhafte, falsche oder nicht bestellte Ware zurück. Die Rechnung wird um den Wert der Ware gekürzt.\nRabatt: Preisnachlass auf den Listenpreis (z. B. Mengen- oder Treuerabatt). Er wird schon auf der Rechnung abgezogen.\nSkonto: Abzug vom Rechnungsbetrag, wenn der Kunde innerhalb der Skontofrist bezahlt. Er belohnt die rasche Zahlung.",
-"why": "Zeitpunkt: Rabatt beim Ausstellen der Rechnung, Rücksendung nach der Lieferung, Skonto bei der Zahlung.",
+"a": "Rücksendung: Der Käufer sendet fehlerhafte, falsche oder nicht bestellte Ware zurück. Die Rechnung wird um den Wert der Ware gekürzt.\nRabatt: Preisnachlass (z. B. Mengen-, Treue- oder Sonderrabatt). Er steht entweder schon auf der Rechnung, oder er wird nachträglich gewährt.\nSkonto: Abzug vom Rechnungsbetrag, wenn der Kunde innerhalb der Skontofrist bezahlt. Er belohnt die rasche Zahlung.",
+"why": "Zeitpunkt: Rabatt auf der Rechnung oder nachträglich, Rücksendung nach der Lieferung, Skonto bei der Zahlung. Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung.",
 "n": 20
 },
 {
 "q": "Wann wird ein Rabatt berücksichtigt?",
-"a": "Richtig: Schon auf der Rechnung: Der Rechnungsbetrag ist bereits um den Rabatt gekürzt.",
+"a": "Richtig: Entweder schon auf der Rechnung (dann wird nur der Nettobetrag gebucht) oder nachträglich (dann wird er wie eine Rücksendung gebucht).",
 "mc": {
 "o": [
-"Schon auf der Rechnung: Der Rechnungsbetrag ist bereits um den Rabatt gekürzt.",
-"Erst bei der Zahlung, wenn der Kunde rechtzeitig bezahlt.",
+"Entweder schon auf der Rechnung (dann wird nur der Nettobetrag gebucht) oder nachträglich (dann wird er wie eine Rücksendung gebucht).",
+"Nur bei der Zahlung, wenn der Kunde rechtzeitig bezahlt.",
 "Nur wenn der Kunde Ware zurücksendet.",
-"Erst am Jahresende bei der Abrechnung."
+"Er wird nie gebucht, weil er den Gewinn nicht verändert."
 ],
 "c": 0,
 "f": [
 null,
-"Das ist der Skonto. Der Rabatt wird schon beim Ausstellen der Rechnung abgezogen.",
+"Das ist der Skonto. Ein Rabatt hängt an der Menge, an Treue oder an einer Vereinbarung.",
 "Das ist die Rücksendung, kein Rabatt.",
-"Ein Rabatt ist ein Preisnachlass, der sofort auf der Rechnung gilt."
+"Ein nachträglich gewährter Rabatt mindert den Erlös bzw. den Aufwand und wird gebucht."
 ]
 },
 "n": 21
@@ -748,9 +748,9 @@ null,
 "n": 29
 },
 {
-"q": "Worin unterscheiden sich Rabatt und Skonto bei der Verbuchung?",
-"a": "Der Rabatt wird nicht separat gebucht: Man bucht nur den Rechnungsbetrag nach Rabatt. Der Skonto wird erst bei der Zahlung gebucht. Beim Käufer mindert er den Warenaufwand (Haben), beim Verkäufer mindert er die Warenerlöse (Soll).",
-"why": "Rabatt = schon auf der Rechnung, darum keine eigene Buchung. Skonto = entsteht erst bei der Zahlung, darum eigene Buchung.",
+"q": "Worin unterscheiden sich ein Rabatt auf der Rechnung, ein nachträglicher Rabatt und ein Skonto bei der Verbuchung?",
+"a": "Rabatt auf der Rechnung: Er steht schon im Rechnungsbetrag, gebucht wird nur der Nettobetrag.\nNachträglicher Rabatt (auch Sonderrabatt bei der Zahlung): Er wird gebucht wie eine Rücksendung. Käufer: VLL / Warenaufwand. Verkäufer: Warenerlöse / FLL.\nSkonto: Er entsteht erst bei rascher Zahlung und wird auf denselben Konten gebucht wie ein nachträglicher Rabatt.",
+"why": "Rabatt und Skonto mindern beide den Preis. Nach der Rechnungsstellung gewährt, werden sie als Aufwands- bzw. Erlösminderung gebucht.",
 "n": 30
 }
 ],
@@ -775,7 +775,7 @@ null,
 {
 "q": "Wir erhalten eine Rechnung für Waren: Listenpreis 8'000, abzüglich 15 % Rabatt. Wie lautet der Buchungssatz beim Einkauf?",
 "a": "Richtig: Warenaufwand / VLL 6'800",
-"why": "Rabatt wird nicht separat gebucht. Man bucht den Rechnungsbetrag nach Rabatt.",
+"why": "Bei einem Rabatt auf der Rechnung wird nicht separat gebucht. Man bucht den Rechnungsbetrag nach Rabatt.",
 "mc": {
 "o": [
 "Warenaufwand / VLL 6'800",
@@ -1910,6 +1910,345 @@ null,
 }
 ],
 "id": "f12"
+},
+{
+"title": "Aufgabenserie: Buchungssätze zu Geschäftsfällen",
+"lz": "Kapitel 8–9 · Typ «Nennen Sie die Buchungssätze»",
+"qs": [
+{
+"q": "Die Papeterie Seeblick AG kauft Büromobiliar für 7'400 auf Rechnung. Wie lautet der Buchungssatz?",
+"a": "Richtig: Mobiliar / VLL 7'400",
+"why": "Mobiliar ist eine Sachanlage (Aktivkonto). Auf Rechnung bedeutet: Die Schuld bei VLL nimmt zu.",
+"mc": {
+"o": [
+"Mobiliar / VLL 7'400",
+"Warenaufwand / VLL 7'400",
+"VLL / Mobiliar 7'400",
+"Mobiliar / Bank 7'400"
+],
+"c": 0,
+"f": [
+null,
+"Mobiliar wird nicht weiterverkauft. Es ist Vermögen und kein Warenaufwand.",
+"Soll und Haben sind vertauscht.",
+"Die Rechnung ist noch nicht bezahlt. Es entsteht eine Schuld (VLL)."
+]
+},
+"n": 120
+},
+{
+"q": "Die Papeterie Seeblick AG erhält eine Warenlieferung über 15'600 auf Rechnung. Wie lautet der Buchungssatz?",
+"a": "Warenaufwand / VLL 15'600",
+"why": "Handelswaren werden auf Warenaufwand gebucht, die Schuld steht bei VLL.",
+"n": 121
+},
+{
+"q": "Die Papeterie bezahlt die Warenrechnung über 15'600 innerhalb der Skontofrist per Bank und zieht 2 % Skonto ab. Wie lauten die Buchungssätze?",
+"a": "Richtig: VLL / Bank 15'288 und VLL / Warenaufwand 312",
+"why": "Skonto = 15'600 × 2 % = 312. Überweisung = 15'600 − 312 = 15'288. Die Schuld nimmt um die ganzen 15'600 ab.",
+"mc": {
+"o": [
+"VLL / Bank 15'288 und VLL / Warenaufwand 312",
+"VLL / Bank 15'600",
+"VLL / Bank 15'288 und Warenaufwand / VLL 312",
+"VLL / Bank 15'288 und Warenerlöse / VLL 312"
+],
+"c": 0,
+"f": [
+null,
+"Es wurden nur 15'288 überwiesen. Der Skonto muss ebenfalls gebucht werden.",
+"Der Skonto mindert den Warenaufwand (Haben) und die Schuld (Soll).",
+"Der Käufer hat keinen Erlös. Der Skonto mindert seinen Warenaufwand."
+]
+},
+"n": 122
+},
+{
+"q": "Am Abend werden die Tageseinnahmen aus der Kasse abgerechnet: insgesamt 3'870 Warenverkäufe gegen bar. Wie lautet der Buchungssatz?",
+"a": "Kasse / Warenerlöse 3'870",
+"why": "Barverkäufe erhöhen die Kasse (Soll) und die Warenerlöse (Haben). Es entsteht keine Forderung.",
+"n": 123
+},
+{
+"q": "Vom Lieferanten trifft eine Gutschrift über 425 für zurückgeschickte Waren ein. Die Rechnung ist noch offen. Wie lautet der Buchungssatz?",
+"a": "Richtig: VLL / Warenaufwand 425",
+"why": "Die Schuld sinkt (VLL im Soll), und der Einkauf wird teilweise rückgängig gemacht (Warenaufwand im Haben).",
+"mc": {
+"o": [
+"VLL / Warenaufwand 425",
+"Warenaufwand / VLL 425",
+"FLL / Warenerlöse 425",
+"Bank / Warenaufwand 425"
+],
+"c": 0,
+"f": [
+null,
+"Soll und Haben sind vertauscht.",
+"Das ist ein Verkauf. Hier geht es um eine Gutschrift des Lieferanten.",
+"Es fliesst noch kein Geld. Die offene Rechnung wird gekürzt."
+]
+},
+"n": 124
+},
+{
+"q": "Ein Kunde bezahlt Einkäufe von 236 mit der Kreditkarte. Die Gutschrift auf das Bankkonto erhält das Unternehmen erst Ende Monat. Wie lautet der Buchungssatz?",
+"a": "Richtig: FLL / Warenerlöse 236",
+"why": "Bis zur Gutschrift besteht eine Forderung gegenüber dem Kreditkartenunternehmen. Sie wird auf FLL gebucht.",
+"mc": {
+"o": [
+"FLL / Warenerlöse 236",
+"Bank / Warenerlöse 236",
+"Kasse / Warenerlöse 236",
+"Warenerlöse / FLL 236"
+],
+"c": 0,
+"f": [
+null,
+"Das Geld ist noch nicht auf der Bank. Es ist erst eine Forderung.",
+"Der Kunde hat nicht bar bezahlt.",
+"Soll und Haben sind vertauscht."
+]
+},
+"n": 125
+},
+{
+"q": "Die Papeterie stellt einem Kunden verschiedene Warenlieferungen über insgesamt 940 in Rechnung. Wie lautet der Buchungssatz?",
+"a": "FLL / Warenerlöse 940",
+"why": "Verkauf auf Rechnung: Forderung nimmt zu (Soll), Ertrag entsteht (Haben).",
+"n": 126
+},
+{
+"q": "Dem Kunden (Rechnung über 940) wird nachträglich ein Mengenrabatt von 5 % gewährt. Wie lautet der Buchungssatz?",
+"a": "Richtig: Warenerlöse / FLL 47",
+"why": "Rabatt = 940 × 5 % = 47. Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung: Der Erlös sinkt (Soll), die Forderung sinkt (Haben).",
+"mc": {
+"o": [
+"Warenerlöse / FLL 47",
+"FLL / Warenerlöse 47",
+"Warenerlöse / FLL 940",
+"Warenaufwand / FLL 47"
+],
+"c": 0,
+"f": [
+null,
+"Soll und Haben sind vertauscht.",
+"Gebucht wird nur der Rabatt (5 % von 940), nicht die ganze Rechnung.",
+"Der Verkäufer korrigiert seinen Erlös, nicht seinen Aufwand."
+]
+},
+"n": 127
+},
+{
+"q": "Eine Mitarbeiterin kauft diverse Waren zu einem reduzierten Verkaufspreis von 143 und bezahlt bar. Wie lautet der Buchungssatz?",
+"a": "Kasse / Warenerlöse 143",
+"why": "Es zählt der tatsächlich bezahlte Preis. Barzahlung: Kasse im Soll, Warenerlöse im Haben.",
+"n": 128
+},
+{
+"q": "Die Papeterie erhält eine Rechnung über 385 für den Kauf von Büromaterial. Wie lautet der Buchungssatz?",
+"a": "Richtig: Büromaterialaufwand / VLL 385",
+"why": "Büromaterial wird verbraucht, nicht weiterverkauft. Es ist Aufwand (Soll), die Rechnung steht in VLL (Haben).",
+"mc": {
+"o": [
+"Büromaterialaufwand / VLL 385",
+"Warenaufwand / VLL 385",
+"VLL / Büromaterialaufwand 385",
+"Mobiliar / VLL 385"
+],
+"c": 0,
+"f": [
+null,
+"Warenaufwand ist nur für Handelswaren, die weiterverkauft werden.",
+"Soll und Haben sind vertauscht.",
+"Büromaterial ist kein Anlagevermögen. Es wird als Aufwand verbucht."
+]
+},
+"n": 129
+},
+{
+"q": "Beim Eintreffen einer Warenlieferung bezahlt die Papeterie 96 Transportkosten in bar. Wie lautet der Buchungssatz?",
+"a": "Richtig: Warenaufwand / Kasse 96",
+"why": "Transportkosten beim Einkauf sind Bezugskosten. Sie erhöhen den Warenaufwand (Soll).",
+"mc": {
+"o": [
+"Warenaufwand / Kasse 96",
+"Transportaufwand / Kasse 96",
+"Kasse / Warenaufwand 96",
+"Warenerlöse / Kasse 96"
+],
+"c": 0,
+"f": [
+null,
+"Bezugskosten gehören zum Einstandspreis der Ware und werden auf Warenaufwand gebucht.",
+"Soll und Haben sind vertauscht.",
+"Das wären Versandkosten des Verkäufers. Hier kauft die Papeterie ein."
+]
+},
+"n": 130
+},
+{
+"q": "Ein Kunde bezahlt die verbuchte Rechnung über 760 unter Abzug von 2 % Skonto auf das Bankkonto. Wie lauten die Buchungssätze?",
+"a": "Bank / FLL 744.80\nWarenerlöse / FLL 15.20",
+"why": "Skonto = 760 × 2 % = 15.20. Bankeingang = 744.80. Die Forderung sinkt um die ganzen 760.",
+"n": 131
+},
+{
+"q": "Die Papeterie bezahlt einem Mitarbeiter die Kosten eines Weiterbildungskurses von 240 in bar. Wie lautet der Buchungssatz?",
+"a": "Richtig: Weiterbildungsaufwand / Kasse 240",
+"why": "Kosten für Kurse sind Aufwand (Soll). Die Kasse nimmt ab (Haben).",
+"mc": {
+"o": [
+"Weiterbildungsaufwand / Kasse 240",
+"Kasse / Weiterbildungsaufwand 240",
+"Warenaufwand / Kasse 240",
+"Mobiliar / Kasse 240"
+],
+"c": 0,
+"f": [
+null,
+"Soll und Haben sind vertauscht.",
+"Ein Kurs hat nichts mit dem Einkauf von Handelswaren zu tun.",
+"Ein Kurs ist kein Vermögenswert, sondern Aufwand."
+]
+},
+"n": 132
+},
+{
+"q": "Die Papeterie begleicht eine bereits verbuchte Lieferantenrechnung von 4'380 durch Banküberweisung (ohne Skonto). Wie lautet der Buchungssatz?",
+"a": "VLL / Bank 4'380",
+"why": "Die Schuld nimmt ab (VLL im Soll), das Bankguthaben nimmt ab (Haben).",
+"n": 133
+},
+{
+"q": "Die Papeterie stellt einem Unternehmen den Verkauf diverser Produkte über 2'150 in Rechnung. Wie lautet der Buchungssatz?",
+"a": "FLL / Warenerlöse 2'150",
+"why": "Verkauf auf Rechnung: FLL im Soll, Warenerlöse im Haben.",
+"n": 134
+},
+{
+"q": "Das Unternehmen (Rechnung über 2'150) schickt mangelhafte Waren im Wert von 310 zurück. Wie lautet der Buchungssatz?",
+"a": "Richtig: Warenerlöse / FLL 310",
+"why": "Rücksendung beim Verkäufer: Erlös sinkt (Soll), Forderung sinkt (Haben).",
+"mc": {
+"o": [
+"Warenerlöse / FLL 310",
+"FLL / Warenerlöse 310",
+"VLL / Warenaufwand 310",
+"Warenaufwand / FLL 310"
+],
+"c": 0,
+"f": [
+null,
+"Soll und Haben sind vertauscht.",
+"Das ist die Buchung des Käufers. Die Papeterie ist hier die Verkäuferin.",
+"Der Verkäufer korrigiert seine Warenerlöse, nicht den Warenaufwand."
+]
+},
+"n": 135
+},
+{
+"q": "Das Unternehmen (Rechnung 2'150, Rücksendung 310) zieht vom Restbetrag vereinbarungsgemäss einen Sonderrabatt von 5 % ab und überweist den Rest auf das Bankkonto. Wie lauten die Buchungssätze?",
+"a": "Richtig: Bank / FLL 1'748 und Warenerlöse / FLL 92",
+"why": "Restbetrag = 2'150 − 310 = 1'840. Sonderrabatt = 1'840 × 5 % = 92. Bankeingang = 1'748. Der Sonderrabatt wird wie ein Skonto auf Warenerlöse gebucht.",
+"mc": {
+"o": [
+"Bank / FLL 1'748 und Warenerlöse / FLL 92",
+"Bank / FLL 2'042.50 und Warenerlöse / FLL 107.50",
+"Bank / FLL 1'840",
+"Bank / FLL 1'748 und FLL / Warenerlöse 92"
+],
+"c": 0,
+"f": [
+null,
+"Der Rabatt wird nur auf dem Restbetrag nach der Rücksendung berechnet, nicht auf 2'150.",
+"Es wurde weniger überwiesen. Der Sonderrabatt muss gebucht werden.",
+"Der Rabatt mindert den Erlös (Soll auf Warenerlöse) und die Forderung (Haben auf FLL)."
+]
+},
+"n": 136
+},
+{
+"q": "Die Papeterie bezahlt für den Versand verkaufter Waren an einen Kunden 85 vom Postkonto. Wie lautet der Buchungssatz?",
+"a": "Warenerlöse / Post 85",
+"why": "Versandkosten, die der Verkäufer trägt, mindern den Erlös (Soll auf Warenerlöse).",
+"n": 137
+},
+{
+"q": "Ein Kunde kauft Waren zum Listenpreis von 620 auf Rechnung. Auf der Rechnung ist bereits ein Rabatt von 10 % abgezogen. Wie lautet der Buchungssatz?",
+"a": "Richtig: FLL / Warenerlöse 558",
+"why": "Rabatt = 62. Rechnungsbetrag = 620 − 62 = 558. Bei einem Rabatt auf der Rechnung wird nur der Nettobetrag gebucht.",
+"mc": {
+"o": [
+"FLL / Warenerlöse 558",
+"FLL / Warenerlöse 620",
+"FLL / Warenerlöse 558 und Warenerlöse / FLL 62",
+"FLL / Warenerlöse 62"
+],
+"c": 0,
+"f": [
+null,
+"Der Rabatt ist schon abgezogen. Gebucht wird 558.",
+"Ein Rabatt, der schon auf der Rechnung abgezogen ist, wird nicht noch einmal gebucht.",
+"62 ist nur der Rabatt. Der Rechnungsbetrag ist 558."
+]
+},
+"n": 138
+},
+{
+"q": "Die Papeterie zahlt 6'000 aus der Kasse auf das Bankkonto ein. Wie lautet der Buchungssatz?",
+"a": "Bank / Kasse 6'000",
+"why": "Aktivtausch: Die Bank nimmt zu (Soll), die Kasse nimmt ab (Haben).",
+"n": 139
+},
+{
+"q": "Der Lieferant gewährt der Papeterie nachträglich einen Rabatt von 5 % auf eine verbuchte, noch offene Rechnung über 4'000. Wie lautet der Buchungssatz?",
+"a": "Richtig: VLL / Warenaufwand 200",
+"why": "Rabatt = 4'000 × 5 % = 200. Beim Käufer mindert der nachträgliche Rabatt die Schuld (VLL im Soll) und den Warenaufwand (Haben).",
+"mc": {
+"o": [
+"VLL / Warenaufwand 200",
+"Warenaufwand / VLL 200",
+"VLL / Warenerlöse 200",
+"VLL / Warenaufwand 4'000"
+],
+"c": 0,
+"f": [
+null,
+"Soll und Haben sind vertauscht.",
+"Der Käufer hat keine Warenerlöse. Er korrigiert seinen Warenaufwand.",
+"Gebucht wird nur der Rabatt (5 % von 4'000)."
+]
+},
+"n": 140
+},
+{
+"q": "Die Papeterie bezahlt eine Rechnung über 3'000 per Bank und darf vereinbarungsgemäss einen Sonderrabatt von 4 % abziehen. Wie lauten die Buchungssätze?",
+"a": "VLL / Bank 2'880\nVLL / Warenaufwand 120",
+"why": "Sonderrabatt = 3'000 × 4 % = 120. Überweisung = 2'880. Die Schuld nimmt um 3'000 ab.",
+"n": 141
+},
+{
+"q": "Auf welchem Konto und auf welcher Seite bucht der Verkäufer einen nachträglich gewährten Rabatt?",
+"a": "Richtig: Warenerlöse, Soll (Erlösminderung)",
+"mc": {
+"o": [
+"Warenerlöse, Soll (Erlösminderung)",
+"Warenerlöse, Haben",
+"Warenaufwand, Haben",
+"Er wird nicht gebucht."
+],
+"c": 0,
+"f": [
+null,
+"Haben würde den Erlös erhöhen. Der Verkäufer erhält aber weniger.",
+"Warenaufwand gehört zum Einkauf.",
+"Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung."
+]
+},
+"n": 142
+}
+],
+"id": "f13"
 }
 ];
 var SUBJECTS = [
@@ -1918,7 +2257,7 @@ var SUBJECTS = [
 ];
 SUBJECTS.forEach(function (sj) { sj.groups.forEach(function (g) { g.qs.forEach(function (q) { q.k = sj.key(q); q.sj = sj.id; q.g = g.id; }); }); });
 var CONV = [
-  { id: "c1", q: "Rabatt: Er wird schon auf der Rechnung abgezogen und nicht separat gebucht. Gebucht wird nur der Rechnungsbetrag nach Rabatt." },
+  { id: "c1", q: "Rabatt auf der Rechnung: Der Rabatt wird berechnet und ist im Rechnungsbetrag schon enthalten. Gebucht wird nur der Nettobetrag." },
   { id: "c2", q: "Skonto wird auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendung berechnet." },
   { id: "c3", q: "Käufer: Bezugskosten (z. B. Fracht) werden im Soll von Warenaufwand gebucht." },
   { id: "c4", q: "Käufer: Rücksendung an den Lieferanten = VLL / Warenaufwand. Skonto = VLL / Warenaufwand (Haben-Seite von Warenaufwand)." },
@@ -1927,6 +2266,7 @@ var CONV = [
   { id: "c7", q: "Warenvorrat ist ein ruhendes Konto. Einkäufe laufen über Warenaufwand, Verkäufe über Warenerlöse. Der Bestand wird erst am Jahresende angepasst." },
   { id: "c8", q: "Bestandeszunahme = Warenvorrat / Warenaufwand. Bestandesabnahme = Warenaufwand / Warenvorrat." },
   { id: "c9", q: "Kalkulation: BKAP − Rabatt = NKAP; NKAP − Skonto = NBAP; NBAP + Bezugskosten = EST. BKVP − Rabatt = NKVP; NKVP − Skonto = NBVP; NBVP − Versandkosten = NE." },
+  { id: "c11", q: "Nachträglicher Rabatt (auch Sonderrabatt bei der Zahlung): Er wird gebucht wie eine Rücksendung. Käufer: VLL / Warenaufwand. Verkäufer: Warenerlöse / FLL." },
   { id: "c10", q: "Einstandswert der verkauften Waren = Anfangsbestand + Einkäufe (inkl. Bezugskosten, abzüglich Rücksendungen und Skonti) − Schlussbestand. BGZ = Bruttogewinn ÷ Einstandswert, BGQ = Bruttogewinn ÷ Nettoerlös." }
 ];
 var CONV_KEY = "pruefungs-tutor-conv-v1";
@@ -1938,7 +2278,8 @@ function convStatus() {
   CONV.forEach(function (c) { if (convAns[c.id] === "no") no++; else if (convAns[c.id] === "yes") yes++; });
   return no ? "blocked" : (yes === CONV.length ? "ok" : "open");
 }
-function gateOpen(sj) { return sj.id !== "fin" || convStatus() === "ok"; }
+var CONV_CONFIRMED = true; /* Regeln von Julija am 15.12.2026 bestätigt (Regel 1 korrigiert, Regel 11 ergänzt) */
+function gateOpen(sj) { return sj.id !== "fin" || CONV_CONFIRMED || convStatus() === "ok"; }
 function renderConvGate(container) {
   var st = convStatus();
   var box = el("section", "notice"); box.style.cssText = "display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:8px";
@@ -2471,7 +2812,7 @@ function buildText(q, work, fb) {
     var isFin = q.sj === "fin";
     var intro = isFin
       ? "Du bist ein freundlicher, genauer Tutor für Rechnungswesen (Schweiz, Buchhaltung ohne MWST, Prüfung zu Kapitel 8 und 9: FLL, VLL, Rücksendungen, Rabatte, Skonti, Warenkonten, Kalkulation, Bestandesänderung, Bruttogewinn). " +
-        "Bewerte die Antwort der Lernenden ausschliesslich anhand der Musterlösung. Buchungssätze: Schreibweisen wie «A / B 100», «A an B 100» oder «Soll A, Haben B 100» sind gleichwertig. Konto-Synonyme sind gleichwertig (Debitoren = FLL, Kreditoren = VLL, Post = Postkonto, Bank = Bankguthaben, Kasse = Kassa). " +
+        "Bewerte die Antwort der Lernenden ausschliesslich anhand der Musterlösung. Buchungssätze: Schreibweisen wie «A / B 100», «A an B 100» oder «Soll A, Haben B 100» sind gleichwertig. Konto-Synonyme sind gleichwertig (Debitoren = FLL, Kreditoren = VLL, Post = Postkonto, Bank = Bankguthaben, Kasse = Kassa, Forderungen aus Kreditkarten = FLL, Büromaterialaufwand = Büroaufwand, Weiterbildungsaufwand = Aus- und Weiterbildung). " +
         "Beträge müssen exakt stimmen, und Soll und Haben vertauscht ist falsch. Alle verlangten Buchungen müssen vorkommen; eine zusammengesetzte Buchung ist gleich gut wie getrennte Buchungen. Bei Berechnungen zählt das richtige Resultat; fehlt der Rechenweg, ist die Antwort höchstens teilweise richtig, wenn die Frage einen Rechenweg verlangt. " +
         "Bei Erklärfragen zählen die Kernpunkte der Musterlösung. "
       : "Du bist ein freundlicher, genauer Biologie-Tutor für eine Schülerin in der Schweiz (Thema Ernährung und Verdauung). " +
@@ -2609,7 +2950,8 @@ var RU = {
   "Die Aufgaben in Finanzen folgen diesen Regeln. Antworte bei jeder Regel mit Ja oder Nein. Erst wenn alle Regeln mit Ja bestätigt sind, kannst du die Tests starten.": "Задания по финансам следуют этим правилам. Ответь на каждое правило «Да» или «Нет». Тесты можно начать только после того, как все правила подтверждены ответом «Да».",
   "Ja, stimmt": "Да, верно", "Nein, stimmt nicht": "Нет, неверно",
   "Noch nicht alle Regeln beantwortet. Die Tests sind bis dahin gesperrt.": "Не на все правила дан ответ. До тех пор тесты заблокированы.",
-  "Rabatt: Er wird schon auf der Rechnung abgezogen und nicht separat gebucht. Gebucht wird nur der Rechnungsbetrag nach Rabatt.": "Rabatt (скидка): вычитается уже в счёте и отдельно не проводится. Проводится только сумма счёта после скидки.",
+  "Rabatt auf der Rechnung: Der Rabatt wird berechnet und ist im Rechnungsbetrag schon enthalten. Gebucht wird nur der Nettobetrag.": "Rabatt в счёте: скидка рассчитывается и уже включена в сумму счёта. Проводится только нетто-сумма.",
+  "Nachträglicher Rabatt (auch Sonderrabatt bei der Zahlung): Er wird gebucht wie eine Rücksendung. Käufer: VLL / Warenaufwand. Verkäufer: Warenerlöse / FLL.": "Rabatt, предоставленный позже (в т. ч. Sonderrabatt при оплате): проводится как возврат (Rücksendung). Покупатель: VLL / Warenaufwand. Продавец: Warenerlöse / FLL.",
   "Skonto wird auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendung berechnet.": "Skonto (скидка за быструю оплату) считается от суммы счёта после вычета Rabatt и Rücksendung (возврата).",
   "Käufer: Bezugskosten (z. B. Fracht) werden im Soll von Warenaufwand gebucht.": "Покупатель: Bezugskosten (расходы на получение, напр. фрахт) проводятся по дебету (Soll) Warenaufwand.",
   "Käufer: Rücksendung an den Lieferanten = VLL / Warenaufwand. Skonto = VLL / Warenaufwand (Haben-Seite von Warenaufwand).": "Покупатель: возврат поставщику = VLL / Warenaufwand. Skonto = VLL / Warenaufwand (кредит, Haben, Warenaufwand).",
@@ -2761,7 +3103,7 @@ var DIAG = (function () {
   D.z = function () {
     var s = '<line x1="40" y1="70" x2="660" y2="70" stroke="var(--ink)" stroke-width="2"/>';
     [[110, "Rechnung"], [350, "Lieferung"], [590, "Zahlung"]].forEach(function (p) { s += '<circle cx="' + p[0] + '" cy="70" r="9" fill="var(--accent)"/>' + tx(p[0], 50, p[1], { b: 1 }); });
-    s += box(15, 100, 190, 70, "Rabatt\nschon auf der Rechnung\nabgezogen, nicht gebucht", { f: "var(--mid-soft)", s: 12 });
+    s += box(15, 100, 190, 70, "Rabatt\nauf der Rechnung: Netto gebucht\nnachträglich: wie Rücksendung", { f: "var(--mid-soft)", s: 12 });
     s += box(255, 100, 190, 70, "Rücksendung\nfehlerhafte Ware geht\nzurück, Rechnung sinkt", { f: "var(--bad-soft)" });
     s += box(495, 100, 190, 70, "Skonto\nnur bei Zahlung\ninnerhalb der Frist", { f: "var(--ok-soft)" });
     s += tx(350, 200, "Skonto-Basis = Rechnungsbetrag nach Rabatt und Rücksendung", { s: 12 });
@@ -2878,7 +3220,7 @@ var DIAG = (function () {
     return svg(700, 165, s);
   };
   var BIO = { g1: "b1", g2: "b2", g3: "b3", g4: "b4", g5: "b5", g6: "b6", g7: "b7", g8: "b8", g9: "b9" };
-  var FIN = { f1: "t", f2: "b", f3: "z", f4: "w", f5: "o", f6: "w:e", f7: "w:v", f8: "k", f9: "v", f10: "h", f11: "g", f12: "j" };
+  var FIN = { f1: "t", f2: "b", f3: "z", f4: "w", f5: "o", f6: "w:e", f7: "w:v", f8: "k", f9: "v", f10: "h", f11: "g", f12: "j", f13: "b" };
   return {
     html: function (q) {
       var m = (q.sj === "fin" ? FIN : BIO)[q.g];
