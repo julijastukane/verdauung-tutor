@@ -2256,58 +2256,6 @@ var SUBJECTS = [
   { id: "fin", name: "Finanzen", hash: "finanzen", eyebrow: "Finanzen · Rechnungswesen Prüfung 2 · Kapitel 8–9", groups: GROUPS_FIN, key: function (q) { return "f" + q.n; } }
 ];
 SUBJECTS.forEach(function (sj) { sj.groups.forEach(function (g) { g.qs.forEach(function (q) { q.k = sj.key(q); q.sj = sj.id; q.g = g.id; }); }); });
-var CONV = [
-  { id: "c1", q: "Rabatt auf der Rechnung: Der Rabatt wird berechnet und ist im Rechnungsbetrag schon enthalten. Gebucht wird nur der Nettobetrag." },
-  { id: "c2", q: "Skonto wird auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendung berechnet." },
-  { id: "c3", q: "Käufer: Bezugskosten (z. B. Fracht) werden im Soll von Warenaufwand gebucht." },
-  { id: "c4", q: "Käufer: Rücksendung an den Lieferanten = VLL / Warenaufwand. Skonto = VLL / Warenaufwand (Haben-Seite von Warenaufwand)." },
-  { id: "c5", q: "Verkäufer: Rücksendung vom Kunden = Warenerlöse / FLL. Skonto = Warenerlöse / FLL (Soll-Seite von Warenerlöse)." },
-  { id: "c6", q: "Verkäufer: Versandkosten, die er trägt, werden im Soll von Warenerlöse gebucht und mindern den Erlös." },
-  { id: "c7", q: "Warenvorrat ist ein ruhendes Konto. Einkäufe laufen über Warenaufwand, Verkäufe über Warenerlöse. Der Bestand wird erst am Jahresende angepasst." },
-  { id: "c8", q: "Bestandeszunahme = Warenvorrat / Warenaufwand. Bestandesabnahme = Warenaufwand / Warenvorrat." },
-  { id: "c9", q: "Kalkulation: BKAP − Rabatt = NKAP; NKAP − Skonto = NBAP; NBAP + Bezugskosten = EST. BKVP − Rabatt = NKVP; NKVP − Skonto = NBVP; NBVP − Versandkosten = NE." },
-  { id: "c11", q: "Nachträglicher Rabatt (auch Sonderrabatt bei der Zahlung): Er wird gebucht wie eine Rücksendung. Käufer: VLL / Warenaufwand. Verkäufer: Warenerlöse / FLL." },
-  { id: "c10", q: "Einstandswert der verkauften Waren = Anfangsbestand + Einkäufe (inkl. Bezugskosten, abzüglich Rücksendungen und Skonti) − Schlussbestand. BGZ = Bruttogewinn ÷ Einstandswert, BGQ = Bruttogewinn ÷ Nettoerlös." }
-];
-var CONV_KEY = "pruefungs-tutor-conv-v1";
-var convAns = {};
-try { convAns = JSON.parse(localStorage.getItem(CONV_KEY) || "{}") || {}; } catch (e) { convAns = {}; }
-function convSave() { try { localStorage.setItem(CONV_KEY, JSON.stringify(convAns)); } catch (e) {} }
-function convStatus() {
-  var no = 0, yes = 0;
-  CONV.forEach(function (c) { if (convAns[c.id] === "no") no++; else if (convAns[c.id] === "yes") yes++; });
-  return no ? "blocked" : (yes === CONV.length ? "ok" : "open");
-}
-var CONV_CONFIRMED = true; /* Regeln von Julija am 15.12.2026 bestätigt (Regel 1 korrigiert, Regel 11 ergänzt) */
-function gateOpen(sj) { return sj.id !== "fin" || CONV_CONFIRMED || convStatus() === "ok"; }
-function renderConvGate(container) {
-  var st = convStatus();
-  var box = el("section", "notice"); box.style.cssText = "display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:8px";
-  box.append(el("h2", null, "Zuerst: Stimmen diese Regeln mit deinem Lehrbuch überein?"));
-  box.append(el("p", "lead", "Die Aufgaben in Finanzen folgen diesen Regeln. Antworte bei jeder Regel mit Ja oder Nein. Erst wenn alle Regeln mit Ja bestätigt sind, kannst du die Tests starten."));
-  var ol = el("ol"); ol.style.cssText = "list-style:none;margin:0;padding:0;display:grid;gap:12px";
-  CONV.forEach(function (c, i) {
-    var li = el("li"); li.style.cssText = "display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px";
-    li.append(el("div", null, (i + 1) + ". " + c.q));
-    var row = el("div", "row");
-    [["yes", "Ja, stimmt"], ["no", "Nein, stimmt nicht"]].forEach(function (p) {
-      var b = el("button", "btn" + (convAns[c.id] === p[0] ? " primary" : ""), p[1]);
-      b.type = "button"; b.setAttribute("aria-pressed", convAns[c.id] === p[0] ? "true" : "false");
-      b.onclick = function () { convAns[c.id] = p[0]; convSave(); renderHome(); };
-      row.append(b);
-    });
-    li.append(row); ol.append(li);
-  });
-  box.append(ol);
-  if (st === "blocked") {
-    var bad = CONV.filter(function (c) { return convAns[c.id] === "no"; }).map(function (c) { return CONV.indexOf(c) + 1; }).join(", ");
-    var p = el("p", null, "Finanzen ist gesperrt: Regel " + bad + " stimmt nicht mit deinem Lehrbuch überein. Die Fragen dürfen so nicht abgeschlossen werden. Gib diese Rückmeldung an Claude weiter, damit die Aufgaben korrigiert werden. Ändere die Antwort danach auf Ja.");
-    p.style.cssText = "color:var(--bad);font-weight:600"; box.append(p);
-  } else if (st === "open") {
-    box.append(el("p", "hint", "Noch nicht alle Regeln beantwortet. Die Tests sind bis dahin gesperrt."));
-  }
-  container.append(box);
-}
 var SUBJ_KEY = "pruefungs-tutor-subject-v1";
 var subject = SUBJECTS[0];
 (function pickSubject() {
@@ -2387,7 +2335,6 @@ function renderHome() {
     app.append(el("p", "notice", "Der Tutor-Check ist in dieser Ansicht nicht verfügbar. Du siehst nach jeder Antwort die Musterantwort und bewertest dich selbst. Multiple-Choice-Fragen werden weiterhin automatisch ausgewertet."));
   }
 
-  if (!gateOpen(subject)) { renderConvGate(app); }
   var list = el("ol", "groups");
   GROUPS.forEach(function (g, gi) {
     var c = counts(g), n = g.qs.length;
@@ -2410,15 +2357,9 @@ function renderHome() {
     li.append(act);
     list.append(li);
   });
-  if (gateOpen(subject)) app.append(list);
-  else if (convStatus() === "ok") app.append(list);
+  app.append(list);
 
   var foot = el("div", "row");
-  if (subject.id === "fin" && convStatus() === "ok") {
-    var rc = el("button", "btn ghost", "Regeln erneut prüfen");
-    rc.onclick = function () { convAns = {}; convSave(); renderHome(); };
-    foot.append(rc);
-  }
   var reset = el("button", "btn ghost", "Fortschritt zurücksetzen");
   var armed = false;
   reset.onclick = function () {
@@ -2453,7 +2394,7 @@ function fmtDate(iso) {
 }
 function fmtPts(x) { return String(x).replace(".", ","); }
 
-function startSession(g, onlyOpen) { if (!gateOpen(subject)) { renderHome(); return; } renderName(g, onlyOpen); }
+function startSession(g, onlyOpen) { renderName(g, onlyOpen); }
 
 
 /* ---------- Aktivität (geteilt über die Datenbank, nur in Claude) ---------- */
@@ -2754,7 +2695,7 @@ function buildText(q, work, fb) {
   ta.setAttribute("aria-label", "Deine Antwort");
   ta.placeholder = q.sj === "fin" ? "Buchungen: eine Zeile pro Buchung, z. B. Warenaufwand / VLL 4'500. Rechnungen mit Rechenweg." : "Deine Antwort in eigenen Worten …";
   work.append(ta);
-  work.append(el("p", "hint", sampleFn && !q.self ? "Ctrl + Enter prüft die Antwort." : "Schreibe zuerst deine Antwort, dann siehst du die Musterantwort."));
+  work.append(el("p", "hint", !q.self ? "Ctrl + Enter prüft die Antwort." : "Schreibe zuerst deine Antwort, dann siehst du die Musterantwort."));
   var row = el("div", "row");
   var check = el("button", "btn primary", "Antwort prüfen");
   var skip = el("button", "btn", "Weiss ich nicht");
@@ -2797,10 +2738,48 @@ function buildText(q, work, fb) {
     fb.append(box);
   }
 
+  function autoFlow(text) {
+    lock();
+    var res = AUTO.check(q, text);
+    if (!res) return selfRate();
+    var v = res.v;
+    finish(q, v, text);
+    var box = el("div", "tutor " + v);
+    box.append(el("div", "pill", v === "ok" ? "Vollständig" : v === "mid" ? "Teilweise richtig" : "Noch nicht richtig"));
+    box.append(el("div", "model mine", text));
+    if (res.good) box.append(el("p", "good auto", "✓ " + res.good));
+    if (res.miss.length) {
+      box.append(el("h3", null, "Das fehlt noch"));
+      var ul = el("ul", "miss auto"); res.miss.forEach(function (m) { ul.append(el("li", null, m)); }); box.append(ul);
+    }
+    box.append(el("h3", null, q.sj === "fin" ? "Richtige Lösung" : "Musterantwort"));
+    box.append(el("div", "model sol", q.a));
+    if (q.why) { var w = el("p", "why"); w.append(el("b", null, "Merke: "), q.why); box.append(w); }
+    var note = el("p", "hint", "Automatische Prüfung (" + res.kind + "). Falls sie falsch liegt, korrigiere die Bewertung:");
+    box.append(note);
+    var r = el("div", "row");
+    [["ok", "Richtig"], ["mid", "Teilweise"], ["bad", "Falsch"]].forEach(function (p) {
+      var b = el("button", "btn" + (p[0] === v ? " primary" : ""), p[1]);
+      b.onclick = function () {
+        if (p[0] === v) return;
+        v = p[0]; progress[q.k] = v; session.results[q.n] = v;
+        session.log[session.log.length - 1].verdict = v; save();
+        box.className = "tutor " + v;
+        box.querySelector(".pill").textContent = v === "ok" ? "Vollständig" : v === "mid" ? "Teilweise richtig" : "Noch nicht richtig";
+        r.querySelectorAll("button").forEach(function (x, i) { x.className = "btn" + (["ok", "mid", "bad"][i] === v ? " primary" : ""); });
+      };
+      r.append(b);
+    });
+    box.append(r);
+    fb.append(box);
+    nextButton(fb);
+  }
+
   function tutorCheck() {
     var text = ta.value.trim();
     if (text.length < 2) { ta.focus(); return; }
-    if (q.self || !sampleFn) return selfRate();
+    if (q.self) return selfRate();
+    if (!sampleFn) return autoFlow(text);
     busy = true; lock();
     var wait = el("div", "tutor"); wait.append(el("div", "thinking", "Der Tutor liest deine Antwort …"));
     var stop = el("button", "btn", "Abbrechen");
@@ -2855,13 +2834,115 @@ function buildText(q, work, fb) {
         session_expired: "Bitte melde dich neu an. Du bewertest dich selbst."
       }[e && e.code] || "Der Tutor hat gerade nicht geantwortet. Du bewertest dich selbst.";
       if (e && (e.code === "not_granted" || e.code === "sampling_disabled" || e.code === "capability_disabled")) sampleFn = null;
-      fb.append(el("p", "notice", msg));
-      selfRate();
+      fb.append(el("p", "notice", msg.replace(" Du bewertest dich selbst.", "").replace(" Du bewertest dich selbst;", "") + " Die Antwort wird automatisch geprüft."));
+      autoFlow(text);
     });
   }
   check.onclick = tutorCheck;
   ta.addEventListener("keydown", function (ev) { if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") { ev.preventDefault(); if (!check.disabled) tutorCheck(); } });
 }
+
+/* ---------- Automatische Prüfung (ohne Tutor) ---------- */
+var AUTO = (function () {
+  function nz(s) { return String(s).toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue"); }
+  var SYN = [
+    [/^(fll|forderungenauslieferungenundleistungen|debitoren?|kundenforderungen?|forderungen|forderungenauskreditkarten|forderungkreditkarte|kreditkartenforderung)$/, "fll"],
+    [/^(vll|verbindlichkeitenauslieferungenundleistungen|kreditoren?|lieferantenschulden|verbindlichkeiten)$/, "vll"],
+    [/^(post|postkonto|postfinance|postguthaben)$/, "post"],
+    [/^(bank|bankkonto|bankguthaben)$/, "bank"],
+    [/^(kasse|kassa)$/, "kasse"],
+    [/^(warenaufwand|wareneinkauf|einkauf|warenaufwandkonto)$/, "warenaufwand"],
+    [/^(warenerloese|warenerloes|warenverkauf|verkaufserloese|warenertrag)$/, "warenerloese"],
+    [/^(warenvorrat|warenbestand|warenlager)$/, "warenvorrat"],
+    [/^(bueromaterialaufwand|bueroaufwand|materialaufwand|bueromaterial|verwaltungsaufwand)$/, "bueromaterial"],
+    [/^(weiterbildungsaufwand|ausundweiterbildung|ausundweiterbildungsaufwand|weiterbildung|kursaufwand)$/, "weiterbildung"],
+    [/^(dienstleistungserloese|dienstleistungserloes|dienstleistungsertrag)$/, "dienstleistungserloese"]
+  ];
+  function acct(t) {
+    var k = nz(t).replace(/\(.*?\)/g, "").replace(/\bkonto\b/g, "").replace(/[^a-z]/g, "");
+    for (var i = 0; i < SYN.length; i++) if (SYN[i][0].test(k)) return SYN[i][1];
+    return k.replace(/konto$/, "");
+  }
+  function num(s) {
+    s = String(s).replace(/['’\s]/g, "");
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");
+    s = s.replace(",", ".");
+    var v = parseFloat(s); return isNaN(v) ? null : v;
+  }
+  var AMT = "([\\d][\\d'’.,]*)";
+  function bookingsIn(text) {
+    var out = [];
+    String(text).split(/\n|;/).forEach(function (line) {
+      var l = line.replace(/\(.*?\)/g, " ").replace(/^\s*(?:[a-z]\)|\d+[.)])\s*/i, "");
+      l = l.replace(/^\s*[^\/:=÷\d]{1,25}:\s*/, "");
+      var m = l.match(/soll[:\s]+(.+?)[,;\s]+haben[:\s]+(.+?)\s+([\d][\d'’.,]*)/i) ||
+              l.match(/^\s*([^\/=÷×\d]+?)\s*(?:\/|\s+an\s+|→|->)\s*([^\/=÷×\d]+?)\s*[:\-–]?\s*(?:chf\s*)?([\d][\d'’.,]*)/i);
+      if (m) { var a = num(m[3]); if (a !== null && acct(m[1]) && acct(m[2])) out.push({ s: acct(m[1]), h: acct(m[2]), a: a, raw: line.trim() }); }
+    });
+    return out;
+  }
+  function resultNums(text, bookingAmts) {
+    var out = [];
+    String(text).split("\n").forEach(function (l) {
+      if (!/=/.test(l) || /\//.test(l.replace(/\d\s*\/\s*\d/g, ""))) { if (!/=/.test(l)) return; }
+      var parts = l.split("="), last = parts[parts.length - 1];
+      var m = last.match(/-?\d[\d'’.,]*/); if (!m) return;
+      var v = num(m[0]); if (v === null) return;
+      if (bookingAmts.some(function (b) { return Math.abs(b - v) < 0.005; })) return;
+      if (!out.some(function (o) { return Math.abs(o - v) < 0.005; })) out.push(v);
+    });
+    return out;
+  }
+  function numsIn(text) { var r = []; (String(text).match(/\d[\d'’.,]*/g) || []).forEach(function (t) { var v = num(t.replace(/[.,]+$/, "")); if (v !== null) r.push(v); }); return r; }
+  function close(a, b) { return Math.abs(a - b) <= 0.051 || (b !== 0 && Math.abs(a - b) / Math.abs(b) < 0.0006); }
+  function fmt(x) { var t = (Math.round(x * 100) / 100).toFixed(2).replace(/\.00$/, ""); return t.replace(/\B(?=(\d{3})+(?!\d))/g, "'"); }
+  function pretty(a) { return a; }
+
+  var STOP = "werden,wurde,wurden,dieser,dieses,diese,diesem,einer,einem,einen,eines,welche,welcher,welches,damit,dabei,dann,nicht,sondern,wenn,auch,durch,nach,oder,beim,sowie,sind,wird,eine,sich,dass,beim,deren,dessen,jedoch,aber,etwa,mehr,weniger,immer,gross,grosse,grosses,ohne,ueber,unter,gegen,zwischen,waehrend,zudem,zum,zur,vom,von,fuer,vor".split(",");
+  function stems(text) {
+    var seen = {}, out = [];
+    nz(text).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length >= 5 && STOP.indexOf(w) < 0 && !/^\d+$/.test(w)) { var s = w.slice(0, 6); if (!seen[s]) { seen[s] = 1; out.push({ s: s, w: w }); } } });
+    return out;
+  }
+
+  function check(q, text) {
+    var exp = bookingsIn(q.a), mine = bookingsIn(text), miss = [], good = [], total, hit = 0;
+    var amts = exp.map(function (e) { return e.a; });
+    var nums = resultNums(q.a, amts), mynums = numsIn(text);
+    if (exp.length || nums.length) {
+      var used = [];
+      exp.forEach(function (e) {
+        var idx = -1;
+        mine.forEach(function (m, i) { if (idx < 0 && used.indexOf(i) < 0 && m.s === e.s && m.h === e.h && close(m.a, e.a)) idx = i; });
+        if (idx >= 0) { used.push(idx); hit++; good.push("Buchung stimmt: " + e.raw.replace(/\s+/g, " ")); return; }
+        var rev = mine.some(function (m) { return m.s === e.h && m.h === e.s && close(m.a, e.a); });
+        var amt = mine.some(function (m) { return m.s === e.s && m.h === e.h; });
+        var acc = mine.some(function (m) { return close(m.a, e.a); });
+        miss.push(rev ? "Soll und Haben sind vertauscht bei einer Buchung über " + fmt(e.a) + "." :
+                  amt ? "Konten stimmen, aber der Betrag ist falsch (gesucht: Buchung " + e.s.toUpperCase() + " / " + e.h.toUpperCase() + ")." :
+                  acc ? "Betrag " + fmt(e.a) + " kommt vor, aber mit anderen Konten." :
+                  "Eine Buchung fehlt (Betrag " + fmt(e.a) + ").");
+      });
+      nums.forEach(function (n) {
+        if (mynums.some(function (v) { return close(v, n); })) { hit++; good.push("Resultat " + fmt(n) + " stimmt"); }
+        else miss.push("Das Resultat " + fmt(n) + " fehlt oder ist falsch.");
+      });
+      total = exp.length + nums.length;
+      var extra = mine.filter(function (m, i) { return used.indexOf(i) < 0; }).length;
+      var v = hit === total ? (extra ? "mid" : "ok") : hit > 0 ? "mid" : "bad";
+      if (hit === total && extra) miss.push("Es kommt " + (extra === 1 ? "eine zusätzliche oder falsche Buchung" : extra + " zusätzliche oder falsche Buchungen") + " vor.");
+      return { v: v, good: good.length ? good.slice(0, 3).join(" · ") : "", miss: miss, kind: "Buchungen und Resultate" };
+    }
+    var st = stems(q.a), tx = nz(text), words = tx.split(/[^a-z0-9]+/).filter(Boolean);
+    if (!st.length) return null;
+    var found = [], lost = [];
+    st.forEach(function (x) { (words.some(function (w) { return w.indexOf(x.s) === 0; }) ? found : lost).push(x); });
+    var cov = found.length / st.length;
+    var v2 = cov >= 0.5 ? "ok" : cov >= 0.25 ? "mid" : "bad";
+    return { v: v2, good: found.length ? found.length + " von " + st.length + " Stichwörtern aus der Musterantwort kommen vor." : "", miss: lost.slice(0, 6).length && v2 !== "ok" ? ["Diese Stichwörter fehlen: " + lost.slice(0, 6).map(function (x) { return x.w; }).join(", ")] : [], kind: "Stichwörter" };
+  }
+  return { check: check };
+})();
 
 /* ---------- Auswertung ---------- */
 function renderSummary() {
@@ -2904,6 +2985,8 @@ var LANG_KEY = "pruefungs-tutor-lang-v1";
 var LANG = "de";
 try { LANG = localStorage.getItem(LANG_KEY) === "ru" ? "ru" : "de"; } catch (e) {}
 var RU = {
+  "Falls sie falsch liegt, korrigiere die Bewertung:": "Если проверка ошиблась, исправь оценку:",
+  "Teilweise": "Частично", "Falsch": "Неверно",
   "Prüfungs-Tutor": "Тренажёр к экзаменам",
   "Fach": "Предмет", "Biologie": "Биология", "Finanzen": "Финансы",
   "Eine Frage nach der anderen. Schreibe deine Antwort in eigenen Worten. Der Tutor sagt dir, was fehlt, und gibt dir bei Lücken eine kurze vollständige Antwort.": "Один вопрос за другим. Пиши ответ своими словами. Тьютор скажет, чего не хватает, и при пробелах даст краткий полный ответ.",
@@ -2964,6 +3047,17 @@ var RU = {
 };
 /* Teilstücke mit Zahlen oder in zusammengesetzten Sätzen; nur ausserhalb von Fragen und Antworten */
 var RU_SUB = [
+  [/^Automatische Prüfung \((.*)\)\. Falls sie falsch liegt, korrigiere die Bewertung:$/, function(m,a){return "Автоматическая проверка ("+(a==="Stichwörter"?"ключевые слова":"проводки и результаты")+"). Если она ошиблась, исправь оценку:";}],
+  [/^Soll und Haben sind vertauscht bei einer Buchung über (.*)\.$/, "Дебет и кредит перепутаны в проводке на сумму $1."],
+  [/^Konten stimmen, aber der Betrag ist falsch \(gesucht: Buchung (.*)\)\.$/, "Счета верны, но сумма неверна (нужна проводка $1)."],
+  [/^Betrag (.*) kommt vor, aber mit anderen Konten\.$/, "Сумма $1 есть, но с другими счетами."],
+  [/^Eine Buchung fehlt \(Betrag (.*)\)\.$/, "Не хватает проводки (сумма $1)."],
+  [/^Das Resultat (.*) fehlt oder ist falsch\.$/, "Результат $1 отсутствует или неверен."],
+  [/^Buchung stimmt: (.*)$/, "Проводка верна: $1"],
+  [/^Resultat (.*) stimmt$/, "Результат $1 верен"],
+  [/^Es kommt (.*) vor\.$/, "Есть лишние или неверные проводки."],
+  [/^Diese Stichwörter fehlen: (.*)$/, "Не хватает ключевых слов: $1"],
+  [/^(\d+) von (\d+) Stichwörtern aus der Musterantwort kommen vor\.$/, "Ключевых слов из образца: $1 из $2."],
   [/Frage (\d+) von (\d+) · Nr\. (\d+) im Katalog/, "Вопрос $1 из $2 · № $3 в каталоге"],
   [/(\d+) von (\d+) Fragen vollständig/, "$1 из $2 вопросов выполнено полностью"],
   [/(\d+) teilweise richtig, (\d+) noch offen\. Wiederhole die Fragen, die nicht vollständig waren\./, "$1 частично верно, $2 ещё открыто. Повтори вопросы, которые были выполнены не полностью."],
@@ -2987,7 +3081,7 @@ var RU_SUB = [
   [/ · Biologie · /, " · Биология · "], [/ · Finanzen · /, " · Финансы · "],
   [/^Biologie · /, "Биология · "]
 ];
-var SKIP_SEL = ".qtext, .opt, .model, .why, textarea, .sumlist li > span:nth-child(2), details ul, .tutor li, .tutor p.good";
+var SKIP_SEL = ".qtext, .opt, .model, .why, textarea, .sumlist li > span:nth-child(2), details ul, .tutor ul.miss:not(.auto) li, .tutor p.good:not(.auto)";
 function ruTranslate(orig, skip) {
   var t = orig.trim();
   if (RU[t] !== undefined) return orig.replace(t, RU[t]);
