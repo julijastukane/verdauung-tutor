@@ -337,1919 +337,2605 @@ GROUPS_BIO.forEach(function (g) { g.qs.forEach(function (q) {
 }); });
 
 var GROUPS_FIN = [
-{
-"title": "FLL und VLL: Konten verstehen und abschliessen",
-"lz": "Kapitel 8 · Konten FLL und VLL",
-"qs": [
-{
-"q": "Was sind «Forderungen aus Lieferungen und Leistungen» (FLL)? Zu welcher Kontenart gehört das Konto, und auf welcher Seite steht die Zunahme?",
-"a": "FLL sind Guthaben gegenüber Kunden: Wir haben Waren geliefert oder Dienstleistungen erbracht, der Kunde hat aber noch nicht bezahlt. Das Konto ist ein Aktivkonto (Vermögen). Die Zunahme steht im Soll, die Abnahme im Haben.",
-"why": "Was andere uns noch schulden, ist Vermögen. Aktivkonten nehmen im Soll zu und im Haben ab. Die Kunden heissen auch Debitoren.",
-"n": 1
-},
-{
-"q": "Was sind «Verbindlichkeiten aus Lieferungen und Leistungen» (VLL)? Zu welcher Kontenart gehört das Konto, und auf welcher Seite steht die Zunahme?",
-"a": "VLL sind Schulden gegenüber Lieferanten: Wir haben Waren oder Dienstleistungen bezogen und noch nicht bezahlt. Das Konto ist ein Passivkonto (Fremdkapital). Die Zunahme steht im Haben, die Abnahme im Soll.",
-"why": "Passivkonten verhalten sich spiegelbildlich zu Aktivkonten: Zunahme im Haben, Abnahme im Soll. Die Lieferanten heissen auch Kreditoren.",
-"n": 2
-},
-{
-"q": "Welche Aussage über FLL und VLL stimmt?",
-"a": "Richtig: FLL ist ein Aktivkonto, VLL ist ein Passivkonto.",
-"why": "Bilanz: links die Aktiven (FLL), rechts die Passiven (VLL).",
-"mc": {
-"o": [
-"FLL ist ein Aktivkonto, VLL ist ein Passivkonto.",
-"Beide Konten sind Aktivkonten.",
-"FLL ist ein Passivkonto, VLL ist ein Aktivkonto.",
-"FLL ist ein Ertragskonto, VLL ist ein Aufwandkonto."
-],
-"c": 0,
-"f": [
-null,
-"VLL sind eine Schuld, kein Vermögen. Sie stehen in der Bilanz rechts bei den Passiven.",
-"Das ist vertauscht: Was uns Kunden schulden, ist unser Guthaben (Aktiven). Was wir Lieferanten schulden, ist eine Schuld (Passiven).",
-"FLL und VLL sind Bestandeskonten der Bilanz. Aufwand und Ertrag gehören in die Erfolgsrechnung."
-]
-},
-"n": 3
-},
-{
-"q": "Wie nennt man die Kunden bzw. die Lieferanten, wenn man von den Konten FLL und VLL spricht?",
-"a": "Richtig: Kunden = Debitoren, Lieferanten = Kreditoren",
-"why": "Debitor = Schuldner (schuldet uns Geld) → FLL. Kreditor = Gläubiger (wir schulden ihm Geld) → VLL.",
-"mc": {
-"o": [
-"Kunden = Debitoren, Lieferanten = Kreditoren",
-"Kunden = Kreditoren, Lieferanten = Debitoren",
-"Beide heissen Debitoren.",
-"Kunden = Aktionäre, Lieferanten = Gesellschafter"
-],
-"c": 0,
-"f": [
-null,
-"Das ist vertauscht. Der Debitor schuldet uns Geld (FLL), der Kreditor ist unser Gläubiger (VLL).",
-"Debitoren sind nur die Schuldner, also die Kunden.",
-"Aktionäre und Gesellschafter sind Eigentümer des Betriebs, nicht Kunden oder Lieferanten."
-]
-},
-"n": 4
-},
-{
-"q": "Ein Kunde bezahlt seine offene Rechnung. Was geschieht auf dem Konto FLL?",
-"a": "Richtig: Es nimmt ab, die Buchung steht im Haben.",
-"why": "Zahlung des Kunden: Bank / FLL. Das Guthaben gegenüber dem Kunden verschwindet.",
-"mc": {
-"o": [
-"Es nimmt ab, die Buchung steht im Haben.",
-"Es nimmt zu, die Buchung steht im Soll.",
-"Es nimmt ab, die Buchung steht im Soll.",
-"Es bleibt unverändert, nur die Bank nimmt zu."
-],
-"c": 0,
-"f": [
-null,
-"Die Forderung erlischt, FLL nimmt also ab.",
-"Die Abnahme eines Aktivkontos steht im Haben.",
-"Die Forderung wird beglichen. Bank nimmt zu und FLL nimmt ab."
-]
-},
-"n": 5
-},
-{
-"q": "Das Konto FLL zeigt einen Anfangsbestand von 12'000. Während des Jahres werden Waren für 30'000 auf Rechnung verkauft, und Kunden bezahlen 28'000. Wie hoch ist der Schlussbestand, auf welcher Seite des Kontos steht der Saldo, und wohin wird er übertragen?",
-"a": "Schlussbestand = 12'000 + 30'000 − 28'000 = 14'000.\nSoll: Anfangsbestand 12'000 + Verkäufe 30'000 = 42'000. Haben: Zahlungen 28'000 + Saldo 14'000 = 42'000.\nDer Saldo 14'000 steht im Haben und wird in die Schlussbilanz auf die Aktivseite übertragen.",
-"why": "Beim Abschluss wird der Saldo auf der kleineren Seite eingetragen, damit beide Seiten gleich gross sind. Bei einem Aktivkonto steht er im Haben und erscheint als Aktivum in der Schlussbilanz.",
-"n": 6
-},
-{
-"q": "Das Konto VLL zeigt einen Anfangsbestand von 8'000. Während des Jahres werden Waren für 25'000 auf Rechnung eingekauft, und Lieferanten werden mit 27'000 bezahlt. Wie hoch ist der Schlussbestand, auf welcher Seite steht der Saldo, und wohin wird er übertragen?",
-"a": "Schlussbestand = 8'000 + 25'000 − 27'000 = 6'000.\nHaben: Anfangsbestand 8'000 + Einkäufe 25'000 = 33'000. Soll: Zahlungen 27'000 + Saldo 6'000 = 33'000.\nDer Saldo 6'000 steht im Soll und wird in die Schlussbilanz auf die Passivseite übertragen.",
-"why": "Bei einem Passivkonto ist es umgekehrt: Der Anfangsbestand und die Zunahmen stehen im Haben, der Saldo steht im Soll und kommt in der Schlussbilanz zu den Passiven.",
-"n": 7
-},
-{
-"q": "Das Konto FLL hat einen Schlussbestand von 14'000. Was bedeutet das?",
-"a": "Richtig: Kunden schulden uns am Jahresende noch 14'000.",
-"mc": {
-"o": [
-"Kunden schulden uns am Jahresende noch 14'000.",
-"Wir schulden unseren Lieferanten noch 14'000.",
-"Kunden haben im Jahr 14'000 bezahlt.",
-"Wir haben 14'000 Gewinn gemacht."
-],
-"c": 0,
-"f": [
-null,
-"Das wäre der Schlussbestand von VLL.",
-"Der Schlussbestand ist der noch offene Betrag, nicht die Summe der Zahlungen.",
-"Der Gewinn steht in der Erfolgsrechnung, nicht in einem Bestandeskonto."
-]
-},
-"n": 8
-},
-{
-"q": "Wo steht der Anfangsbestand des Kontos VLL im neuen Jahr, und woher kommt er?",
-"a": "Richtig: Im Haben, übernommen aus der Eröffnungsbilanz (Passivseite)",
-"mc": {
-"o": [
-"Im Haben, übernommen aus der Eröffnungsbilanz (Passivseite)",
-"Im Soll, übernommen aus der Eröffnungsbilanz",
-"Im Haben, berechnet aus der Erfolgsrechnung",
-"Es gibt keinen Anfangsbestand, VLL beginnt immer bei null."
-],
-"c": 0,
-"f": [
-null,
-"VLL ist ein Passivkonto. Sein Anfangsbestand steht im Haben.",
-"Anfangsbestände kommen aus der Eröffnungsbilanz, die der Schlussbilanz des Vorjahrs entspricht.",
-"Bestandeskonten werden weitergeführt. Offene Rechnungen bleiben über den Jahreswechsel bestehen."
-]
-},
-"n": 9
-}
-],
-"id": "f1"
-},
-{
-"title": "Geschäftsfälle auf Rechnung buchen",
-"lz": "Kapitel 8 · Kauf, Verkauf, Dienstleistungen, Sachanlagen",
-"qs": [
-{
-"q": "Wir kaufen Waren für 4'500 auf Rechnung. Wie lautet der Buchungssatz?",
-"a": "Warenaufwand / VLL 4'500",
-"why": "Waren, die wir weiterverkaufen, sind Warenaufwand (Soll). Wir schulden das Geld dem Lieferanten, also nimmt VLL zu (Haben).",
-"n": 10
-},
-{
-"q": "Wir verkaufen Waren für 7'200 auf Rechnung. Wie lautet der Buchungssatz?",
-"a": "Richtig: FLL / Warenerlöse 7'200",
-"why": "Verkauf auf Rechnung: Forderung nimmt zu (FLL im Soll), Ertrag entsteht (Warenerlöse im Haben).",
-"mc": {
-"o": [
-"FLL / Warenerlöse 7'200",
-"Warenerlöse / FLL 7'200",
-"Bank / Warenerlöse 7'200",
-"FLL / Warenaufwand 7'200"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht: Die Forderung nimmt zu (Aktivkonto: Soll), der Erlös steht im Haben.",
-"Der Kunde hat noch nicht bezahlt. Es entsteht eine Forderung (FLL), kein Bankeingang.",
-"Ein Verkauf ist Ertrag (Warenerlöse), nicht Aufwand."
-]
-},
-"n": 11
-},
-{
-"q": "Eine Werbeagentur stellt uns für eine Kampagne 1'800 in Rechnung. Wir haben noch nicht bezahlt. Wie lautet der Buchungssatz?",
-"a": "Werbeaufwand / VLL 1'800",
-"why": "Bezogene Dienstleistungen sind Aufwand (Soll). Weil wir nicht bezahlt haben, steht die Schuld bei VLL (Haben).",
-"n": 12
-},
-{
-"q": "Wir stellen einem Kunden für eine Beratung 3'200 in Rechnung. Wie lautet der Buchungssatz?",
-"a": "FLL / Dienstleistungserlöse 3'200",
-"why": "Erbrachte Dienstleistungen sind Ertrag (Haben). Weil der Kunde noch nicht bezahlt hat, entsteht eine Forderung (FLL im Soll).",
-"n": 13
-},
-{
-"q": "Wir kaufen einen Lieferwagen für 28'000 auf Rechnung. Wie lautet der Buchungssatz?",
-"a": "Richtig: Fahrzeuge / VLL 28'000",
-"why": "Sachanlagen sind Aktivkonten. Kauf auf Rechnung: Sachanlage im Soll, VLL im Haben.",
-"mc": {
-"o": [
-"Fahrzeuge / VLL 28'000",
-"Fahrzeugaufwand / VLL 28'000",
-"Warenaufwand / VLL 28'000",
-"VLL / Fahrzeuge 28'000"
-],
-"c": 0,
-"f": [
-null,
-"Ein Lieferwagen wird mehrere Jahre genutzt. Er ist Vermögen (Sachanlage, Aktivkonto) und kein Aufwand im Kaufjahr.",
-"Warenaufwand gibt es nur für Handelswaren, die wir weiterverkaufen.",
-"Soll und Haben sind vertauscht: Das Fahrzeug nimmt zu (Soll), die Schuld ebenfalls (Haben)."
-]
-},
-"n": 14
-},
-{
-"q": "Warum bucht man den Kauf von Büromobiliar nicht auf Warenaufwand?",
-"a": "Mobiliar wird nicht weiterverkauft, sondern über mehrere Jahre im Betrieb genutzt. Es ist Vermögen (Aktivkonto «Mobiliar», Sachanlage). Warenaufwand ist nur für Handelswaren, die wir weiterverkaufen.",
-"why": "Sachanlagen stehen in der Bilanz. Der Kauf auf Rechnung lautet: Mobiliar / VLL.",
-"n": 15
-},
-{
-"q": "Ein Kunde bezahlt eine Rechnung über 7'200 durch Überweisung auf unser Bankkonto. Wie lautet der Buchungssatz?",
-"a": "Bank / FLL 7'200",
-"why": "Die flüssigen Mittel nehmen zu (Bank im Soll), die Forderung nimmt ab (FLL im Haben).",
-"n": 16
-},
-{
-"q": "Wir bezahlen eine Lieferantenrechnung über 4'500 vom Postkonto. Wie lautet der Buchungssatz?",
-"a": "Richtig: VLL / Post 4'500",
-"why": "Bezahlen einer Rechnung: Die Schuld nimmt ab (VLL im Soll), die flüssigen Mittel nehmen ab (im Haben).",
-"mc": {
-"o": [
-"VLL / Post 4'500",
-"Post / VLL 4'500",
-"Warenaufwand / Post 4'500",
-"VLL / Bank 4'500"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht: Die Schuld nimmt ab (Soll), das Postguthaben nimmt ab (Haben).",
-"Der Aufwand wurde schon beim Einkauf gebucht. Jetzt wird nur die Schuld bezahlt.",
-"Wir haben vom Postkonto bezahlt, nicht von der Bank."
-]
-},
-"n": 17
-},
-{
-"q": "Buche: a) Einkauf von Waren auf Rechnung 3'000. b) Eine Garage repariert unseren Lieferwagen, Rechnung 400. c) Verkauf von Waren auf Rechnung 5'500. d) Wir bezahlen die Warenrechnung aus a) per Bank.",
-"a": "a) Warenaufwand / VLL 3'000\nb) Reparaturaufwand / VLL 400\nc) FLL / Warenerlöse 5'500\nd) VLL / Bank 3'000",
-"why": "Jede Rechnung wird sofort bei Erhalt bzw. Ausstellung gebucht. Die Zahlung ist ein eigener, späterer Geschäftsfall.",
-"n": 18
-},
-{
-"q": "Welche Konten werden angesprochen, wenn wir einem Kunden eine Dienstleistung in Rechnung stellen?",
-"a": "Richtig: FLL im Soll, Dienstleistungserlöse im Haben",
-"mc": {
-"o": [
-"FLL im Soll, Dienstleistungserlöse im Haben",
-"Bank im Soll, Dienstleistungserlöse im Haben",
-"Dienstleistungserlöse im Soll, FLL im Haben",
-"VLL im Soll, Dienstleistungsaufwand im Haben"
-],
-"c": 0,
-"f": [
-null,
-"Der Kunde hat noch nicht bezahlt. Es entsteht erst eine Forderung.",
-"Soll und Haben sind vertauscht.",
-"Das wäre der Bezug einer Dienstleistung, nicht die Erbringung."
-]
-},
-"n": 19
-}
-],
-"id": "f2"
-},
-{
-"title": "Rücksendungen, Rabatte, Skonti: Begriffe und Berechnung",
-"lz": "Kapitel 8 · Erklären und berechnen",
-"qs": [
-{
-"q": "Erkläre die Begriffe Rücksendung, Rabatt und Skonto in je ein bis zwei Sätzen.",
-"a": "Rücksendung: Der Käufer sendet fehlerhafte, falsche oder nicht bestellte Ware zurück. Die Rechnung wird um den Wert der Ware gekürzt.\nRabatt: Preisnachlass (z. B. Mengen-, Treue- oder Sonderrabatt). Er steht entweder schon auf der Rechnung, oder er wird nachträglich gewährt.\nSkonto: Abzug vom Rechnungsbetrag, wenn der Kunde innerhalb der Skontofrist bezahlt. Er belohnt die rasche Zahlung.",
-"why": "Zeitpunkt: Rabatt auf der Rechnung oder nachträglich, Rücksendung nach der Lieferung, Skonto bei der Zahlung. Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung.",
-"n": 20
-},
-{
-"q": "Wann wird ein Rabatt berücksichtigt?",
-"a": "Richtig: Entweder schon auf der Rechnung (dann wird nur der Nettobetrag gebucht) oder nachträglich (dann wird er wie eine Rücksendung gebucht).",
-"mc": {
-"o": [
-"Entweder schon auf der Rechnung (dann wird nur der Nettobetrag gebucht) oder nachträglich (dann wird er wie eine Rücksendung gebucht).",
-"Nur bei der Zahlung, wenn der Kunde rechtzeitig bezahlt.",
-"Nur wenn der Kunde Ware zurücksendet.",
-"Er wird nie gebucht, weil er den Gewinn nicht verändert."
-],
-"c": 0,
-"f": [
-null,
-"Das ist der Skonto. Ein Rabatt hängt an der Menge, an Treue oder an einer Vereinbarung.",
-"Das ist die Rücksendung, kein Rabatt.",
-"Ein nachträglich gewährter Rabatt mindert den Erlös bzw. den Aufwand und wird gebucht."
-]
-},
-"n": 21
-},
-{
-"q": "Wann darf der Kunde den Skonto abziehen?",
-"a": "Richtig: Wenn er innerhalb der vereinbarten Skontofrist bezahlt.",
-"mc": {
-"o": [
-"Wenn er innerhalb der vereinbarten Skontofrist bezahlt.",
-"Immer, sobald er bezahlt.",
-"Nur bei der Bestellung grosser Mengen.",
-"Nur wenn er Ware zurücksendet."
-],
-"c": 0,
-"f": [
-null,
-"Skonto gibt es nur für rasche Zahlung innerhalb der Frist.",
-"Das wäre ein Mengenrabatt.",
-"Das ist eine Rücksendung."
-]
-},
-"n": 22
-},
-{
-"q": "Der Listenpreis (Bruttokreditankaufspreis) einer Warenlieferung beträgt 8'000. Der Lieferant gewährt 15 % Rabatt. Wie hoch sind der Rabatt in CHF und der Rechnungsbetrag?",
-"a": "Rabatt = 8'000 × 15 % = 1'200.\nRechnungsbetrag (Nettokreditankaufspreis) = 8'000 − 1'200 = 6'800.",
-"why": "Rabatt = Listenpreis × Rabattsatz. Der Rechnungsbetrag ist der Listenpreis minus Rabatt.",
-"n": 23
-},
-{
-"q": "Eine Rechnung lautet auf 6'800 (nach Rabatt). Der Kunde zahlt innerhalb der Skontofrist und zieht 2 % Skonto ab. Wie viel überweist er?",
-"a": "Richtig: 6'664",
-"why": "Skonto = 6'800 × 2 % = 136. Zahlung = 6'800 − 136 = 6'664.",
-"mc": {
-"o": [
-"6'664",
-"6'640",
-"6'936",
-"136"
-],
-"c": 0,
-"f": [
-null,
-"Der Skonto wurde vom Listenpreis (8'000) berechnet. Er wird vom Rechnungsbetrag nach Rabatt (6'800) berechnet.",
-"Skonto wird abgezogen, nicht addiert.",
-"Das ist der Skonto selbst. Gefragt ist der Betrag, den der Kunde überweist."
-]
-},
-"n": 24
-},
-{
-"q": "Eine Rechnung lautet auf 12'500 (bereits nach Rabatt). Wir senden Waren für 1'500 zurück und zahlen den Rest innerhalb der Skontofrist mit 3 % Skonto. Wie hoch sind der Skonto und der Überweisungsbetrag?",
-"a": "Restbetrag nach Rücksendung = 12'500 − 1'500 = 11'000.\nSkonto = 11'000 × 3 % = 330.\nÜberweisung = 11'000 − 330 = 10'670.",
-"why": "Der Skonto wird auf dem Betrag berechnet, der nach Rabatt und Rücksendung noch geschuldet ist.",
-"n": 25
-},
-{
-"q": "Auf welchem Betrag wird der Skonto berechnet?",
-"a": "Richtig: Auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendungen",
-"mc": {
-"o": [
-"Auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendungen",
-"Auf dem Listenpreis vor Rabatt",
-"Auf dem Betrag, den der Kunde schon bezahlt hat",
-"Auf dem Gewinn des Verkäufers"
-],
-"c": 0,
-"f": [
-null,
-"Der Rabatt ist schon abgezogen. Der Skonto gilt nur für den Betrag, der wirklich noch geschuldet ist.",
-"Der Skonto wird auf dem geschuldeten Betrag berechnet, der jetzt bezahlt wird.",
-"Mit dem Gewinn hat der Skonto nichts zu tun."
-]
-},
-"n": 26
-},
-{
-"q": "«Zahlbar innert 10 Tagen mit 2 % Skonto, innert 30 Tagen netto.» Was bedeutet das?",
-"a": "Richtig: Bis zum 10. Tag darf der Kunde 2 % abziehen, bis zum 30. Tag muss er den vollen Rechnungsbetrag bezahlen.",
-"mc": {
-"o": [
-"Bis zum 10. Tag darf der Kunde 2 % abziehen, bis zum 30. Tag muss er den vollen Rechnungsbetrag bezahlen.",
-"Der Kunde muss nach 10 Tagen 2 % Zins bezahlen.",
-"Der Kunde bekommt auf jede Rechnung 2 % Rabatt und zahlt nach 30 Tagen.",
-"Nach 30 Tagen darf der Kunde immer noch 2 % abziehen."
-],
-"c": 0,
-"f": [
-null,
-"Das wäre ein Verzugszins. Skonto ist ein Abzug, kein Zuschlag.",
-"Skonto gilt nur bei Zahlung innerhalb der kurzen Frist.",
-"Nach Ablauf der Skontofrist (10 Tage) ist der volle Betrag zu bezahlen."
-]
-},
-"n": 27
-},
-{
-"q": "Listenpreis 3'200, Rabatt 25 %, danach 2 % Skonto bei rascher Zahlung. Berechne Rabatt, Rechnungsbetrag, Skonto und Zahlungsbetrag.",
-"a": "Rabatt = 3'200 × 25 % = 800.\nRechnungsbetrag = 3'200 − 800 = 2'400.\nSkonto = 2'400 × 2 % = 48.\nZahlungsbetrag = 2'400 − 48 = 2'352.",
-"why": "Erst Rabatt vom Listenpreis, dann Skonto vom Rechnungsbetrag.",
-"n": 28
-},
-{
-"q": "Nach einem Rabatt von 20 % beträgt der Rechnungsbetrag 4'800. Wie hoch war der Listenpreis?",
-"a": "Richtig: 6'000",
-"why": "Rechnungsbetrag = 80 % des Listenpreises. Listenpreis = 4'800 ÷ 0.8 = 6'000.",
-"mc": {
-"o": [
-"6'000",
-"5'760",
-"3'840",
-"5'000"
-],
-"c": 0,
-"f": [
-null,
-"20 % wurden auf den Nettopreis aufgeschlagen. Der Rabatt wurde aber vom Listenpreis berechnet.",
-"Der Rabatt wurde ein zweites Mal abgezogen. Gesucht ist der Betrag vor dem Rabatt.",
-"Prüfe: 80 % des Listenpreises müssen 4'800 ergeben. 5'000 × 0.8 = 4'000."
-]
-},
-"n": 29
-},
-{
-"q": "Worin unterscheiden sich ein Rabatt auf der Rechnung, ein nachträglicher Rabatt und ein Skonto bei der Verbuchung?",
-"a": "Rabatt auf der Rechnung: Er steht schon im Rechnungsbetrag, gebucht wird nur der Nettobetrag.\nNachträglicher Rabatt (auch Sonderrabatt bei der Zahlung): Er wird gebucht wie eine Rücksendung. Käufer: VLL / Warenaufwand. Verkäufer: Warenerlöse / FLL.\nSkonto: Er entsteht erst bei rascher Zahlung und wird auf denselben Konten gebucht wie ein nachträglicher Rabatt.",
-"why": "Rabatt und Skonto mindern beide den Preis. Nach der Rechnungsstellung gewährt, werden sie als Aufwands- bzw. Erlösminderung gebucht.",
-"n": 30
-}
-],
-"id": "f3"
-},
-{
-"title": "Rücksendungen, Rabatte, Skonti verbuchen",
-"lz": "Kapitel 8 · Sicht des Käufers und des Verkäufers",
-"qs": [
-{
-"q": "Wir senden unserem Lieferanten Waren im Wert von 900 zurück. Die Rechnung ist noch offen. Wie bucht der Käufer?",
-"a": "VLL / Warenaufwand 900",
-"why": "Die Schuld sinkt (VLL im Soll), und der Einkauf wird teilweise rückgängig gemacht (Haben auf Warenaufwand).",
-"n": 31
-},
-{
-"q": "Ein Kunde sendet uns Waren im Wert von 600 zurück. Die Rechnung ist noch offen. Wie bucht der Verkäufer?",
-"a": "Warenerlöse / FLL 600",
-"why": "Der Verkauf wird teilweise rückgängig gemacht: Der Erlös sinkt (Soll auf Warenerlöse), die Forderung sinkt (FLL im Haben).",
-"n": 32
-},
-{
-"q": "Wir erhalten eine Rechnung für Waren: Listenpreis 8'000, abzüglich 15 % Rabatt. Wie lautet der Buchungssatz beim Einkauf?",
-"a": "Richtig: Warenaufwand / VLL 6'800",
-"why": "Bei einem Rabatt auf der Rechnung wird nicht separat gebucht. Man bucht den Rechnungsbetrag nach Rabatt.",
-"mc": {
-"o": [
-"Warenaufwand / VLL 6'800",
-"Warenaufwand / VLL 8'000",
-"Warenaufwand / VLL 1'200",
-"VLL / Warenaufwand 6'800"
-],
-"c": 0,
-"f": [
-null,
-"Der Rabatt ist schon abgezogen: Wir schulden nur 6'800.",
-"1'200 ist der Rabatt. Gebucht wird der Rechnungsbetrag.",
-"Soll und Haben sind vertauscht: Ein Einkauf erhöht den Aufwand (Soll) und die Schuld (Haben)."
-]
-},
-"n": 33
-},
-{
-"q": "Wir bezahlen eine Warenrechnung über 6'800 per Bank und ziehen 2 % Skonto ab. Wie bucht der Käufer?",
-"a": "VLL / Bank 6'664\nVLL / Warenaufwand 136  (Skonto)",
-"why": "Die Schuld nimmt um den ganzen Rechnungsbetrag ab (6'800): 6'664 über die Bank, 136 als Skonto. Weil der Käufer weniger zahlt, mindert der Skonto den Einkaufspreis (Haben auf Warenaufwand).",
-"n": 34
-},
-{
-"q": "Ein Kunde bezahlt eine Rechnung über 6'800 per Bank und zieht 2 % Skonto ab. Wie bucht der Verkäufer?",
-"a": "Bank / FLL 6'664\nWarenerlöse / FLL 136  (Skonto)",
-"why": "Die Forderung nimmt um den ganzen Rechnungsbetrag ab (6'800): 6'664 kommen auf die Bank, 136 sind Skonto. Der Skonto mindert den Erlös (Soll auf Warenerlöse).",
-"n": 35
-},
-{
-"q": "Auf welchem Konto und auf welcher Seite bucht der Käufer den Skonto?",
-"a": "Richtig: Warenaufwand, Haben (Minderung des Einkaufspreises)",
-"mc": {
-"o": [
-"Warenaufwand, Haben (Minderung des Einkaufspreises)",
-"Warenaufwand, Soll",
-"Warenerlöse, Haben",
-"Bank, Soll"
-],
-"c": 0,
-"f": [
-null,
-"Das würde den Aufwand erhöhen. Der Skonto verbilligt aber den Einkauf.",
-"Warenerlöse gehören zum Verkauf. Der Käufer hat hier keinen Erlös.",
-"Auf der Bank erscheint nur der Betrag, der tatsächlich bezahlt wird."
-]
-},
-"n": 36
-},
-{
-"q": "Auf welchem Konto und auf welcher Seite bucht der Verkäufer den gewährten Skonto?",
-"a": "Richtig: Warenerlöse, Soll (Erlösminderung)",
-"mc": {
-"o": [
-"Warenerlöse, Soll (Erlösminderung)",
-"Warenerlöse, Haben",
-"Warenaufwand, Haben",
-"FLL, Soll"
-],
-"c": 0,
-"f": [
-null,
-"Haben würde den Erlös erhöhen. Der Verkäufer erhält aber weniger Geld.",
-"Warenaufwand gehört zum Einkauf.",
-"Die Forderung nimmt ab, FLL wird also im Haben gebucht."
-]
-},
-"n": 37
-},
-{
-"q": "Ein Kunde sendet Waren im Wert von 900 zurück. Wie lautet der Buchungssatz des Verkäufers?",
-"a": "Richtig: Warenerlöse / FLL 900",
-"mc": {
-"o": [
-"Warenerlöse / FLL 900",
-"FLL / Warenerlöse 900",
-"Warenaufwand / FLL 900",
-"VLL / Warenaufwand 900"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht.",
-"Der Verkäufer korrigiert seinen Erlös, nicht seinen Aufwand.",
-"Das ist die Buchung des Käufers."
-]
-},
-"n": 38
-},
-{
-"q": "Wir kaufen Waren für 10'000 (Rechnungsbetrag nach Rabatt). Wir senden Waren für 1'000 zurück und bezahlen den Rest per Bank innerhalb der Skontofrist mit 2 % Skonto. Buche alle drei Geschäftsfälle.",
-"a": "Einkauf: Warenaufwand / VLL 10'000\nRücksendung: VLL / Warenaufwand 1'000\nZahlung: VLL / Bank 8'820\nSkonto: VLL / Warenaufwand 180",
-"why": "Restschuld = 10'000 − 1'000 = 9'000. Skonto = 9'000 × 2 % = 180. Überweisung = 9'000 − 180 = 8'820.",
-"n": 39
-},
-{
-"q": "Wir verkaufen Waren für 15'000 (Rechnungsbetrag nach Rabatt). Ein Kunde sendet Waren für 2'000 zurück und bezahlt den Rest per Bank innerhalb der Skontofrist mit 2 % Skonto. Buche alle drei Geschäftsfälle.",
-"a": "Verkauf: FLL / Warenerlöse 15'000\nRücksendung: Warenerlöse / FLL 2'000\nZahlung: Bank / FLL 12'740\nSkonto: Warenerlöse / FLL 260",
-"why": "Restforderung = 15'000 − 2'000 = 13'000. Skonto = 13'000 × 2 % = 260. Bankeingang = 13'000 − 260 = 12'740.",
-"n": 40
-},
-{
-"q": "Ein Kunde bezahlt eine Rechnung über 5'000 erst nach Ablauf der Skontofrist per Bank. Wie bucht der Verkäufer die Zahlung?",
-"a": "Richtig: Bank / FLL 5'000",
-"why": "Ohne Skonto zahlt der Kunde den vollen Betrag. Es gibt keine Skontobuchung.",
-"mc": {
-"o": [
-"Bank / FLL 5'000",
-"Bank / FLL 4'900 und Warenerlöse / FLL 100",
-"FLL / Bank 5'000",
-"Bank / Warenerlöse 5'000"
-],
-"c": 0,
-"f": [
-null,
-"Die Frist ist abgelaufen. Skonto darf nicht mehr abgezogen werden.",
-"Soll und Haben sind vertauscht.",
-"Der Erlös wurde schon bei der Rechnungsstellung gebucht. Jetzt wird nur die Forderung beglichen."
-]
-},
-"n": 41
-}
-],
-"id": "f4"
-},
-{
-"title": "Offene Rechnungsbeträge berechnen und Zahlungen verbuchen",
-"lz": "Kapitel 8 · Offene Posten und Zahlungen",
-"qs": [
-{
-"q": "Wir haben eine Rechnung über 9'600 erhalten und zahlen davon 4'000 vom Postkonto. Wie hoch ist der offene Betrag, und wie bucht der Käufer die Teilzahlung?",
-"a": "Offen: 9'600 − 4'000 = 5'600.\nVLL / Post 4'000",
-"why": "Eine Teilzahlung vermindert die Schuld nur um den bezahlten Betrag. Der Rest bleibt in VLL stehen.",
-"n": 42
-},
-{
-"q": "Eine Rechnung lautet auf 9'600. Wir senden Waren für 1'200 zurück und zahlen 3'000 an. Wie hoch ist der offene Betrag?",
-"a": "9'600 − 1'200 − 3'000 = 5'400.",
-"why": "Offener Betrag = Rechnung − Rücksendungen − bereits bezahlte Beträge.",
-"n": 43
-},
-{
-"q": "Eine Rechnung lautet auf 14'000. Es gab eine Rücksendung von 2'000 und eine Teilzahlung von 5'000. Wie hoch ist der offene Betrag?",
-"a": "Richtig: 7'000",
-"why": "14'000 − 2'000 − 5'000 = 7'000.",
-"mc": {
-"o": [
-"7'000",
-"9'000",
-"12'000",
-"21'000"
-],
-"c": 0,
-"f": [
-null,
-"Die Rücksendung wurde nicht abgezogen.",
-"Die Teilzahlung wurde nicht abgezogen.",
-"Alles zusammengezählt. Rücksendung und Teilzahlung vermindern den offenen Betrag."
-]
-},
-"n": 44
-},
-{
-"q": "Eine Warenrechnung lautet auf 7'500. Wir senden Waren für 500 zurück und bezahlen den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Berechne den Überweisungsbetrag und buche als Käufer.",
-"a": "Rest = 7'500 − 500 = 7'000. Skonto = 7'000 × 2 % = 140. Überweisung = 6'860.\nVLL / Warenaufwand 500  (Rücksendung)\nVLL / Bank 6'860\nVLL / Warenaufwand 140  (Skonto)",
-"why": "VLL nimmt insgesamt um die ganze Rechnung ab: 500 + 6'860 + 140 = 7'500.",
-"n": 45
-},
-{
-"q": "Der Verkäufer hat eine Rechnung über 7'500 gestellt. Der Kunde sendet Waren für 500 zurück und überweist 6'860 mit 2 % Skonto. Wie bucht der Verkäufer die Zahlung?",
-"a": "Richtig: Bank / FLL 6'860 und Warenerlöse / FLL 140",
-"mc": {
-"o": [
-"Bank / FLL 6'860 und Warenerlöse / FLL 140",
-"Bank / FLL 7'000",
-"Bank / FLL 6'860 und Warenaufwand / FLL 140",
-"Bank / Warenerlöse 6'860"
-],
-"c": 0,
-"f": [
-null,
-"Der Kunde hat nur 6'860 überwiesen. Die Differenz von 140 ist Skonto.",
-"Der Verkäufer hat keinen Warenaufwand aus diesem Geschäft. Der Skonto mindert seine Warenerlöse.",
-"Der Erlös wurde schon bei der Rechnungsstellung gebucht. Die Zahlung gleicht die Forderung aus."
-]
-},
-"n": 46
-},
-{
-"q": "Das Konto FLL beginnt mit einem Anfangsbestand von 20'000. (1) Verkäufe auf Rechnung 18'000. (2) Kunden senden Waren für 3'000 zurück. (3) Ein Kunde zahlt eine Rechnung über 15'000 per Bank ohne Skonto. (4) Ein Kunde zahlt eine Rechnung über 5'000 per Bank mit 2 % Skonto (er überweist 4'900). Wie hoch ist der Schlussbestand?",
-"a": "20'000 + 18'000 − 3'000 − 15'000 − 5'000 = 15'000.\nBei (4) nimmt FLL um den ganzen Rechnungsbetrag 5'000 ab: 4'900 über die Bank, 100 als Skonto.",
-"why": "FLL nimmt immer um den vollen Rechnungsbetrag ab, auch wenn der Kunde wegen des Skontos weniger überweist.",
-"n": 47
-},
-{
-"q": "Ein Kunde überweist 4'900 statt 5'000, weil er 2 % Skonto abzieht. Um wie viel nimmt FLL ab?",
-"a": "Richtig: 5'000",
-"why": "FLL: 4'900 (Bank) + 100 (Skonto) = 5'000.",
-"mc": {
-"o": [
-"5'000",
-"4'900",
-"100",
-"5'100"
-],
-"c": 0,
-"f": [
-null,
-"Das ist nur der Bankbetrag. Die Forderung von 5'000 ist ganz erloschen.",
-"Das ist nur der Skonto. Die Forderung nimmt um den vollen Rechnungsbetrag ab.",
-"Der Skonto wird nicht aufgeschlagen."
-]
-},
-"n": 48
-},
-{
-"q": "Der Kunde zahlt eine Rechnung über 3'800 erst nach Ablauf der Skontofrist (Skonto wäre 2 % gewesen) per Post. Wie bucht der Verkäufer? Darf der Kunde noch Skonto abziehen?",
-"a": "Post / FLL 3'800\nNein, nach Ablauf der Frist muss der volle Betrag bezahlt werden.",
-"why": "Skonto gibt es nur innerhalb der Frist. Danach gilt der volle Rechnungsbetrag.",
-"n": 49
-},
-{
-"q": "Eine Rechnung über 4'000 wird innerhalb der Frist mit 3 % Skonto bezahlt. Wie viel wird überwiesen?",
-"a": "Richtig: 3'880",
-"why": "3 % von 4'000 = 120. Überweisung = 4'000 − 120 = 3'880.",
-"mc": {
-"o": [
-"3'880",
-"4'120",
-"120",
-"3'600"
-],
-"c": 0,
-"f": [
-null,
-"Der Skonto wird abgezogen, nicht aufgeschlagen.",
-"Das ist nur der Skonto. Gefragt ist der Überweisungsbetrag.",
-"Gerechnet mit 10 % statt 3 %."
-]
-},
-"n": 50
-}
-],
-"id": "f5"
-},
-{
-"title": "Wareneinkauf verbuchen (inkl. Bezugskosten)",
-"lz": "Kapitel 9 · Einkauf",
-"qs": [
-{
-"q": "Was sind Bezugskosten? Nenne drei Beispiele und sage, auf welchem Konto sie verbucht werden.",
-"a": "Bezugskosten sind Kosten, die beim Einkauf anfallen, bis die Ware im Lager ist: z. B. Fracht, Transportversicherung, Zoll, Verpackung. Sie werden im Soll auf Warenaufwand gebucht und erhöhen den Einstandspreis.",
-"why": "Bezugskosten gehören zum Einkauf. Sie machen die Ware teurer: Soll Warenaufwand.",
-"n": 51
-},
-{
-"q": "Wir bezahlen für gerade eingekaufte Waren 250 Fracht vom Postkonto. Wie lautet der Buchungssatz?",
-"a": "Warenaufwand / Post 250",
-"why": "Bezugskosten erhöhen den Warenaufwand (Soll). Das Postguthaben nimmt ab (Haben).",
-"n": 52
-},
-{
-"q": "Welche Wirkung haben Bezugskosten?",
-"a": "Richtig: Sie erhöhen den Einstandspreis der Ware.",
-"mc": {
-"o": [
-"Sie erhöhen den Einstandspreis der Ware.",
-"Sie vermindern den Einstandspreis der Ware.",
-"Sie sind Ertrag.",
-"Sie ändern den Einstandspreis nicht, weil sie auf einem anderen Konto stehen."
-],
-"c": 0,
-"f": [
-null,
-"Fracht und Zoll machen die Ware teurer, nicht billiger.",
-"Bezugskosten sind Aufwand, kein Ertrag.",
-"Bezugskosten gehören zum Einstandspreis. Sie werden auf Warenaufwand gebucht."
-]
-},
-"n": 53
-},
-{
-"q": "Wir kaufen Waren zum Listenpreis von 12'000 mit 20 % Rabatt auf Rechnung. Die Fracht von 300 bezahlen wir bar. Danach begleichen wir die Rechnung innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche alle Geschäftsfälle und berechne den Einstandspreis.",
-"a": "Einkauf: Warenaufwand / VLL 9'600\nFracht: Warenaufwand / Kasse 300\nZahlung: VLL / Bank 9'408\nSkonto: VLL / Warenaufwand 192\nEinstandspreis = 9'600 − 192 + 300 = 9'708",
-"why": "Rabatt = 2'400, Rechnungsbetrag = 9'600. Skonto = 9'600 × 2 % = 192. Einstandspreis = Nettobarankaufspreis 9'408 + Bezugskosten 300.",
-"n": 54
-},
-{
-"q": "Wie hoch ist der Einstandspreis bei Listenpreis 12'000, Rabatt 20 %, Skonto 2 % und Bezugskosten 300?",
-"a": "Richtig: 9'708",
-"why": "12'000 − 2'400 (Rabatt) = 9'600; − 192 (Skonto) = 9'408; + 300 (Bezugskosten) = 9'708.",
-"mc": {
-"o": [
-"9'708",
-"9'900",
-"9'408",
-"9'108"
-],
-"c": 0,
-"f": [
-null,
-"Der Skonto wurde vergessen.",
-"Das ist der Nettobarankaufspreis. Die Bezugskosten fehlen.",
-"Die Bezugskosten wurden abgezogen statt addiert."
-]
-},
-"n": 55
-},
-{
-"q": "Welche Aussage über das Konto Warenaufwand beim Einkauf stimmt?",
-"a": "Richtig: Einkäufe und Bezugskosten stehen im Soll, Rücksendungen und Skonti im Haben.",
-"mc": {
-"o": [
-"Einkäufe und Bezugskosten stehen im Soll, Rücksendungen und Skonti im Haben.",
-"Rücksendungen und Skonti stehen im Soll, Einkäufe und Bezugskosten im Haben.",
-"Alle Buchungen stehen im Soll.",
-"Bezugskosten werden auf Warenerlöse gebucht."
-],
-"c": 0,
-"f": [
-null,
-"Das ist vertauscht. Einkäufe erhöhen den Aufwand (Soll), Rücksendungen und Skonti mindern ihn (Haben).",
-"Rücksendungen und Skonti vermindern den Aufwand und stehen im Haben.",
-"Bezugskosten sind Einkaufskosten und gehören auf Warenaufwand."
-]
-},
-"n": 56
-},
-{
-"q": "Die Rechnung des Lieferanten lautet: Waren 6'000 plus Fracht 200 = 6'200. Wie lautet der Buchungssatz?",
-"a": "Richtig: Warenaufwand / VLL 6'200",
-"mc": {
-"o": [
-"Warenaufwand / VLL 6'200",
-"Warenaufwand / VLL 6'000",
-"VLL / Warenaufwand 6'200",
-"Warenaufwand / VLL 5'800"
-],
-"c": 0,
-"f": [
-null,
-"Die Fracht gehört zur Schuld und zum Einstandspreis. Die Schuld beträgt 6'200.",
-"Soll und Haben sind vertauscht.",
-"Die Fracht wurde abgezogen statt addiert."
-]
-},
-"n": 57
-},
-{
-"q": "Auf dem Konto Warenaufwand stehen im Soll Einkäufe von 20'000 (netto) und Bezugskosten von 400, im Haben Rücksendungen von 1'500 und Skonti von 300. Wie hoch ist der Saldo, und was bedeutet er?",
-"a": "Soll: 20'000 + 400 = 20'400. Haben: 1'500 + 300 = 1'800.\nSaldo = 18'600 (Soll). Das ist der Einstandswert der eingekauften Waren (vor Bestandesänderung).",
-"why": "Warenaufwand vor Bestandesänderung = Einkäufe + Bezugskosten − Rücksendungen − Skonti.",
-"n": 58
-}
-],
-"id": "f6"
-},
-{
-"title": "Warenverkauf verbuchen (inkl. Versandkosten)",
-"lz": "Kapitel 9 · Verkauf",
-"qs": [
-{
-"q": "Was sind Versandkosten? Auf welchem Konto und auf welcher Seite werden sie vom Verkäufer verbucht?",
-"a": "Versandkosten sind Kosten für den Versand an den Kunden (z. B. Porto, Fracht, Verpackung), die der Verkäufer trägt. Sie werden im Soll auf Warenerlöse gebucht und vermindern den Erlös.",
-"why": "Versandkosten gehören zum Verkauf und mindern den Erlös. Bezugskosten gehören zum Einkauf und erhöhen den Warenaufwand.",
-"n": 59
-},
-{
-"q": "Wir bezahlen für den Versand verkaufter Waren an einen Kunden 180 aus der Kasse. Wie lautet der Buchungssatz?",
-"a": "Warenerlöse / Kasse 180",
-"why": "Die Versandkosten mindern den Erlös (Soll auf Warenerlöse). Die Kasse nimmt ab (Haben).",
-"n": 60
-},
-{
-"q": "Welche Wirkung haben Versandkosten, die der Verkäufer trägt, auf den Nettoerlös?",
-"a": "Richtig: Sie vermindern den Nettoerlös.",
-"mc": {
-"o": [
-"Sie vermindern den Nettoerlös.",
-"Sie erhöhen den Nettoerlös.",
-"Sie erhöhen den Einstandspreis.",
-"Sie haben keinen Einfluss auf den Erlös."
-],
-"c": 0,
-"f": [
-null,
-"Der Verkäufer hat die Kosten und erhält deshalb netto weniger.",
-"Das wären Bezugskosten beim Einkauf.",
-"Versandkosten werden im Soll auf Warenerlöse gebucht und mindern ihn."
-]
-},
-"n": 61
-},
-{
-"q": "Wir verkaufen Waren zum Listenpreis von 15'000 mit 10 % Rabatt auf Rechnung. Wir bezahlen 270 Versandkosten vom Postkonto. Der Kunde sendet Waren für 1'350 zurück und zahlt den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche alle Geschäftsfälle und berechne den Nettoerlös.",
-"a": "Verkauf: FLL / Warenerlöse 13'500\nVersandkosten: Warenerlöse / Post 270\nRücksendung: Warenerlöse / FLL 1'350\nZahlung: Bank / FLL 11'907\nSkonto: Warenerlöse / FLL 243\nNettoerlös = 13'500 − 1'350 − 243 − 270 = 11'637",
-"why": "Rechnungsbetrag = 15'000 − 1'500 = 13'500. Rest nach Rücksendung = 12'150, Skonto 2 % = 243, Bankeingang = 11'907.",
-"n": 62
-},
-{
-"q": "Eine Verkaufsrechnung lautet auf 13'500. Der Kunde sendet Waren für 1'350 zurück, wir gewähren 243 Skonto und tragen 270 Versandkosten. Wie hoch ist der Nettoerlös?",
-"a": "Richtig: 11'637",
-"why": "13'500 − 1'350 − 243 − 270 = 11'637.",
-"mc": {
-"o": [
-"11'637",
-"11'907",
-"12'150",
-"13'500"
-],
-"c": 0,
-"f": [
-null,
-"Die Versandkosten wurden vergessen.",
-"Skonto und Versandkosten fehlen.",
-"Das ist der Rechnungsbetrag. Rücksendung, Skonto und Versandkosten mindern den Erlös."
-]
-},
-"n": 63
-},
-{
-"q": "Welche Posten stehen im Soll von Warenerlöse?",
-"a": "Richtig: Rücksendungen von Kunden, gewährte Skonti und Versandkosten",
-"mc": {
-"o": [
-"Rücksendungen von Kunden, gewährte Skonti und Versandkosten",
-"Verkäufe auf Rechnung",
-"Einkäufe und Bezugskosten",
-"Nur die Rücksendungen"
-],
-"c": 0,
-"f": [
-null,
-"Verkäufe sind Ertrag und stehen im Haben.",
-"Das ist Warenaufwand, ein anderes Konto.",
-"Auch Skonti und Versandkosten mindern die Erlöse."
-]
-},
-"n": 64
-},
-{
-"q": "Auf dem Konto Warenerlöse stehen im Haben Verkäufe von 80'000, im Soll Rücksendungen von 3'000, Skonti von 1'200 und Versandkosten von 800. Wie hoch ist der Saldo, und wie heisst er?",
-"a": "Soll: 3'000 + 1'200 + 800 = 5'000.\nSaldo = 80'000 − 5'000 = 75'000 (Haben). Das ist der Nettoerlös.",
-"why": "Nettoerlös = Verkäufe − Rücksendungen − Skonti − Versandkosten.",
-"n": 65
-},
-{
-"q": "Ein Kunde schuldet 6'000 und überweist wegen 2 % Skonto 5'880 auf unser Bankkonto. Wie bucht der Verkäufer?",
-"a": "Richtig: Bank / FLL 5'880 und Warenerlöse / FLL 120",
-"mc": {
-"o": [
-"Bank / FLL 5'880 und Warenerlöse / FLL 120",
-"Bank / FLL 6'000",
-"Bank / FLL 5'880 und FLL / Warenerlöse 120",
-"Bank / Warenerlöse 5'880 und FLL / Warenerlöse 120"
-],
-"c": 0,
-"f": [
-null,
-"Es sind nur 5'880 eingegangen.",
-"Der Skonto steht im Soll von Warenerlöse und im Haben von FLL.",
-"Der Erlös wurde schon beim Verkauf gebucht. Jetzt wird die Forderung ausgeglichen."
-]
-},
-"n": 66
-}
-],
-"id": "f7"
-},
-{
-"title": "Einkaufs- und Verkaufskalkulation",
-"lz": "Kapitel 9 · BKAP bis EST, BKVP bis NE",
-"qs": [
-{
-"q": "Erkläre die Begriffe der Einkaufskalkulation: BKAP, NKAP, NBAP, Bezugskosten und Einstandspreis (EST). Wie hängen sie zusammen?",
-"a": "BKAP (Bruttokreditankaufspreis) = Listenpreis\n− Rabatt\n= NKAP (Nettokreditankaufspreis) = Rechnungsbetrag\n− Skonto\n= NBAP (Nettobarankaufspreis) = Betrag bei Zahlung innerhalb der Skontofrist\n+ Bezugskosten (Fracht, Zoll, …)\n= EST (Einstandspreis) = Wert, zu dem die Ware im Lager liegt",
-"why": "Der Rabatt wird vom BKAP berechnet, der Skonto vom NKAP, die Bezugskosten werden addiert.",
-"n": 67
-},
-{
-"q": "Erkläre die Begriffe der Verkaufskalkulation: BKVP, NKVP, NBVP, Versandkosten und Nettoerlös (NE). Wie hängen sie zusammen?",
-"a": "BKVP (Bruttokreditverkaufspreis) = Listenpreis\n− Rabatt\n= NKVP (Nettokreditverkaufspreis) = Rechnungsbetrag\n− Skonto\n= NBVP (Nettobarverkaufspreis) = Betrag bei Zahlung innerhalb der Skontofrist\n− Versandkosten\n= NE (Nettoerlös) = was dem Verkäufer wirklich bleibt",
-"why": "Die Verkaufskalkulation spiegelt die Einkaufskalkulation. Beim Verkauf werden die Versandkosten abgezogen, beim Einkauf die Bezugskosten addiert.",
-"n": 68
-},
-{
-"q": "Was ist der Einstandspreis (EST)?",
-"a": "Richtig: Nettobarankaufspreis plus Bezugskosten",
-"mc": {
-"o": [
-"Nettobarankaufspreis plus Bezugskosten",
-"Bruttokreditankaufspreis minus Rabatt",
-"Nettokreditankaufspreis minus Skonto",
-"Nettoerlös plus Bruttogewinn"
-],
-"c": 0,
-"f": [
-null,
-"Das ist der Nettokreditankaufspreis (NKAP).",
-"Das ist der Nettobarankaufspreis (NBAP). Es fehlen die Bezugskosten.",
-"Der Bruttogewinn wird vom Nettoerlös abgezogen, nicht addiert: EST = NE − Bruttogewinn."
-]
-},
-"n": 69
-},
-{
-"q": "Einkaufskalkulation: Listenpreis 8'000, Rabatt 15 %, Skonto 2 %, Bezugskosten 250. Berechne NKAP, NBAP und EST.",
-"a": "Rabatt = 1'200 → NKAP = 6'800\nSkonto = 136 → NBAP = 6'664\n+ Bezugskosten 250 → EST = 6'914",
-"why": "Reihenfolge: Rabatt vom BKAP, Skonto vom NKAP, dann Bezugskosten addieren.",
-"n": 70
-},
-{
-"q": "Einkaufskalkulation: BKAP 20'000, Rabatt 10 %, Skonto 3 %, Bezugskosten 400. Wie hoch ist der Einstandspreis?",
-"a": "Richtig: 17'860",
-"why": "NKAP = 18'000; Skonto = 540; NBAP = 17'460; EST = 17'860.",
-"mc": {
-"o": [
-"17'860",
-"18'400",
-"17'460",
-"17'800"
-],
-"c": 0,
-"f": [
-null,
-"Der Skonto wurde vergessen.",
-"Das ist der NBAP. Die Bezugskosten fehlen.",
-"Der Skonto wurde vom BKAP berechnet. Er gilt für den NKAP (nach Rabatt)."
-]
-},
-"n": 71
-},
-{
-"q": "Rückwärtsrechnung: Der Einstandspreis beträgt 5'050. Darin sind 150 Bezugskosten enthalten. Der Lieferant gewährt 2 % Skonto und 20 % Rabatt. Wie hoch ist der Listenpreis (BKAP)?",
-"a": "NBAP = 5'050 − 150 = 4'900.\nNBAP ist 98 % des NKAP → NKAP = 4'900 ÷ 0.98 = 5'000.\nNKAP ist 80 % des BKAP → BKAP = 5'000 ÷ 0.8 = 6'250.",
-"why": "Rückwärts rechnet man mit dem Prozentsatz, der übrig bleibt (98 % bzw. 80 %), und teilt durch ihn.",
-"n": 72
-},
-{
-"q": "Verkaufskalkulation: Listenpreis 10'000, Rabatt 10 %, Skonto 2 %, Versandkosten 120. Berechne NKVP, NBVP und Nettoerlös.",
-"a": "Rabatt = 1'000 → NKVP = 9'000\nSkonto = 180 → NBVP = 8'820\n− Versandkosten 120 → NE = 8'700",
-"why": "Rabatt vom BKVP, Skonto vom NKVP, dann Versandkosten abziehen.",
-"n": 73
-},
-{
-"q": "Der Nettobarverkaufspreis beträgt 14'700, die Versandkosten betragen 300. Wie hoch ist der Nettoerlös?",
-"a": "Richtig: 14'400",
-"mc": {
-"o": [
-"14'400",
-"15'000",
-"14'700",
-"14'100"
-],
-"c": 0,
-"f": [
-null,
-"Versandkosten werden abgezogen, nicht addiert.",
-"Das ist der NBVP. Die Versandkosten fehlen.",
-"Die Versandkosten wurden zweimal abgezogen."
-]
-},
-"n": 74
-},
-{
-"q": "Welche Reihenfolge der Einkaufskalkulation ist richtig?",
-"a": "Richtig: BKAP − Rabatt = NKAP; NKAP − Skonto = NBAP; NBAP + Bezugskosten = EST",
-"mc": {
-"o": [
-"BKAP − Rabatt = NKAP; NKAP − Skonto = NBAP; NBAP + Bezugskosten = EST",
-"BKAP − Skonto = NKAP; NKAP − Rabatt = NBAP; NBAP + Bezugskosten = EST",
-"BKAP − Rabatt = NKAP; NKAP + Skonto = NBAP; NBAP + Bezugskosten = EST",
-"BKAP − Rabatt = NBAP; NBAP − Skonto = NKAP; NKAP − Bezugskosten = EST"
-],
-"c": 0,
-"f": [
-null,
-"Zuerst der Rabatt (steht auf der Rechnung), dann der Skonto (bei der Zahlung).",
-"Der Skonto wird abgezogen.",
-"Die Bezeichnungen sind vertauscht, und die Bezugskosten werden addiert."
-]
-},
-"n": 75
-},
-{
-"q": "Von welchem Betrag wird beim Einkauf der Skonto berechnet?",
-"a": "Richtig: Vom Nettokreditankaufspreis (NKAP)",
-"mc": {
-"o": [
-"Vom Nettokreditankaufspreis (NKAP)",
-"Vom Bruttokreditankaufspreis (BKAP)",
-"Vom Einstandspreis (EST)",
-"Vom Nettobarankaufspreis (NBAP)"
-],
-"c": 0,
-"f": [
-null,
-"Der Rabatt ist beim Skonto bereits abgezogen.",
-"Die Bezugskosten sind nicht Teil der Rechnung des Lieferanten.",
-"Das ist das Ergebnis nach dem Skonto."
-]
-},
-"n": 76
-},
-{
-"q": "Ein Artikel hat einen Einstandspreis von 76. Gewünscht ist ein Bruttogewinnzuschlag von 25 % auf den Einstandspreis. Der Verkäufer trägt 3 Versandkosten und gewährt 2 % Skonto und 20 % Rabatt. Wie hoch ist der Listenverkaufspreis (BKVP)?",
-"a": "Bruttogewinn = 76 × 25 % = 19 → NE = 76 + 19 = 95\n+ Versandkosten 3 → NBVP = 98\nNBVP ist 98 % des NKVP → NKVP = 98 ÷ 0.98 = 100\nNKVP ist 80 % des BKVP → BKVP = 100 ÷ 0.8 = 125",
-"why": "Der Nettoerlös ist der Einstandspreis plus der Bruttogewinn. Von dort rechnet man rückwärts bis zum Listenpreis.",
-"n": 77
-}
-],
-"id": "f8"
-},
-{
-"title": "Warenkonten führen und abschliessen",
-"lz": "Kapitel 9 · Warenaufwand, Warenerlöse, Warenvorrat",
-"qs": [
-{
-"q": "Was wird im Konto Warenaufwand im Soll und im Haben gebucht?",
-"a": "Soll: Einkäufe (zum Rechnungsbetrag nach Rabatt), Bezugskosten und eine Bestandesabnahme.\nHaben: Rücksendungen an Lieferanten, erhaltene Skonti und eine Bestandeszunahme.\nDer Saldo nach der Bestandesänderung ist der Einstandswert der verkauften Waren und kommt in die Erfolgsrechnung.",
-"why": "Alles, was den Einkauf teurer macht, steht im Soll. Alles, was ihn billiger macht, steht im Haben.",
-"n": 78
-},
-{
-"q": "Was wird im Konto Warenerlöse im Soll und im Haben gebucht?",
-"a": "Haben: Verkäufe (zum Rechnungsbetrag nach Rabatt).\nSoll: Rücksendungen von Kunden, gewährte Skonti und Versandkosten.\nDer Saldo ist der Nettoerlös und kommt in die Erfolgsrechnung.",
-"why": "Verkäufe erhöhen den Erlös (Haben). Rücksendungen, Skonti und Versandkosten mindern ihn (Soll).",
-"n": 79
-},
-{
-"q": "Warum ist der Warenvorrat ein ruhendes Konto?",
-"a": "Während des Jahres wird auf dem Konto Warenvorrat nichts gebucht: Einkäufe laufen über Warenaufwand, Verkäufe über Warenerlöse. Der Bestand wird erst am Jahresende durch die Inventur ermittelt, und die Differenz zum Anfangsbestand wird als Bestandesänderung gebucht. Bis dahin «ruht» das Konto.",
-"why": "Das Konto bleibt das ganze Jahr beim Anfangsbestand. Erst beim Abschluss wird es angepasst.",
-"n": 80
-},
-{
-"q": "Wie lautet der Buchungssatz für einen Wareneinkauf auf Rechnung (4'000) während des Jahres?",
-"a": "Richtig: Warenaufwand / VLL 4'000",
-"mc": {
-"o": [
-"Warenaufwand / VLL 4'000",
-"Warenvorrat / VLL 4'000",
-"VLL / Warenaufwand 4'000",
-"Warenaufwand / FLL 4'000"
-],
-"c": 0,
-"f": [
-null,
-"Der Warenvorrat ist ein ruhendes Konto. Einkäufe werden auf Warenaufwand gebucht.",
-"Soll und Haben sind vertauscht.",
-"Beim Einkauf entsteht eine Schuld (VLL), keine Forderung."
-]
-},
-"n": 81
-},
-{
-"q": "Woher stammt der Anfangsbestand des Warenvorrats?",
-"a": "Richtig: Aus der Eröffnungsbilanz (= Schlussbestand des Vorjahrs)",
-"mc": {
-"o": [
-"Aus der Eröffnungsbilanz (= Schlussbestand des Vorjahrs)",
-"Aus der Inventur am Ende des laufenden Jahres",
-"Aus dem Konto Warenaufwand",
-"Er wird berechnet aus Einkäufen minus Verkäufen"
-],
-"c": 0,
-"f": [
-null,
-"Die Inventur liefert den Schlussbestand.",
-"Warenaufwand ist ein Erfolgskonto und enthält keinen Bestand.",
-"Einkäufe und Verkäufe stehen auf anderen Konten. Der Anfangsbestand ist der Wert der Eröffnungsbilanz."
-]
-},
-"n": 82
-},
-{
-"q": "Wie wird der Schlussbestand des Warenvorrats ermittelt?",
-"a": "Richtig: Durch die Inventur (Zählen und Bewerten der Ware)",
-"mc": {
-"o": [
-"Durch die Inventur (Zählen und Bewerten der Ware)",
-"Er ergibt sich aus der Erfolgsrechnung.",
-"Er entspricht dem Nettoerlös.",
-"Er wird laufend bei jedem Verkauf gebucht."
-],
-"c": 0,
-"f": [
-null,
-"Die Erfolgsrechnung entsteht erst nach der Bestandesänderung.",
-"Der Nettoerlös ist der Verkaufswert, der Bestand wird zu Einstandspreisen bewertet.",
-"Warenvorrat ist ein ruhendes Konto, es gibt keine laufenden Buchungen."
-]
-},
-"n": 83
-},
-{
-"q": "Zu welchem Wert wird der Warenvorrat in der Bilanz geführt?",
-"a": "Richtig: Zu Einstandspreisen",
-"mc": {
-"o": [
-"Zu Einstandspreisen",
-"Zu Verkaufspreisen",
-"Zum Listenverkaufspreis (BKVP)",
-"Zum Nettoerlös"
-],
-"c": 0,
-"f": [
-null,
-"Der Vorrat wird nicht höher bewertet, als er gekostet hat. Der Gewinn entsteht erst beim Verkauf.",
-"Der Listenverkaufspreis enthält noch Rabatt und Gewinn.",
-"Der Nettoerlös gehört zum Verkauf, nicht zum Bestand."
-]
-},
-"n": 84
-},
-{
-"q": "Das Konto Warenaufwand zeigt im Soll Einkäufe von 140'000 und Bezugskosten von 3'000, im Haben Rücksendungen von 4'000 und Skonti von 2'000. Wie hoch ist der Saldo (vor Bestandesänderung)?",
-"a": "Soll: 140'000 + 3'000 = 143'000. Haben: 4'000 + 2'000 = 6'000.\nSaldo = 137'000 im Soll. Das ist der Einstandswert der eingekauften Waren.",
-"why": "Saldo = Soll − Haben.",
-"n": 85
-},
-{
-"q": "Welches dieser Konten wird am Jahresende nicht in die Erfolgsrechnung, sondern in die Schlussbilanz abgeschlossen?",
-"a": "Richtig: Warenvorrat",
-"mc": {
-"o": [
-"Warenvorrat",
-"Warenaufwand",
-"Warenerlöse",
-"Keines von ihnen"
-],
-"c": 0,
-"f": [
-null,
-"Warenaufwand ist ein Aufwandkonto und kommt in die Erfolgsrechnung.",
-"Warenerlöse ist ein Ertragskonto und kommt in die Erfolgsrechnung.",
-"Der Warenvorrat ist ein Bestandeskonto (Aktiven) und wird in die Schlussbilanz abgeschlossen."
-]
-},
-"n": 86
-},
-{
-"q": "Wie werden die Konten Warenaufwand, Warenerlöse und Warenvorrat am Jahresende abgeschlossen?",
-"a": "Warenaufwand: Saldo (nach Bestandesänderung) in die Erfolgsrechnung (Aufwand).\nWarenerlöse: Saldo in die Erfolgsrechnung (Ertrag).\nWarenvorrat: Schlussbestand in die Schlussbilanz (Aktiven).",
-"why": "Erfolgskonten gehen in die Erfolgsrechnung, Bestandeskonten in die Schlussbilanz.",
-"n": 87
-}
-],
-"id": "f9"
-},
-{
-"title": "Bestandesänderungen und Einstandswerte",
-"lz": "Kapitel 9 · Bestandesänderung",
-"qs": [
-{
-"q": "Was ist eine Bestandesänderung beim Warenvorrat, und wie berechnet man sie?",
-"a": "Die Bestandesänderung ist der Unterschied zwischen Schlussbestand und Anfangsbestand des Warenvorrats.\nBestandesänderung = Schlussbestand − Anfangsbestand.\nPositiv = Bestandeszunahme, negativ = Bestandesabnahme.",
-"why": "Sie zeigt, ob wir am Jahresende mehr oder weniger Ware auf Lager haben als am Anfang.",
-"n": 88
-},
-{
-"q": "Der Anfangsbestand des Warenvorrats beträgt 40'000, der Schlussbestand laut Inventur 52'000. Berechne die Bestandesänderung und buche sie.",
-"a": "52'000 − 40'000 = 12'000 Bestandeszunahme.\nWarenvorrat / Warenaufwand 12'000",
-"why": "Bei einer Zunahme steigt der Warenvorrat (Soll) und der Warenaufwand sinkt (Haben).",
-"n": 89
-},
-{
-"q": "Der Anfangsbestand des Warenvorrats beträgt 60'000, der Schlussbestand laut Inventur 45'000. Berechne die Bestandesänderung und buche sie.",
-"a": "45'000 − 60'000 = -15'000, also eine Bestandesabnahme von 15'000.\nWarenaufwand / Warenvorrat 15'000",
-"why": "Bei einer Abnahme sinkt der Warenvorrat (Haben) und der Warenaufwand steigt (Soll).",
-"n": 90
-},
-{
-"q": "Der Schlussbestand ist höher als der Anfangsbestand. Wie wirkt sich das auf den Warenaufwand aus?",
-"a": "Richtig: Der Warenaufwand sinkt, weil ein Teil der eingekauften Ware noch im Lager liegt.",
-"mc": {
-"o": [
-"Der Warenaufwand sinkt, weil ein Teil der eingekauften Ware noch im Lager liegt.",
-"Der Warenaufwand steigt.",
-"Der Warenaufwand ändert sich nicht.",
-"Der Warenerlös sinkt."
-],
-"c": 0,
-"f": [
-null,
-"Das wäre bei einer Bestandesabnahme der Fall.",
-"Die Bestandesänderung wird auf Warenaufwand gebucht und verändert ihn.",
-"Die Bestandesänderung betrifft den Aufwand, nicht den Erlös."
-]
-},
-"n": 91
-},
-{
-"q": "Der Warenvorrat nimmt um 8'000 zu. Wie lautet der Buchungssatz?",
-"a": "Richtig: Warenvorrat / Warenaufwand 8'000",
-"mc": {
-"o": [
-"Warenvorrat / Warenaufwand 8'000",
-"Warenaufwand / Warenvorrat 8'000",
-"Warenvorrat / Warenerlöse 8'000",
-"Warenvorrat / VLL 8'000"
-],
-"c": 0,
-"f": [
-null,
-"Das wäre die Buchung bei einer Bestandesabnahme.",
-"Die Bestandesänderung wird auf Warenaufwand gebucht, nicht auf Warenerlöse.",
-"Es entsteht keine Schuld. Es wird nur der Bestand angepasst."
-]
-},
-"n": 92
-},
-{
-"q": "Der Warenvorrat nimmt um 5'000 ab. Wie lautet der Buchungssatz?",
-"a": "Richtig: Warenaufwand / Warenvorrat 5'000",
-"mc": {
-"o": [
-"Warenaufwand / Warenvorrat 5'000",
-"Warenvorrat / Warenaufwand 5'000",
-"Warenerlöse / Warenvorrat 5'000",
-"Warenvorrat / Kasse 5'000"
-],
-"c": 0,
-"f": [
-null,
-"Das wäre die Buchung bei einer Bestandeszunahme.",
-"Die Bestandesänderung wird auf Warenaufwand gebucht, nicht auf Warenerlöse.",
-"Es fliesst kein Geld. Es wird nur der Bestand angepasst."
-]
-},
-"n": 93
-},
-{
-"q": "Erkläre den Unterschied zwischen dem Einstandswert der eingekauften Waren und dem Einstandswert der verkauften Waren.",
-"a": "Einstandswert der eingekauften Waren: alles, was im Jahr eingekauft wurde (Einkäufe + Bezugskosten − Rücksendungen − Skonti). Das ist der Saldo von Warenaufwand vor der Bestandesänderung.\nEinstandswert der verkauften Waren: nur der Teil, der auch verkauft wurde.\nEW verkaufte = EW eingekaufte + Bestandesabnahme bzw. − Bestandeszunahme, also Anfangsbestand + EW eingekaufte − Schlussbestand.",
-"why": "Was eingekauft wurde und nicht mehr im Lager liegt, ist verkauft worden.",
-"n": 94
-},
-{
-"q": "Der Einstandswert der eingekauften Waren beträgt 137'000. Der Warenvorrat steigt von 40'000 auf 52'000. Wie hoch ist der Einstandswert der verkauften Waren?",
-"a": "Bestandeszunahme = 52'000 − 40'000 = 12'000.\nEW verkaufte = 137'000 − 12'000 = 125'000.",
-"why": "Nimmt der Bestand zu, wurde weniger verkauft als eingekauft.",
-"n": 95
-},
-{
-"q": "Der Einstandswert der eingekauften Waren beträgt 90'000. Der Warenvorrat sinkt von 30'000 auf 24'000. Wie hoch ist der Einstandswert der verkauften Waren?",
-"a": "Richtig: 96'000",
-"why": "EW verkaufte = Anfangsbestand + EW eingekaufte − Schlussbestand = 30'000 + 90'000 − 24'000 = 96'000.",
-"mc": {
-"o": [
-"96'000",
-"84'000",
-"90'000",
-"144'000"
-],
-"c": 0,
-"f": [
-null,
-"Die Bestandesabnahme wurde abgezogen statt addiert. Es wurde mehr verkauft als eingekauft.",
-"Die Bestandesänderung wurde vergessen.",
-"Der Schlussbestand wird nicht addiert, sondern abgezogen."
-]
-},
-"n": 96
-},
-{
-"q": "Erkläre, wie sich eine Bestandeszunahme auf die Bilanz und auf die Erfolgsrechnung auswirkt.",
-"a": "Bilanz: Der Warenvorrat (Aktiven) steigt vom Anfangs- auf den Schlussbestand.\nErfolgsrechnung: Der Warenaufwand sinkt um die Bestandeszunahme. Dadurch steigt der Gewinn, weil nicht alles Eingekaufte verbraucht oder verkauft wurde.",
-"why": "Was noch im Lager liegt, ist Vermögen und kein Aufwand.",
-"n": 97
-},
-{
-"q": "Warum erhöht eine Bestandeszunahme den Gewinn?",
-"a": "Richtig: Weil ein Teil der eingekauften Waren noch im Lager liegt und deshalb nicht als Aufwand zählt.",
-"mc": {
-"o": [
-"Weil ein Teil der eingekauften Waren noch im Lager liegt und deshalb nicht als Aufwand zählt.",
-"Weil mehr Waren verkauft wurden.",
-"Weil der Warenvorrat Ertrag ist.",
-"Weil Skonti und Rabatte höher ausfallen."
-],
-"c": 0,
-"f": [
-null,
-"Bei einer Zunahme wurde weniger verkauft, als eingekauft wurde.",
-"Der Warenvorrat ist Vermögen, kein Ertrag.",
-"Mit Skonti und Rabatten hat die Bestandesänderung nichts zu tun."
-]
-},
-"n": 98
-}
-],
-"id": "f10"
-},
-{
-"title": "Bruttogewinn, Zuschlag, Quote und Reingewinn",
-"lz": "Kapitel 9 · Gewinnberechnung",
-"qs": [
-{
-"q": "Definiere Bruttogewinn, Bruttogewinnzuschlag (BGZ) und Bruttogewinnquote (BGQ) mit Formeln.",
-"a": "Bruttogewinn = Nettoerlös − Einstandswert der verkauften Waren.\nBruttogewinnzuschlag = Bruttogewinn ÷ Einstandswert der verkauften Waren × 100 %.\nBruttogewinnquote = Bruttogewinn ÷ Nettoerlös × 100 %.",
-"why": "Der BGZ misst den Gewinn im Verhältnis zum Einstand, die BGQ im Verhältnis zum Erlös.",
-"n": 99
-},
-{
-"q": "Nettoerlös 125'000, Einstandswert der verkauften Waren 100'000. Berechne Bruttogewinn, Bruttogewinnzuschlag und Bruttogewinnquote.",
-"a": "Bruttogewinn = 125'000 − 100'000 = 25'000.\nBGZ = 25'000 ÷ 100'000 = 25.0 %.\nBGQ = 25'000 ÷ 125'000 = 20.0 %.",
-"why": "BGZ hat den Einstandswert im Nenner, BGQ den Nettoerlös.",
-"n": 100
-},
-{
-"q": "Nettoerlös 180'000, Einstandswert der verkauften Waren 120'000. Wie hoch ist der Bruttogewinnzuschlag?",
-"a": "Richtig: 50.0 %",
-"why": "Bruttogewinn = 180'000 − 120'000 = 60'000. BGZ = 60'000 ÷ 120'000 = 50 %.",
-"mc": {
-"o": [
-"50.0 %",
-"33.3 %",
-"150 %",
-"40.0 %"
-],
-"c": 0,
-"f": [
-null,
-"Das ist die Bruttogewinnquote (Bezug auf den Nettoerlös).",
-"Das ist Nettoerlös ÷ Einstandswert. Der Zuschlag ist nur der Gewinn ÷ Einstandswert.",
-"Falsche Bezugsgrösse. Der Bruttogewinn wird durch den Einstandswert geteilt."
-]
-},
-"n": 101
-},
-{
-"q": "Nettoerlös 180'000, Einstandswert der verkauften Waren 120'000. Wie hoch ist die Bruttogewinnquote?",
-"a": "Richtig: 33.3 %",
-"why": "BGQ = 60'000 ÷ 180'000 = 33.3 %.",
-"mc": {
-"o": [
-"33.3 %",
-"50.0 %",
-"150 %",
-"16.7 %"
-],
-"c": 0,
-"f": [
-null,
-"Das ist der Bruttogewinnzuschlag (Bezug auf den Einstandswert).",
-"Das ist Nettoerlös ÷ Einstandswert.",
-"Falsch gerechnet. BGQ = Bruttogewinn ÷ Nettoerlös."
-]
-},
-"n": 102
-},
-{
-"q": "Worin unterscheiden sich Bruttogewinnzuschlag und Bruttogewinnquote?",
-"a": "Richtig: Der BGZ bezieht sich auf den Einstandswert der verkauften Waren, die BGQ auf den Nettoerlös.",
-"mc": {
-"o": [
-"Der BGZ bezieht sich auf den Einstandswert der verkauften Waren, die BGQ auf den Nettoerlös.",
-"Der BGZ bezieht sich auf den Nettoerlös, die BGQ auf den Einstandswert.",
-"Beide beziehen sich auf den Nettoerlös.",
-"Beide beziehen sich auf den Einstandswert."
-],
-"c": 0,
-"f": [
-null,
-"Das ist vertauscht.",
-"Der BGZ hat den Einstandswert im Nenner.",
-"Die BGQ hat den Nettoerlös im Nenner."
-]
-},
-"n": 103
-},
-{
-"q": "Der Bruttogewinn beträgt 25'000. Übriger Aufwand: Personalaufwand 12'000, Mietaufwand 4'000, Werbeaufwand 1'500. Übriger Ertrag: Zinsertrag 500. Wie hoch ist der Reingewinn bzw. Reinverlust?",
-"a": "Übriger Aufwand = 12'000 + 4'000 + 1'500 = 17'500.\nReingewinn = 25'000 − 17'500 + 500 = 8'000.",
-"why": "Reingewinn = Bruttogewinn − übriger Aufwand + übriger Ertrag. Ist das Ergebnis negativ, ist es ein Reinverlust.",
-"n": 104
-},
-{
-"q": "Der Bruttogewinn beträgt 30'000, der übrige Aufwand 34'500, es gibt keinen übrigen Ertrag. Gewinn oder Verlust? Wie hoch?",
-"a": "30'000 − 34'500 = -4'500, also ein Reinverlust von 4'500.",
-"why": "Der Bruttogewinn deckt den übrigen Aufwand nicht: Es entsteht ein Reinverlust.",
-"n": 105
-},
-{
-"q": "Wann entsteht ein Reinverlust?",
-"a": "Richtig: Wenn der übrige Aufwand grösser ist als Bruttogewinn plus übriger Ertrag.",
-"mc": {
-"o": [
-"Wenn der übrige Aufwand grösser ist als Bruttogewinn plus übriger Ertrag.",
-"Nur wenn der Bruttogewinn negativ ist.",
-"Wenn der Warenvorrat zunimmt.",
-"Wenn die Skonti höher sind als die Rabatte."
-],
-"c": 0,
-"f": [
-null,
-"Ein Reinverlust kann auch bei positivem Bruttogewinn entstehen, wenn der übrige Aufwand höher ist.",
-"Eine Bestandeszunahme erhöht den Gewinn.",
-"Skonti und Rabatte sind keine Vergleichsgrössen für den Reinverlust."
-]
-},
-"n": 106
-},
-{
-"q": "Der Einstandswert der verkauften Waren beträgt 90'000, der Bruttogewinnzuschlag 40 %. Wie hoch sind Bruttogewinn, Nettoerlös und Bruttogewinnquote?",
-"a": "Bruttogewinn = 90'000 × 40 % = 36'000.\nNettoerlös = 90'000 + 36'000 = 126'000.\nBGQ = 36'000 ÷ 126'000 = 28.6 %.",
-"why": "Nettoerlös = Einstandswert + Bruttogewinn.",
-"n": 107
-},
-{
-"q": "Warenerlöse netto 210'000. Warenaufwand vor Bestandesänderung 150'000. Der Warenvorrat steigt von 30'000 auf 38'000. Berechne Einstandswert der verkauften Waren, Bruttogewinn, BGZ und BGQ.",
-"a": "Bestandeszunahme = 38'000 − 30'000 = 8'000.\nEW verkaufte = 150'000 − 8'000 = 142'000.\nBruttogewinn = 210'000 − 142'000 = 68'000.\nBGZ = 68'000 ÷ 142'000 = 47.9 %.\nBGQ = 68'000 ÷ 210'000 = 32.4 %.",
-"why": "Zuerst die Bestandesänderung, dann der Einstandswert der verkauften Waren, dann der Gewinn.",
-"n": 108
-}
-],
-"id": "f11"
-},
-{
-"title": "Gesamtfälle und Repetition Kapitel 1–9",
-"lz": "Kapitelübergreifend",
-"qs": [
-{
-"q": "Wir kaufen Büromobiliar für 1'800 gegen bar. Wie lautet der Buchungssatz?",
-"a": "Mobiliar / Kasse 1'800",
-"why": "Mobiliar ist Vermögen (Soll). Die Kasse nimmt ab (Haben).",
-"n": 109
-},
-{
-"q": "Wir überweisen den Mietzins von 2'000 vom Bankkonto. Wie lautet der Buchungssatz?",
-"a": "Mietaufwand / Bank 2'000",
-"why": "Miete ist Aufwand (Soll). Das Bankguthaben nimmt ab (Haben).",
-"n": 110
-},
-{
-"q": "Wir bezahlen die Löhne von 5'500 über das Bankkonto. Wie lautet der Buchungssatz?",
-"a": "Lohnaufwand / Bank 5'500",
-"why": "Löhne sind Aufwand (Soll). Das Bankguthaben nimmt ab (Haben).",
-"n": 111
-},
-{
-"q": "Wir heben 3'000 vom Bankkonto ab und legen sie in die Kasse. Wie lautet der Buchungssatz?",
-"a": "Kasse / Bank 3'000",
-"why": "Aktivtausch: Die Kasse nimmt zu (Soll), die Bank nimmt ab (Haben).",
-"n": 112
-},
-{
-"q": "Buche: a) Wir kaufen Waren für 2'300 gegen bar. b) Wir verkaufen Waren für 2'450 gegen bar.",
-"a": "a) Warenaufwand / Kasse 2'300\nb) Kasse / Warenerlöse 2'450",
-"why": "Bei Barzahlung entsteht keine Forderung und keine Schuld. Das Geld fliesst direkt über die Kasse.",
-"n": 113
-},
-{
-"q": "Welche Aussage über Aufwand und Ertrag stimmt?",
-"a": "Richtig: Aufwand steht im Soll und mindert den Gewinn, Ertrag steht im Haben und erhöht den Gewinn.",
-"mc": {
-"o": [
-"Aufwand steht im Soll und mindert den Gewinn, Ertrag steht im Haben und erhöht den Gewinn.",
-"Aufwand steht im Haben und Ertrag im Soll.",
-"Aufwand und Ertrag stehen beide im Soll.",
-"Aufwand und Ertrag sind Bestandeskonten der Bilanz."
-],
-"c": 0,
-"f": [
-null,
-"Das ist vertauscht.",
-"Ertrag steht im Haben.",
-"Aufwand und Ertrag sind Erfolgskonten der Erfolgsrechnung."
-]
-},
-"n": 114
-},
-{
-"q": "Wir zahlen 1'500 von der Kasse auf das Postkonto ein. Wie lautet der Buchungssatz?",
-"a": "Richtig: Post / Kasse 1'500",
-"mc": {
-"o": [
-"Post / Kasse 1'500",
-"Kasse / Post 1'500",
-"Post / Warenerlöse 1'500",
-"Bank / Kasse 1'500"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht.",
-"Es ist kein Ertrag. Das Geld wird nur von einem Konto auf ein anderes verschoben.",
-"Die Einzahlung geht auf das Postkonto, nicht auf die Bank."
-]
-},
-"n": 115
-},
-{
-"q": "Welcher Geschäftsfall ist ein Aktivtausch?",
-"a": "Richtig: Ein Kunde bezahlt eine offene Rechnung per Bank.",
-"why": "Aktivtausch: Ein Aktivkonto nimmt zu, ein anderes nimmt ab (Bank / FLL).",
-"mc": {
-"o": [
-"Ein Kunde bezahlt eine offene Rechnung per Bank.",
-"Wir kaufen Mobiliar auf Rechnung.",
-"Wir bezahlen eine Lieferantenrechnung per Bank.",
-"Wir kaufen Waren auf Rechnung."
-],
-"c": 0,
-"f": [
-null,
-"Mobiliar und VLL nehmen zu: Bilanzverlängerung.",
-"Bank und VLL nehmen ab: Bilanzverkürzung.",
-"Das ist erfolgswirksam: Aufwand und Schuld entstehen."
-]
-},
-"n": 116
-},
-{
-"q": "Gesamtfall, Teil 1 (Einkauf): a) Wir kaufen Waren zum Listenpreis von 20'000 mit 10 % Rabatt auf Rechnung. b) Wir bezahlen 400 Fracht vom Postkonto. c) Wir senden Waren für 1'000 zurück. d) Wir bezahlen den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche a) bis d).",
-"a": "a) Warenaufwand / VLL 18'000\nb) Warenaufwand / Post 400\nc) VLL / Warenaufwand 1'000\nd) VLL / Bank 16'660\n    VLL / Warenaufwand 340  (Skonto)",
-"why": "Rechnungsbetrag = 20'000 − 2'000 = 18'000. Rest nach Rücksendung = 17'000. Skonto = 17'000 × 2 % = 340. Überweisung = 16'660.",
-"n": 117
-},
-{
-"q": "Gesamtfall, Teil 2 (Verkauf): e) Wir verkaufen Waren für 24'000 (Rechnungsbetrag nach Rabatt) auf Rechnung. f) Der Kunde sendet Waren für 1'000 zurück. g) Wir bezahlen 200 Versandkosten aus der Kasse. h) Der Kunde zahlt den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche e) bis h).",
-"a": "e) FLL / Warenerlöse 24'000\nf) Warenerlöse / FLL 1'000\ng) Warenerlöse / Kasse 200\nh) Bank / FLL 22'540\n    Warenerlöse / FLL 460  (Skonto)",
-"why": "Rest nach Rücksendung = 23'000. Skonto = 23'000 × 2 % = 460. Bankeingang = 22'540.",
-"n": 118
-},
-{
-"q": "Gesamtfall, Teil 3 (Abschluss): Warenaufwand: Einkauf 18'000, Fracht 400, Rücksendung 1'000, Skonto 340. Warenerlöse: Verkauf 24'000, Rücksendung 1'000, Versandkosten 200, Skonto 460. Warenvorrat: Anfangsbestand 6'000, Schlussbestand 8'000. Berechne den Einstandswert der eingekauften Waren, den Nettoerlös, buche die Bestandesänderung und berechne Einstandswert der verkauften Waren, Bruttogewinn, BGZ und BGQ.",
-"a": "EW eingekaufte = 18'000 + 400 − 1'000 − 340 = 17'060.\nNettoerlös = 24'000 − 1'000 − 200 − 460 = 22'340.\nBestandeszunahme = 8'000 − 6'000 = 2'000: Warenvorrat / Warenaufwand 2'000\nEW verkaufte = 17'060 − 2'000 = 15'060.\nBruttogewinn = 22'340 − 15'060 = 7'280.\nBGZ = 7'280 ÷ 15'060 = 48.3 %.\nBGQ = 7'280 ÷ 22'340 = 32.6 %.",
-"why": "Reihenfolge: Salden von Warenaufwand und Warenerlöse, Bestandesänderung buchen, Einstandswert der verkauften Waren, Bruttogewinn, Kennzahlen.",
-"n": 119
-}
-],
-"id": "f12"
-},
-{
-"title": "Aufgabenserie: Buchungssätze zu Geschäftsfällen",
-"lz": "Kapitel 8–9 · Typ «Nennen Sie die Buchungssätze»",
-"qs": [
-{
-"q": "Die Papeterie Seeblick AG kauft Büromobiliar für 7'400 auf Rechnung. Wie lautet der Buchungssatz?",
-"a": "Richtig: Mobiliar / VLL 7'400",
-"why": "Mobiliar ist eine Sachanlage (Aktivkonto). Auf Rechnung bedeutet: Die Schuld bei VLL nimmt zu.",
-"mc": {
-"o": [
-"Mobiliar / VLL 7'400",
-"Warenaufwand / VLL 7'400",
-"VLL / Mobiliar 7'400",
-"Mobiliar / Bank 7'400"
-],
-"c": 0,
-"f": [
-null,
-"Mobiliar wird nicht weiterverkauft. Es ist Vermögen und kein Warenaufwand.",
-"Soll und Haben sind vertauscht.",
-"Die Rechnung ist noch nicht bezahlt. Es entsteht eine Schuld (VLL)."
-]
-},
-"n": 120
-},
-{
-"q": "Die Papeterie Seeblick AG erhält eine Warenlieferung über 15'600 auf Rechnung. Wie lautet der Buchungssatz?",
-"a": "Warenaufwand / VLL 15'600",
-"why": "Handelswaren werden auf Warenaufwand gebucht, die Schuld steht bei VLL.",
-"n": 121
-},
-{
-"q": "Die Papeterie bezahlt die Warenrechnung über 15'600 innerhalb der Skontofrist per Bank und zieht 2 % Skonto ab. Wie lauten die Buchungssätze?",
-"a": "Richtig: VLL / Bank 15'288 und VLL / Warenaufwand 312",
-"why": "Skonto = 15'600 × 2 % = 312. Überweisung = 15'600 − 312 = 15'288. Die Schuld nimmt um die ganzen 15'600 ab.",
-"mc": {
-"o": [
-"VLL / Bank 15'288 und VLL / Warenaufwand 312",
-"VLL / Bank 15'600",
-"VLL / Bank 15'288 und Warenaufwand / VLL 312",
-"VLL / Bank 15'288 und Warenerlöse / VLL 312"
-],
-"c": 0,
-"f": [
-null,
-"Es wurden nur 15'288 überwiesen. Der Skonto muss ebenfalls gebucht werden.",
-"Der Skonto mindert den Warenaufwand (Haben) und die Schuld (Soll).",
-"Der Käufer hat keinen Erlös. Der Skonto mindert seinen Warenaufwand."
-]
-},
-"n": 122
-},
-{
-"q": "Am Abend werden die Tageseinnahmen aus der Kasse abgerechnet: insgesamt 3'870 Warenverkäufe gegen bar. Wie lautet der Buchungssatz?",
-"a": "Kasse / Warenerlöse 3'870",
-"why": "Barverkäufe erhöhen die Kasse (Soll) und die Warenerlöse (Haben). Es entsteht keine Forderung.",
-"n": 123
-},
-{
-"q": "Vom Lieferanten trifft eine Gutschrift über 425 für zurückgeschickte Waren ein. Die Rechnung ist noch offen. Wie lautet der Buchungssatz?",
-"a": "Richtig: VLL / Warenaufwand 425",
-"why": "Die Schuld sinkt (VLL im Soll), und der Einkauf wird teilweise rückgängig gemacht (Warenaufwand im Haben).",
-"mc": {
-"o": [
-"VLL / Warenaufwand 425",
-"Warenaufwand / VLL 425",
-"FLL / Warenerlöse 425",
-"Bank / Warenaufwand 425"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht.",
-"Das ist ein Verkauf. Hier geht es um eine Gutschrift des Lieferanten.",
-"Es fliesst noch kein Geld. Die offene Rechnung wird gekürzt."
-]
-},
-"n": 124
-},
-{
-"q": "Ein Kunde bezahlt Einkäufe von 236 mit der Kreditkarte. Die Gutschrift auf das Bankkonto erhält das Unternehmen erst Ende Monat. Wie lautet der Buchungssatz?",
-"a": "Richtig: FLL / Warenerlöse 236",
-"why": "Bis zur Gutschrift besteht eine Forderung gegenüber dem Kreditkartenunternehmen. Sie wird auf FLL gebucht.",
-"mc": {
-"o": [
-"FLL / Warenerlöse 236",
-"Bank / Warenerlöse 236",
-"Kasse / Warenerlöse 236",
-"Warenerlöse / FLL 236"
-],
-"c": 0,
-"f": [
-null,
-"Das Geld ist noch nicht auf der Bank. Es ist erst eine Forderung.",
-"Der Kunde hat nicht bar bezahlt.",
-"Soll und Haben sind vertauscht."
-]
-},
-"n": 125
-},
-{
-"q": "Die Papeterie stellt einem Kunden verschiedene Warenlieferungen über insgesamt 940 in Rechnung. Wie lautet der Buchungssatz?",
-"a": "FLL / Warenerlöse 940",
-"why": "Verkauf auf Rechnung: Forderung nimmt zu (Soll), Ertrag entsteht (Haben).",
-"n": 126
-},
-{
-"q": "Dem Kunden (Rechnung über 940) wird nachträglich ein Mengenrabatt von 5 % gewährt. Wie lautet der Buchungssatz?",
-"a": "Richtig: Warenerlöse / FLL 47",
-"why": "Rabatt = 940 × 5 % = 47. Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung: Der Erlös sinkt (Soll), die Forderung sinkt (Haben).",
-"mc": {
-"o": [
-"Warenerlöse / FLL 47",
-"FLL / Warenerlöse 47",
-"Warenerlöse / FLL 940",
-"Warenaufwand / FLL 47"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht.",
-"Gebucht wird nur der Rabatt (5 % von 940), nicht die ganze Rechnung.",
-"Der Verkäufer korrigiert seinen Erlös, nicht seinen Aufwand."
-]
-},
-"n": 127
-},
-{
-"q": "Eine Mitarbeiterin kauft diverse Waren zu einem reduzierten Verkaufspreis von 143 und bezahlt bar. Wie lautet der Buchungssatz?",
-"a": "Kasse / Warenerlöse 143",
-"why": "Es zählt der tatsächlich bezahlte Preis. Barzahlung: Kasse im Soll, Warenerlöse im Haben.",
-"n": 128
-},
-{
-"q": "Die Papeterie erhält eine Rechnung über 385 für den Kauf von Büromaterial. Wie lautet der Buchungssatz?",
-"a": "Richtig: Büromaterialaufwand / VLL 385",
-"why": "Büromaterial wird verbraucht, nicht weiterverkauft. Es ist Aufwand (Soll), die Rechnung steht in VLL (Haben).",
-"mc": {
-"o": [
-"Büromaterialaufwand / VLL 385",
-"Warenaufwand / VLL 385",
-"VLL / Büromaterialaufwand 385",
-"Mobiliar / VLL 385"
-],
-"c": 0,
-"f": [
-null,
-"Warenaufwand ist nur für Handelswaren, die weiterverkauft werden.",
-"Soll und Haben sind vertauscht.",
-"Büromaterial ist kein Anlagevermögen. Es wird als Aufwand verbucht."
-]
-},
-"n": 129
-},
-{
-"q": "Beim Eintreffen einer Warenlieferung bezahlt die Papeterie 96 Transportkosten in bar. Wie lautet der Buchungssatz?",
-"a": "Richtig: Warenaufwand / Kasse 96",
-"why": "Transportkosten beim Einkauf sind Bezugskosten. Sie erhöhen den Warenaufwand (Soll).",
-"mc": {
-"o": [
-"Warenaufwand / Kasse 96",
-"Transportaufwand / Kasse 96",
-"Kasse / Warenaufwand 96",
-"Warenerlöse / Kasse 96"
-],
-"c": 0,
-"f": [
-null,
-"Bezugskosten gehören zum Einstandspreis der Ware und werden auf Warenaufwand gebucht.",
-"Soll und Haben sind vertauscht.",
-"Das wären Versandkosten des Verkäufers. Hier kauft die Papeterie ein."
-]
-},
-"n": 130
-},
-{
-"q": "Ein Kunde bezahlt die verbuchte Rechnung über 760 unter Abzug von 2 % Skonto auf das Bankkonto. Wie lauten die Buchungssätze?",
-"a": "Bank / FLL 744.80\nWarenerlöse / FLL 15.20",
-"why": "Skonto = 760 × 2 % = 15.20. Bankeingang = 744.80. Die Forderung sinkt um die ganzen 760.",
-"n": 131
-},
-{
-"q": "Die Papeterie bezahlt einem Mitarbeiter die Kosten eines Weiterbildungskurses von 240 in bar. Wie lautet der Buchungssatz?",
-"a": "Richtig: Weiterbildungsaufwand / Kasse 240",
-"why": "Kosten für Kurse sind Aufwand (Soll). Die Kasse nimmt ab (Haben).",
-"mc": {
-"o": [
-"Weiterbildungsaufwand / Kasse 240",
-"Kasse / Weiterbildungsaufwand 240",
-"Warenaufwand / Kasse 240",
-"Mobiliar / Kasse 240"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht.",
-"Ein Kurs hat nichts mit dem Einkauf von Handelswaren zu tun.",
-"Ein Kurs ist kein Vermögenswert, sondern Aufwand."
-]
-},
-"n": 132
-},
-{
-"q": "Die Papeterie begleicht eine bereits verbuchte Lieferantenrechnung von 4'380 durch Banküberweisung (ohne Skonto). Wie lautet der Buchungssatz?",
-"a": "VLL / Bank 4'380",
-"why": "Die Schuld nimmt ab (VLL im Soll), das Bankguthaben nimmt ab (Haben).",
-"n": 133
-},
-{
-"q": "Die Papeterie stellt einem Unternehmen den Verkauf diverser Produkte über 2'150 in Rechnung. Wie lautet der Buchungssatz?",
-"a": "FLL / Warenerlöse 2'150",
-"why": "Verkauf auf Rechnung: FLL im Soll, Warenerlöse im Haben.",
-"n": 134
-},
-{
-"q": "Das Unternehmen (Rechnung über 2'150) schickt mangelhafte Waren im Wert von 310 zurück. Wie lautet der Buchungssatz?",
-"a": "Richtig: Warenerlöse / FLL 310",
-"why": "Rücksendung beim Verkäufer: Erlös sinkt (Soll), Forderung sinkt (Haben).",
-"mc": {
-"o": [
-"Warenerlöse / FLL 310",
-"FLL / Warenerlöse 310",
-"VLL / Warenaufwand 310",
-"Warenaufwand / FLL 310"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht.",
-"Das ist die Buchung des Käufers. Die Papeterie ist hier die Verkäuferin.",
-"Der Verkäufer korrigiert seine Warenerlöse, nicht den Warenaufwand."
-]
-},
-"n": 135
-},
-{
-"q": "Das Unternehmen (Rechnung 2'150, Rücksendung 310) zieht vom Restbetrag vereinbarungsgemäss einen Sonderrabatt von 5 % ab und überweist den Rest auf das Bankkonto. Wie lauten die Buchungssätze?",
-"a": "Richtig: Bank / FLL 1'748 und Warenerlöse / FLL 92",
-"why": "Restbetrag = 2'150 − 310 = 1'840. Sonderrabatt = 1'840 × 5 % = 92. Bankeingang = 1'748. Der Sonderrabatt wird wie ein Skonto auf Warenerlöse gebucht.",
-"mc": {
-"o": [
-"Bank / FLL 1'748 und Warenerlöse / FLL 92",
-"Bank / FLL 2'042.50 und Warenerlöse / FLL 107.50",
-"Bank / FLL 1'840",
-"Bank / FLL 1'748 und FLL / Warenerlöse 92"
-],
-"c": 0,
-"f": [
-null,
-"Der Rabatt wird nur auf dem Restbetrag nach der Rücksendung berechnet, nicht auf 2'150.",
-"Es wurde weniger überwiesen. Der Sonderrabatt muss gebucht werden.",
-"Der Rabatt mindert den Erlös (Soll auf Warenerlöse) und die Forderung (Haben auf FLL)."
-]
-},
-"n": 136
-},
-{
-"q": "Die Papeterie bezahlt für den Versand verkaufter Waren an einen Kunden 85 vom Postkonto. Wie lautet der Buchungssatz?",
-"a": "Warenerlöse / Post 85",
-"why": "Versandkosten, die der Verkäufer trägt, mindern den Erlös (Soll auf Warenerlöse).",
-"n": 137
-},
-{
-"q": "Ein Kunde kauft Waren zum Listenpreis von 620 auf Rechnung. Auf der Rechnung ist bereits ein Rabatt von 10 % abgezogen. Wie lautet der Buchungssatz?",
-"a": "Richtig: FLL / Warenerlöse 558",
-"why": "Rabatt = 62. Rechnungsbetrag = 620 − 62 = 558. Bei einem Rabatt auf der Rechnung wird nur der Nettobetrag gebucht.",
-"mc": {
-"o": [
-"FLL / Warenerlöse 558",
-"FLL / Warenerlöse 620",
-"FLL / Warenerlöse 558 und Warenerlöse / FLL 62",
-"FLL / Warenerlöse 62"
-],
-"c": 0,
-"f": [
-null,
-"Der Rabatt ist schon abgezogen. Gebucht wird 558.",
-"Ein Rabatt, der schon auf der Rechnung abgezogen ist, wird nicht noch einmal gebucht.",
-"62 ist nur der Rabatt. Der Rechnungsbetrag ist 558."
-]
-},
-"n": 138
-},
-{
-"q": "Die Papeterie zahlt 6'000 aus der Kasse auf das Bankkonto ein. Wie lautet der Buchungssatz?",
-"a": "Bank / Kasse 6'000",
-"why": "Aktivtausch: Die Bank nimmt zu (Soll), die Kasse nimmt ab (Haben).",
-"n": 139
-},
-{
-"q": "Der Lieferant gewährt der Papeterie nachträglich einen Rabatt von 5 % auf eine verbuchte, noch offene Rechnung über 4'000. Wie lautet der Buchungssatz?",
-"a": "Richtig: VLL / Warenaufwand 200",
-"why": "Rabatt = 4'000 × 5 % = 200. Beim Käufer mindert der nachträgliche Rabatt die Schuld (VLL im Soll) und den Warenaufwand (Haben).",
-"mc": {
-"o": [
-"VLL / Warenaufwand 200",
-"Warenaufwand / VLL 200",
-"VLL / Warenerlöse 200",
-"VLL / Warenaufwand 4'000"
-],
-"c": 0,
-"f": [
-null,
-"Soll und Haben sind vertauscht.",
-"Der Käufer hat keine Warenerlöse. Er korrigiert seinen Warenaufwand.",
-"Gebucht wird nur der Rabatt (5 % von 4'000)."
-]
-},
-"n": 140
-},
-{
-"q": "Die Papeterie bezahlt eine Rechnung über 3'000 per Bank und darf vereinbarungsgemäss einen Sonderrabatt von 4 % abziehen. Wie lauten die Buchungssätze?",
-"a": "VLL / Bank 2'880\nVLL / Warenaufwand 120",
-"why": "Sonderrabatt = 3'000 × 4 % = 120. Überweisung = 2'880. Die Schuld nimmt um 3'000 ab.",
-"n": 141
-},
-{
-"q": "Auf welchem Konto und auf welcher Seite bucht der Verkäufer einen nachträglich gewährten Rabatt?",
-"a": "Richtig: Warenerlöse, Soll (Erlösminderung)",
-"mc": {
-"o": [
-"Warenerlöse, Soll (Erlösminderung)",
-"Warenerlöse, Haben",
-"Warenaufwand, Haben",
-"Er wird nicht gebucht."
-],
-"c": 0,
-"f": [
-null,
-"Haben würde den Erlös erhöhen. Der Verkäufer erhält aber weniger.",
-"Warenaufwand gehört zum Einkauf.",
-"Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung."
-]
-},
-"n": 142
-}
-],
-"id": "f13"
-}
+ {
+  "title": "FLL und VLL: Konten verstehen und abschliessen",
+  "lz": "Kapitel 8 · Konten FLL und VLL",
+  "qs": [
+   {
+    "q": "Was sind «Forderungen aus Lieferungen und Leistungen» (FLL)? Zu welcher Kontenart gehört das Konto, und auf welcher Seite steht die Zunahme?",
+    "a": "FLL sind Guthaben gegenüber Kunden: Wir haben Waren geliefert oder Dienstleistungen erbracht, der Kunde hat aber noch nicht bezahlt. Das Konto ist ein Aktivkonto (Vermögen). Die Zunahme steht im Soll, die Abnahme im Haben.",
+    "why": "Was andere uns noch schulden, ist Vermögen. Aktivkonten nehmen im Soll zu und im Haben ab. Die Kunden heissen auch Debitoren.",
+    "n": 1
+   },
+   {
+    "q": "Was sind «Verbindlichkeiten aus Lieferungen und Leistungen» (VLL)? Zu welcher Kontenart gehört das Konto, und auf welcher Seite steht die Zunahme?",
+    "a": "VLL sind Schulden gegenüber Lieferanten: Wir haben Waren oder Dienstleistungen bezogen und noch nicht bezahlt. Das Konto ist ein Passivkonto (Fremdkapital). Die Zunahme steht im Haben, die Abnahme im Soll.",
+    "why": "Passivkonten verhalten sich spiegelbildlich zu Aktivkonten: Zunahme im Haben, Abnahme im Soll. Die Lieferanten heissen auch Kreditoren.",
+    "n": 2
+   },
+   {
+    "q": "Welche Aussage über FLL und VLL stimmt?",
+    "a": "Richtig: FLL ist ein Aktivkonto, VLL ist ein Passivkonto.",
+    "why": "Bilanz: links die Aktiven (FLL), rechts die Passiven (VLL).",
+    "mc": {
+     "o": [
+      "FLL ist ein Aktivkonto, VLL ist ein Passivkonto.",
+      "Beide Konten sind Aktivkonten.",
+      "FLL ist ein Passivkonto, VLL ist ein Aktivkonto.",
+      "FLL ist ein Ertragskonto, VLL ist ein Aufwandkonto."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "VLL sind eine Schuld, kein Vermögen. Sie stehen in der Bilanz rechts bei den Passiven.",
+      "Das ist vertauscht: Was uns Kunden schulden, ist unser Guthaben (Aktiven). Was wir Lieferanten schulden, ist eine Schuld (Passiven).",
+      "FLL und VLL sind Bestandeskonten der Bilanz. Aufwand und Ertrag gehören in die Erfolgsrechnung."
+     ]
+    },
+    "n": 3
+   },
+   {
+    "q": "Wie nennt man die Kunden bzw. die Lieferanten, wenn man von den Konten FLL und VLL spricht?",
+    "a": "Richtig: Kunden = Debitoren, Lieferanten = Kreditoren",
+    "why": "Debitor = Schuldner (schuldet uns Geld) → FLL. Kreditor = Gläubiger (wir schulden ihm Geld) → VLL.",
+    "mc": {
+     "o": [
+      "Kunden = Debitoren, Lieferanten = Kreditoren",
+      "Kunden = Kreditoren, Lieferanten = Debitoren",
+      "Beide heissen Debitoren.",
+      "Kunden = Aktionäre, Lieferanten = Gesellschafter"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist vertauscht. Der Debitor schuldet uns Geld (FLL), der Kreditor ist unser Gläubiger (VLL).",
+      "Debitoren sind nur die Schuldner, also die Kunden.",
+      "Aktionäre und Gesellschafter sind Eigentümer des Betriebs, nicht Kunden oder Lieferanten."
+     ]
+    },
+    "n": 4
+   },
+   {
+    "q": "Ein Kunde bezahlt seine offene Rechnung. Was geschieht auf dem Konto FLL?",
+    "a": "Richtig: Es nimmt ab, die Buchung steht im Haben.",
+    "why": "Zahlung des Kunden: Bank / FLL. Das Guthaben gegenüber dem Kunden verschwindet.",
+    "mc": {
+     "o": [
+      "Es nimmt ab, die Buchung steht im Haben.",
+      "Es nimmt zu, die Buchung steht im Soll.",
+      "Es nimmt ab, die Buchung steht im Soll.",
+      "Es bleibt unverändert, nur die Bank nimmt zu."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Forderung erlischt, FLL nimmt also ab.",
+      "Die Abnahme eines Aktivkontos steht im Haben.",
+      "Die Forderung wird beglichen. Bank nimmt zu und FLL nimmt ab."
+     ]
+    },
+    "n": 5
+   },
+   {
+    "q": "Das Konto FLL zeigt einen Anfangsbestand von 12'000. Während des Jahres werden Waren für 30'000 auf Rechnung verkauft, und Kunden bezahlen 28'000. Wie hoch ist der Schlussbestand, auf welcher Seite des Kontos steht der Saldo, und wohin wird er übertragen?",
+    "a": "Schlussbestand = 12'000 + 30'000 − 28'000 = 14'000.\nSoll: Anfangsbestand 12'000 + Verkäufe 30'000 = 42'000. Haben: Zahlungen 28'000 + Saldo 14'000 = 42'000.\nDer Saldo 14'000 steht im Haben und wird in die Schlussbilanz auf die Aktivseite übertragen.",
+    "why": "Beim Abschluss wird der Saldo auf der kleineren Seite eingetragen, damit beide Seiten gleich gross sind. Bei einem Aktivkonto steht er im Haben und erscheint als Aktivum in der Schlussbilanz.",
+    "n": 6
+   },
+   {
+    "q": "Das Konto VLL zeigt einen Anfangsbestand von 8'000. Während des Jahres werden Waren für 25'000 auf Rechnung eingekauft, und Lieferanten werden mit 27'000 bezahlt. Wie hoch ist der Schlussbestand, auf welcher Seite steht der Saldo, und wohin wird er übertragen?",
+    "a": "Schlussbestand = 8'000 + 25'000 − 27'000 = 6'000.\nHaben: Anfangsbestand 8'000 + Einkäufe 25'000 = 33'000. Soll: Zahlungen 27'000 + Saldo 6'000 = 33'000.\nDer Saldo 6'000 steht im Soll und wird in die Schlussbilanz auf die Passivseite übertragen.",
+    "why": "Bei einem Passivkonto ist es umgekehrt: Der Anfangsbestand und die Zunahmen stehen im Haben, der Saldo steht im Soll und kommt in der Schlussbilanz zu den Passiven.",
+    "n": 7
+   },
+   {
+    "q": "Das Konto FLL hat einen Schlussbestand von 14'000. Was bedeutet das?",
+    "a": "Richtig: Kunden schulden uns am Jahresende noch 14'000.",
+    "mc": {
+     "o": [
+      "Kunden schulden uns am Jahresende noch 14'000.",
+      "Wir schulden unseren Lieferanten noch 14'000.",
+      "Kunden haben im Jahr 14'000 bezahlt.",
+      "Wir haben 14'000 Gewinn gemacht."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das wäre der Schlussbestand von VLL.",
+      "Der Schlussbestand ist der noch offene Betrag, nicht die Summe der Zahlungen.",
+      "Der Gewinn steht in der Erfolgsrechnung, nicht in einem Bestandeskonto."
+     ]
+    },
+    "n": 8
+   },
+   {
+    "q": "Wo steht der Anfangsbestand des Kontos VLL im neuen Jahr, und woher kommt er?",
+    "a": "Richtig: Im Haben, übernommen aus der Eröffnungsbilanz (Passivseite)",
+    "mc": {
+     "o": [
+      "Im Haben, übernommen aus der Eröffnungsbilanz (Passivseite)",
+      "Im Soll, übernommen aus der Eröffnungsbilanz",
+      "Im Haben, berechnet aus der Erfolgsrechnung",
+      "Es gibt keinen Anfangsbestand, VLL beginnt immer bei null."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "VLL ist ein Passivkonto. Sein Anfangsbestand steht im Haben.",
+      "Anfangsbestände kommen aus der Eröffnungsbilanz, die der Schlussbilanz des Vorjahrs entspricht.",
+      "Bestandeskonten werden weitergeführt. Offene Rechnungen bleiben über den Jahreswechsel bestehen."
+     ]
+    },
+    "n": 9
+   }
+  ],
+  "id": "f1"
+ },
+ {
+  "title": "Geschäftsfälle auf Rechnung buchen",
+  "lz": "Kapitel 8 · Kauf, Verkauf, Dienstleistungen, Sachanlagen",
+  "qs": [
+   {
+    "q": "Wir kaufen Waren für 4'500 auf Rechnung. Wie lautet der Buchungssatz?",
+    "a": "Warenaufwand / VLL 4'500",
+    "why": "Waren, die wir weiterverkaufen, sind Warenaufwand (Soll). Wir schulden das Geld dem Lieferanten, also nimmt VLL zu (Haben).",
+    "n": 10
+   },
+   {
+    "q": "Wir verkaufen Waren für 7'200 auf Rechnung. Wie lautet der Buchungssatz?",
+    "a": "Richtig: FLL / Warenerlöse 7'200",
+    "why": "Verkauf auf Rechnung: Forderung nimmt zu (FLL im Soll), Ertrag entsteht (Warenerlöse im Haben).",
+    "mc": {
+     "o": [
+      "FLL / Warenerlöse 7'200",
+      "Warenerlöse / FLL 7'200",
+      "Bank / Warenerlöse 7'200",
+      "FLL / Warenaufwand 7'200"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht: Die Forderung nimmt zu (Aktivkonto: Soll), der Erlös steht im Haben.",
+      "Der Kunde hat noch nicht bezahlt. Es entsteht eine Forderung (FLL), kein Bankeingang.",
+      "Ein Verkauf ist Ertrag (Warenerlöse), nicht Aufwand."
+     ]
+    },
+    "n": 11
+   },
+   {
+    "q": "Eine Werbeagentur stellt uns für eine Kampagne 1'800 in Rechnung. Wir haben noch nicht bezahlt. Wie lautet der Buchungssatz?",
+    "a": "Werbeaufwand / VLL 1'800",
+    "why": "Bezogene Dienstleistungen sind Aufwand (Soll). Weil wir nicht bezahlt haben, steht die Schuld bei VLL (Haben).",
+    "n": 12
+   },
+   {
+    "q": "Wir stellen einem Kunden für eine Beratung 3'200 in Rechnung. Wie lautet der Buchungssatz?",
+    "a": "FLL / Dienstleistungserlöse 3'200",
+    "why": "Erbrachte Dienstleistungen sind Ertrag (Haben). Weil der Kunde noch nicht bezahlt hat, entsteht eine Forderung (FLL im Soll).",
+    "n": 13
+   },
+   {
+    "q": "Wir kaufen einen Lieferwagen für 28'000 auf Rechnung. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Fahrzeuge / VLL 28'000",
+    "why": "Sachanlagen sind Aktivkonten. Kauf auf Rechnung: Sachanlage im Soll, VLL im Haben.",
+    "mc": {
+     "o": [
+      "Fahrzeuge / VLL 28'000",
+      "Fahrzeugaufwand / VLL 28'000",
+      "Warenaufwand / VLL 28'000",
+      "VLL / Fahrzeuge 28'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Ein Lieferwagen wird mehrere Jahre genutzt. Er ist Vermögen (Sachanlage, Aktivkonto) und kein Aufwand im Kaufjahr.",
+      "Warenaufwand gibt es nur für Handelswaren, die wir weiterverkaufen.",
+      "Soll und Haben sind vertauscht: Das Fahrzeug nimmt zu (Soll), die Schuld ebenfalls (Haben)."
+     ]
+    },
+    "n": 14
+   },
+   {
+    "q": "Warum bucht man den Kauf von Büromobiliar nicht auf Warenaufwand?",
+    "a": "Mobiliar wird nicht weiterverkauft, sondern über mehrere Jahre im Betrieb genutzt. Es ist Vermögen (Aktivkonto «Mobiliar», Sachanlage). Warenaufwand ist nur für Handelswaren, die wir weiterverkaufen.",
+    "why": "Sachanlagen stehen in der Bilanz. Der Kauf auf Rechnung lautet: Mobiliar / VLL.",
+    "n": 15
+   },
+   {
+    "q": "Ein Kunde bezahlt eine Rechnung über 7'200 durch Überweisung auf unser Bankkonto. Wie lautet der Buchungssatz?",
+    "a": "Bank / FLL 7'200",
+    "why": "Die flüssigen Mittel nehmen zu (Bank im Soll), die Forderung nimmt ab (FLL im Haben).",
+    "n": 16
+   },
+   {
+    "q": "Wir bezahlen eine Lieferantenrechnung über 4'500 vom Postkonto. Wie lautet der Buchungssatz?",
+    "a": "Richtig: VLL / Post 4'500",
+    "why": "Bezahlen einer Rechnung: Die Schuld nimmt ab (VLL im Soll), die flüssigen Mittel nehmen ab (im Haben).",
+    "mc": {
+     "o": [
+      "VLL / Post 4'500",
+      "Post / VLL 4'500",
+      "Warenaufwand / Post 4'500",
+      "VLL / Bank 4'500"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht: Die Schuld nimmt ab (Soll), das Postguthaben nimmt ab (Haben).",
+      "Der Aufwand wurde schon beim Einkauf gebucht. Jetzt wird nur die Schuld bezahlt.",
+      "Wir haben vom Postkonto bezahlt, nicht von der Bank."
+     ]
+    },
+    "n": 17
+   },
+   {
+    "q": "Buche: a) Einkauf von Waren auf Rechnung 3'000. b) Eine Garage repariert unseren Lieferwagen, Rechnung 400. c) Verkauf von Waren auf Rechnung 5'500. d) Wir bezahlen die Warenrechnung aus a) per Bank.",
+    "a": "a) Warenaufwand / VLL 3'000\nb) Reparaturaufwand / VLL 400\nc) FLL / Warenerlöse 5'500\nd) VLL / Bank 3'000",
+    "why": "Jede Rechnung wird sofort bei Erhalt bzw. Ausstellung gebucht. Die Zahlung ist ein eigener, späterer Geschäftsfall.",
+    "n": 18
+   },
+   {
+    "q": "Welche Konten werden angesprochen, wenn wir einem Kunden eine Dienstleistung in Rechnung stellen?",
+    "a": "Richtig: FLL im Soll, Dienstleistungserlöse im Haben",
+    "mc": {
+     "o": [
+      "FLL im Soll, Dienstleistungserlöse im Haben",
+      "Bank im Soll, Dienstleistungserlöse im Haben",
+      "Dienstleistungserlöse im Soll, FLL im Haben",
+      "VLL im Soll, Dienstleistungsaufwand im Haben"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Kunde hat noch nicht bezahlt. Es entsteht erst eine Forderung.",
+      "Soll und Haben sind vertauscht.",
+      "Das wäre der Bezug einer Dienstleistung, nicht die Erbringung."
+     ]
+    },
+    "n": 19
+   }
+  ],
+  "id": "f2"
+ },
+ {
+  "title": "Rücksendungen, Rabatte, Skonti: Begriffe und Berechnung",
+  "lz": "Kapitel 8 · Erklären und berechnen",
+  "qs": [
+   {
+    "q": "Erkläre die Begriffe Rücksendung, Rabatt und Skonto in je ein bis zwei Sätzen.",
+    "a": "Rücksendung: Der Käufer sendet fehlerhafte, falsche oder nicht bestellte Ware zurück. Die Rechnung wird um den Wert der Ware gekürzt.\nRabatt: Preisnachlass (z. B. Mengen-, Treue- oder Sonderrabatt). Er steht entweder schon auf der Rechnung, oder er wird nachträglich gewährt.\nSkonto: Abzug vom Rechnungsbetrag, wenn der Kunde innerhalb der Skontofrist bezahlt. Er belohnt die rasche Zahlung.",
+    "why": "Zeitpunkt: Rabatt auf der Rechnung oder nachträglich, Rücksendung nach der Lieferung, Skonto bei der Zahlung. Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung.",
+    "n": 20
+   },
+   {
+    "q": "Wann wird ein Rabatt berücksichtigt?",
+    "a": "Richtig: Entweder schon auf der Rechnung (dann wird nur der Nettobetrag gebucht) oder nachträglich (dann wird er wie eine Rücksendung gebucht).",
+    "mc": {
+     "o": [
+      "Entweder schon auf der Rechnung (dann wird nur der Nettobetrag gebucht) oder nachträglich (dann wird er wie eine Rücksendung gebucht).",
+      "Nur bei der Zahlung, wenn der Kunde rechtzeitig bezahlt.",
+      "Nur wenn der Kunde Ware zurücksendet.",
+      "Er wird nie gebucht, weil er den Gewinn nicht verändert."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist der Skonto. Ein Rabatt hängt an der Menge, an Treue oder an einer Vereinbarung.",
+      "Das ist die Rücksendung, kein Rabatt.",
+      "Ein nachträglich gewährter Rabatt mindert den Erlös bzw. den Aufwand und wird gebucht."
+     ]
+    },
+    "n": 21
+   },
+   {
+    "q": "Wann darf der Kunde den Skonto abziehen?",
+    "a": "Richtig: Wenn er innerhalb der vereinbarten Skontofrist bezahlt.",
+    "mc": {
+     "o": [
+      "Wenn er innerhalb der vereinbarten Skontofrist bezahlt.",
+      "Immer, sobald er bezahlt.",
+      "Nur bei der Bestellung grosser Mengen.",
+      "Nur wenn er Ware zurücksendet."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Skonto gibt es nur für rasche Zahlung innerhalb der Frist.",
+      "Das wäre ein Mengenrabatt.",
+      "Das ist eine Rücksendung."
+     ]
+    },
+    "n": 22
+   },
+   {
+    "q": "Der Listenpreis (Bruttokreditankaufspreis) einer Warenlieferung beträgt 8'000. Der Lieferant gewährt 15 % Rabatt. Wie hoch sind der Rabatt in CHF und der Rechnungsbetrag?",
+    "a": "Rabatt = 8'000 × 15 % = 1'200.\nRechnungsbetrag (Nettokreditankaufspreis) = 8'000 − 1'200 = 6'800.",
+    "why": "Rabatt = Listenpreis × Rabattsatz. Der Rechnungsbetrag ist der Listenpreis minus Rabatt.",
+    "n": 23
+   },
+   {
+    "q": "Eine Rechnung lautet auf 6'800 (nach Rabatt). Der Kunde zahlt innerhalb der Skontofrist und zieht 2 % Skonto ab. Wie viel überweist er?",
+    "a": "Richtig: 6'664",
+    "why": "Skonto = 6'800 × 2 % = 136. Zahlung = 6'800 − 136 = 6'664.",
+    "mc": {
+     "o": [
+      "6'664",
+      "6'640",
+      "6'936",
+      "136"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Skonto wurde vom Listenpreis (8'000) berechnet. Er wird vom Rechnungsbetrag nach Rabatt (6'800) berechnet.",
+      "Skonto wird abgezogen, nicht addiert.",
+      "Das ist der Skonto selbst. Gefragt ist der Betrag, den der Kunde überweist."
+     ]
+    },
+    "n": 24
+   },
+   {
+    "q": "Eine Rechnung lautet auf 12'500 (bereits nach Rabatt). Wir senden Waren für 1'500 zurück und zahlen den Rest innerhalb der Skontofrist mit 3 % Skonto. Wie hoch sind der Skonto und der Überweisungsbetrag?",
+    "a": "Restbetrag nach Rücksendung = 12'500 − 1'500 = 11'000.\nSkonto = 11'000 × 3 % = 330.\nÜberweisung = 11'000 − 330 = 10'670.",
+    "why": "Der Skonto wird auf dem Betrag berechnet, der nach Rabatt und Rücksendung noch geschuldet ist.",
+    "n": 25
+   },
+   {
+    "q": "Auf welchem Betrag wird der Skonto berechnet?",
+    "a": "Richtig: Auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendungen",
+    "mc": {
+     "o": [
+      "Auf dem Rechnungsbetrag nach Abzug von Rabatt und Rücksendungen",
+      "Auf dem Listenpreis vor Rabatt",
+      "Auf dem Betrag, den der Kunde schon bezahlt hat",
+      "Auf dem Gewinn des Verkäufers"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Rabatt ist schon abgezogen. Der Skonto gilt nur für den Betrag, der wirklich noch geschuldet ist.",
+      "Der Skonto wird auf dem geschuldeten Betrag berechnet, der jetzt bezahlt wird.",
+      "Mit dem Gewinn hat der Skonto nichts zu tun."
+     ]
+    },
+    "n": 26
+   },
+   {
+    "q": "«Zahlbar innert 10 Tagen mit 2 % Skonto, innert 30 Tagen netto.» Was bedeutet das?",
+    "a": "Richtig: Bis zum 10. Tag darf der Kunde 2 % abziehen, bis zum 30. Tag muss er den vollen Rechnungsbetrag bezahlen.",
+    "mc": {
+     "o": [
+      "Bis zum 10. Tag darf der Kunde 2 % abziehen, bis zum 30. Tag muss er den vollen Rechnungsbetrag bezahlen.",
+      "Der Kunde muss nach 10 Tagen 2 % Zins bezahlen.",
+      "Der Kunde bekommt auf jede Rechnung 2 % Rabatt und zahlt nach 30 Tagen.",
+      "Nach 30 Tagen darf der Kunde immer noch 2 % abziehen."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das wäre ein Verzugszins. Skonto ist ein Abzug, kein Zuschlag.",
+      "Skonto gilt nur bei Zahlung innerhalb der kurzen Frist.",
+      "Nach Ablauf der Skontofrist (10 Tage) ist der volle Betrag zu bezahlen."
+     ]
+    },
+    "n": 27
+   },
+   {
+    "q": "Listenpreis 3'200, Rabatt 25 %, danach 2 % Skonto bei rascher Zahlung. Berechne Rabatt, Rechnungsbetrag, Skonto und Zahlungsbetrag.",
+    "a": "Rabatt = 3'200 × 25 % = 800.\nRechnungsbetrag = 3'200 − 800 = 2'400.\nSkonto = 2'400 × 2 % = 48.\nZahlungsbetrag = 2'400 − 48 = 2'352.",
+    "why": "Erst Rabatt vom Listenpreis, dann Skonto vom Rechnungsbetrag.",
+    "n": 28
+   },
+   {
+    "q": "Nach einem Rabatt von 20 % beträgt der Rechnungsbetrag 4'800. Wie hoch war der Listenpreis?",
+    "a": "Richtig: 6'000",
+    "why": "Rechnungsbetrag = 80 % des Listenpreises. Listenpreis = 4'800 ÷ 0.8 = 6'000.",
+    "mc": {
+     "o": [
+      "6'000",
+      "5'760",
+      "3'840",
+      "5'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "20 % wurden auf den Nettopreis aufgeschlagen. Der Rabatt wurde aber vom Listenpreis berechnet.",
+      "Der Rabatt wurde ein zweites Mal abgezogen. Gesucht ist der Betrag vor dem Rabatt.",
+      "Prüfe: 80 % des Listenpreises müssen 4'800 ergeben. 5'000 × 0.8 = 4'000."
+     ]
+    },
+    "n": 29
+   },
+   {
+    "q": "Worin unterscheiden sich ein Rabatt auf der Rechnung, ein nachträglicher Rabatt und ein Skonto bei der Verbuchung?",
+    "a": "Rabatt auf der Rechnung: Er steht schon im Rechnungsbetrag, gebucht wird nur der Nettobetrag.\nNachträglicher Rabatt (auch Sonderrabatt bei der Zahlung): Er wird gebucht wie eine Rücksendung. Käufer: VLL / Warenaufwand. Verkäufer: Warenerlöse / FLL.\nSkonto: Er entsteht erst bei rascher Zahlung und wird auf denselben Konten gebucht wie ein nachträglicher Rabatt.",
+    "why": "Rabatt und Skonto mindern beide den Preis. Nach der Rechnungsstellung gewährt, werden sie als Aufwands- bzw. Erlösminderung gebucht.",
+    "n": 30
+   }
+  ],
+  "id": "f3"
+ },
+ {
+  "title": "Rücksendungen, Rabatte, Skonti verbuchen",
+  "lz": "Kapitel 8 · Sicht des Käufers und des Verkäufers",
+  "qs": [
+   {
+    "q": "Wir senden unserem Lieferanten Waren im Wert von 900 zurück. Die Rechnung ist noch offen. Wie bucht der Käufer?",
+    "a": "VLL / Warenaufwand 900",
+    "why": "Die Schuld sinkt (VLL im Soll), und der Einkauf wird teilweise rückgängig gemacht (Haben auf Warenaufwand).",
+    "n": 31
+   },
+   {
+    "q": "Ein Kunde sendet uns Waren im Wert von 600 zurück. Die Rechnung ist noch offen. Wie bucht der Verkäufer?",
+    "a": "Warenerlöse / FLL 600",
+    "why": "Der Verkauf wird teilweise rückgängig gemacht: Der Erlös sinkt (Soll auf Warenerlöse), die Forderung sinkt (FLL im Haben).",
+    "n": 32
+   },
+   {
+    "q": "Wir erhalten eine Rechnung für Waren: Listenpreis 8'000, abzüglich 15 % Rabatt. Wie lautet der Buchungssatz beim Einkauf?",
+    "a": "Richtig: Warenaufwand / VLL 6'800",
+    "why": "Rabatt wird nicht separat gebucht. Man bucht den Rechnungsbetrag nach Rabatt.",
+    "mc": {
+     "o": [
+      "Warenaufwand / VLL 6'800",
+      "Warenaufwand / VLL 8'000",
+      "Warenaufwand / VLL 1'200",
+      "VLL / Warenaufwand 6'800"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Rabatt ist schon abgezogen: Wir schulden nur 6'800.",
+      "1'200 ist der Rabatt. Gebucht wird der Rechnungsbetrag.",
+      "Soll und Haben sind vertauscht: Ein Einkauf erhöht den Aufwand (Soll) und die Schuld (Haben)."
+     ]
+    },
+    "n": 33
+   },
+   {
+    "q": "Wir bezahlen eine Warenrechnung über 6'800 per Bank und ziehen 2 % Skonto ab. Wie bucht der Käufer?",
+    "a": "VLL / Bank 6'664\nVLL / Warenaufwand 136  (Skonto)",
+    "why": "Die Schuld nimmt um den ganzen Rechnungsbetrag ab (6'800): 6'664 über die Bank, 136 als Skonto. Weil der Käufer weniger zahlt, mindert der Skonto den Einkaufspreis (Haben auf Warenaufwand).",
+    "n": 34
+   },
+   {
+    "q": "Ein Kunde bezahlt eine Rechnung über 6'800 per Bank und zieht 2 % Skonto ab. Wie bucht der Verkäufer?",
+    "a": "Bank / FLL 6'664\nWarenerlöse / FLL 136  (Skonto)",
+    "why": "Die Forderung nimmt um den ganzen Rechnungsbetrag ab (6'800): 6'664 kommen auf die Bank, 136 sind Skonto. Der Skonto mindert den Erlös (Soll auf Warenerlöse).",
+    "n": 35
+   },
+   {
+    "q": "Auf welchem Konto und auf welcher Seite bucht der Käufer den Skonto?",
+    "a": "Richtig: Warenaufwand, Haben (Minderung des Einkaufspreises)",
+    "mc": {
+     "o": [
+      "Warenaufwand, Haben (Minderung des Einkaufspreises)",
+      "Warenaufwand, Soll",
+      "Warenerlöse, Haben",
+      "Bank, Soll"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das würde den Aufwand erhöhen. Der Skonto verbilligt aber den Einkauf.",
+      "Warenerlöse gehören zum Verkauf. Der Käufer hat hier keinen Erlös.",
+      "Auf der Bank erscheint nur der Betrag, der tatsächlich bezahlt wird."
+     ]
+    },
+    "n": 36
+   },
+   {
+    "q": "Auf welchem Konto und auf welcher Seite bucht der Verkäufer den gewährten Skonto?",
+    "a": "Richtig: Warenerlöse, Soll (Erlösminderung)",
+    "mc": {
+     "o": [
+      "Warenerlöse, Soll (Erlösminderung)",
+      "Warenerlöse, Haben",
+      "Warenaufwand, Haben",
+      "FLL, Soll"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Haben würde den Erlös erhöhen. Der Verkäufer erhält aber weniger Geld.",
+      "Warenaufwand gehört zum Einkauf.",
+      "Die Forderung nimmt ab, FLL wird also im Haben gebucht."
+     ]
+    },
+    "n": 37
+   },
+   {
+    "q": "Ein Kunde sendet Waren im Wert von 900 zurück. Wie lautet der Buchungssatz des Verkäufers?",
+    "a": "Richtig: Warenerlöse / FLL 900",
+    "mc": {
+     "o": [
+      "Warenerlöse / FLL 900",
+      "FLL / Warenerlöse 900",
+      "Warenaufwand / FLL 900",
+      "VLL / Warenaufwand 900"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht.",
+      "Der Verkäufer korrigiert seinen Erlös, nicht seinen Aufwand.",
+      "Das ist die Buchung des Käufers."
+     ]
+    },
+    "n": 38
+   },
+   {
+    "q": "Wir kaufen Waren für 10'000 (Rechnungsbetrag nach Rabatt). Wir senden Waren für 1'000 zurück und bezahlen den Rest per Bank innerhalb der Skontofrist mit 2 % Skonto. Buche alle drei Geschäftsfälle.",
+    "a": "Einkauf: Warenaufwand / VLL 10'000\nRücksendung: VLL / Warenaufwand 1'000\nZahlung: VLL / Bank 8'820\nSkonto: VLL / Warenaufwand 180",
+    "why": "Restschuld = 10'000 − 1'000 = 9'000. Skonto = 9'000 × 2 % = 180. Überweisung = 9'000 − 180 = 8'820.",
+    "n": 39
+   },
+   {
+    "q": "Wir verkaufen Waren für 15'000 (Rechnungsbetrag nach Rabatt). Ein Kunde sendet Waren für 2'000 zurück und bezahlt den Rest per Bank innerhalb der Skontofrist mit 2 % Skonto. Buche alle drei Geschäftsfälle.",
+    "a": "Verkauf: FLL / Warenerlöse 15'000\nRücksendung: Warenerlöse / FLL 2'000\nZahlung: Bank / FLL 12'740\nSkonto: Warenerlöse / FLL 260",
+    "why": "Restforderung = 15'000 − 2'000 = 13'000. Skonto = 13'000 × 2 % = 260. Bankeingang = 13'000 − 260 = 12'740.",
+    "n": 40
+   },
+   {
+    "q": "Ein Kunde bezahlt eine Rechnung über 5'000 erst nach Ablauf der Skontofrist per Bank. Wie bucht der Verkäufer die Zahlung?",
+    "a": "Richtig: Bank / FLL 5'000",
+    "why": "Ohne Skonto zahlt der Kunde den vollen Betrag. Es gibt keine Skontobuchung.",
+    "mc": {
+     "o": [
+      "Bank / FLL 5'000",
+      "Bank / FLL 4'900 und Warenerlöse / FLL 100",
+      "FLL / Bank 5'000",
+      "Bank / Warenerlöse 5'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Frist ist abgelaufen. Skonto darf nicht mehr abgezogen werden.",
+      "Soll und Haben sind vertauscht.",
+      "Der Erlös wurde schon bei der Rechnungsstellung gebucht. Jetzt wird nur die Forderung beglichen."
+     ]
+    },
+    "n": 41
+   }
+  ],
+  "id": "f4"
+ },
+ {
+  "title": "Offene Rechnungsbeträge berechnen und Zahlungen verbuchen",
+  "lz": "Kapitel 8 · Offene Posten und Zahlungen",
+  "qs": [
+   {
+    "q": "Wir haben eine Rechnung über 9'600 erhalten und zahlen davon 4'000 vom Postkonto. Wie hoch ist der offene Betrag, und wie bucht der Käufer die Teilzahlung?",
+    "a": "Offen: 9'600 − 4'000 = 5'600.\nVLL / Post 4'000",
+    "why": "Eine Teilzahlung vermindert die Schuld nur um den bezahlten Betrag. Der Rest bleibt in VLL stehen.",
+    "n": 42
+   },
+   {
+    "q": "Eine Rechnung lautet auf 9'600. Wir senden Waren für 1'200 zurück und zahlen 3'000 an. Wie hoch ist der offene Betrag?",
+    "a": "9'600 − 1'200 − 3'000 = 5'400.",
+    "why": "Offener Betrag = Rechnung − Rücksendungen − bereits bezahlte Beträge.",
+    "n": 43
+   },
+   {
+    "q": "Eine Rechnung lautet auf 14'000. Es gab eine Rücksendung von 2'000 und eine Teilzahlung von 5'000. Wie hoch ist der offene Betrag?",
+    "a": "Richtig: 7'000",
+    "why": "14'000 − 2'000 − 5'000 = 7'000.",
+    "mc": {
+     "o": [
+      "7'000",
+      "9'000",
+      "12'000",
+      "21'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Rücksendung wurde nicht abgezogen.",
+      "Die Teilzahlung wurde nicht abgezogen.",
+      "Alles zusammengezählt. Rücksendung und Teilzahlung vermindern den offenen Betrag."
+     ]
+    },
+    "n": 44
+   },
+   {
+    "q": "Eine Warenrechnung lautet auf 7'500. Wir senden Waren für 500 zurück und bezahlen den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Berechne den Überweisungsbetrag und buche als Käufer.",
+    "a": "Rest = 7'500 − 500 = 7'000. Skonto = 7'000 × 2 % = 140. Überweisung = 6'860.\nVLL / Warenaufwand 500  (Rücksendung)\nVLL / Bank 6'860\nVLL / Warenaufwand 140  (Skonto)",
+    "why": "VLL nimmt insgesamt um die ganze Rechnung ab: 500 + 6'860 + 140 = 7'500.",
+    "n": 45
+   },
+   {
+    "q": "Der Verkäufer hat eine Rechnung über 7'500 gestellt. Der Kunde sendet Waren für 500 zurück und überweist 6'860 mit 2 % Skonto. Wie bucht der Verkäufer die Zahlung?",
+    "a": "Richtig: Bank / FLL 6'860 und Warenerlöse / FLL 140",
+    "mc": {
+     "o": [
+      "Bank / FLL 6'860 und Warenerlöse / FLL 140",
+      "Bank / FLL 7'000",
+      "Bank / FLL 6'860 und Warenaufwand / FLL 140",
+      "Bank / Warenerlöse 6'860"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Kunde hat nur 6'860 überwiesen. Die Differenz von 140 ist Skonto.",
+      "Der Verkäufer hat keinen Warenaufwand aus diesem Geschäft. Der Skonto mindert seine Warenerlöse.",
+      "Der Erlös wurde schon bei der Rechnungsstellung gebucht. Die Zahlung gleicht die Forderung aus."
+     ]
+    },
+    "n": 46
+   },
+   {
+    "q": "Das Konto FLL beginnt mit einem Anfangsbestand von 20'000. (1) Verkäufe auf Rechnung 18'000. (2) Kunden senden Waren für 3'000 zurück. (3) Ein Kunde zahlt eine Rechnung über 15'000 per Bank ohne Skonto. (4) Ein Kunde zahlt eine Rechnung über 5'000 per Bank mit 2 % Skonto (er überweist 4'900). Wie hoch ist der Schlussbestand?",
+    "a": "20'000 + 18'000 − 3'000 − 15'000 − 5'000 = 15'000.\nBei (4) nimmt FLL um den ganzen Rechnungsbetrag 5'000 ab: 4'900 über die Bank, 100 als Skonto.",
+    "why": "FLL nimmt immer um den vollen Rechnungsbetrag ab, auch wenn der Kunde wegen des Skontos weniger überweist.",
+    "n": 47
+   },
+   {
+    "q": "Ein Kunde überweist 4'900 statt 5'000, weil er 2 % Skonto abzieht. Um wie viel nimmt FLL ab?",
+    "a": "Richtig: 5'000",
+    "why": "FLL: 4'900 (Bank) + 100 (Skonto) = 5'000.",
+    "mc": {
+     "o": [
+      "5'000",
+      "4'900",
+      "100",
+      "5'100"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist nur der Bankbetrag. Die Forderung von 5'000 ist ganz erloschen.",
+      "Das ist nur der Skonto. Die Forderung nimmt um den vollen Rechnungsbetrag ab.",
+      "Der Skonto wird nicht aufgeschlagen."
+     ]
+    },
+    "n": 48
+   },
+   {
+    "q": "Der Kunde zahlt eine Rechnung über 3'800 erst nach Ablauf der Skontofrist (Skonto wäre 2 % gewesen) per Post. Wie bucht der Verkäufer? Darf der Kunde noch Skonto abziehen?",
+    "a": "Post / FLL 3'800\nNein, nach Ablauf der Frist muss der volle Betrag bezahlt werden.",
+    "why": "Skonto gibt es nur innerhalb der Frist. Danach gilt der volle Rechnungsbetrag.",
+    "n": 49
+   },
+   {
+    "q": "Eine Rechnung über 4'000 wird innerhalb der Frist mit 3 % Skonto bezahlt. Wie viel wird überwiesen?",
+    "a": "Richtig: 3'880",
+    "why": "3 % von 4'000 = 120. Überweisung = 4'000 − 120 = 3'880.",
+    "mc": {
+     "o": [
+      "3'880",
+      "4'120",
+      "120",
+      "3'600"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Skonto wird abgezogen, nicht aufgeschlagen.",
+      "Das ist nur der Skonto. Gefragt ist der Überweisungsbetrag.",
+      "Gerechnet mit 10 % statt 3 %."
+     ]
+    },
+    "n": 50
+   }
+  ],
+  "id": "f5"
+ },
+ {
+  "title": "Wareneinkauf verbuchen (inkl. Bezugskosten)",
+  "lz": "Kapitel 9 · Einkauf",
+  "qs": [
+   {
+    "q": "Was sind Bezugskosten? Nenne drei Beispiele und sage, auf welchem Konto sie verbucht werden.",
+    "a": "Bezugskosten sind Kosten, die beim Einkauf anfallen, bis die Ware im Lager ist: z. B. Fracht, Transportversicherung, Zoll, Verpackung. Sie werden im Soll auf Warenaufwand gebucht und erhöhen den Einstandspreis.",
+    "why": "Bezugskosten gehören zum Einkauf. Sie machen die Ware teurer: Soll Warenaufwand.",
+    "n": 51
+   },
+   {
+    "q": "Wir bezahlen für gerade eingekaufte Waren 250 Fracht vom Postkonto. Wie lautet der Buchungssatz?",
+    "a": "Warenaufwand / Post 250",
+    "why": "Bezugskosten erhöhen den Warenaufwand (Soll). Das Postguthaben nimmt ab (Haben).",
+    "n": 52
+   },
+   {
+    "q": "Welche Wirkung haben Bezugskosten?",
+    "a": "Richtig: Sie erhöhen den Einstandspreis der Ware.",
+    "mc": {
+     "o": [
+      "Sie erhöhen den Einstandspreis der Ware.",
+      "Sie vermindern den Einstandspreis der Ware.",
+      "Sie sind Ertrag.",
+      "Sie ändern den Einstandspreis nicht, weil sie auf einem anderen Konto stehen."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Fracht und Zoll machen die Ware teurer, nicht billiger.",
+      "Bezugskosten sind Aufwand, kein Ertrag.",
+      "Bezugskosten gehören zum Einstandspreis. Sie werden auf Warenaufwand gebucht."
+     ]
+    },
+    "n": 53
+   },
+   {
+    "q": "Wir kaufen Waren zum Listenpreis von 12'000 mit 20 % Rabatt auf Rechnung. Die Fracht von 300 bezahlen wir bar. Danach begleichen wir die Rechnung innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche alle Geschäftsfälle und berechne den Einstandspreis.",
+    "a": "Einkauf: Warenaufwand / VLL 9'600\nFracht: Warenaufwand / Kasse 300\nZahlung: VLL / Bank 9'408\nSkonto: VLL / Warenaufwand 192\nEinstandspreis = 9'600 − 192 + 300 = 9'708",
+    "why": "Rabatt = 2'400, Rechnungsbetrag = 9'600. Skonto = 9'600 × 2 % = 192. Einstandspreis = Nettobarankaufspreis 9'408 + Bezugskosten 300.",
+    "n": 54
+   },
+   {
+    "q": "Wie hoch ist der Einstandspreis bei Listenpreis 12'000, Rabatt 20 %, Skonto 2 % und Bezugskosten 300?",
+    "a": "Richtig: 9'708",
+    "why": "12'000 − 2'400 (Rabatt) = 9'600; − 192 (Skonto) = 9'408; + 300 (Bezugskosten) = 9'708.",
+    "mc": {
+     "o": [
+      "9'708",
+      "9'900",
+      "9'408",
+      "9'108"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Skonto wurde vergessen.",
+      "Das ist der Nettobarankaufspreis. Die Bezugskosten fehlen.",
+      "Die Bezugskosten wurden abgezogen statt addiert."
+     ]
+    },
+    "n": 55
+   },
+   {
+    "q": "Welche Aussage über das Konto Warenaufwand beim Einkauf stimmt?",
+    "a": "Richtig: Einkäufe und Bezugskosten stehen im Soll, Rücksendungen und Skonti im Haben.",
+    "mc": {
+     "o": [
+      "Einkäufe und Bezugskosten stehen im Soll, Rücksendungen und Skonti im Haben.",
+      "Rücksendungen und Skonti stehen im Soll, Einkäufe und Bezugskosten im Haben.",
+      "Alle Buchungen stehen im Soll.",
+      "Bezugskosten werden auf Warenerlöse gebucht."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist vertauscht. Einkäufe erhöhen den Aufwand (Soll), Rücksendungen und Skonti mindern ihn (Haben).",
+      "Rücksendungen und Skonti vermindern den Aufwand und stehen im Haben.",
+      "Bezugskosten sind Einkaufskosten und gehören auf Warenaufwand."
+     ]
+    },
+    "n": 56
+   },
+   {
+    "q": "Die Rechnung des Lieferanten lautet: Waren 6'000 plus Fracht 200 = 6'200. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Warenaufwand / VLL 6'200",
+    "mc": {
+     "o": [
+      "Warenaufwand / VLL 6'200",
+      "Warenaufwand / VLL 6'000",
+      "VLL / Warenaufwand 6'200",
+      "Warenaufwand / VLL 5'800"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Fracht gehört zur Schuld und zum Einstandspreis. Die Schuld beträgt 6'200.",
+      "Soll und Haben sind vertauscht.",
+      "Die Fracht wurde abgezogen statt addiert."
+     ]
+    },
+    "n": 57
+   },
+   {
+    "q": "Auf dem Konto Warenaufwand stehen im Soll Einkäufe von 20'000 (netto) und Bezugskosten von 400, im Haben Rücksendungen von 1'500 und Skonti von 300. Wie hoch ist der Saldo, und was bedeutet er?",
+    "a": "Soll: 20'000 + 400 = 20'400. Haben: 1'500 + 300 = 1'800.\nSaldo = 18'600 (Soll). Das ist der Einstandswert der eingekauften Waren (vor Bestandesänderung).",
+    "why": "Warenaufwand vor Bestandesänderung = Einkäufe + Bezugskosten − Rücksendungen − Skonti.",
+    "n": 58
+   }
+  ],
+  "id": "f6"
+ },
+ {
+  "title": "Warenverkauf verbuchen (inkl. Versandkosten)",
+  "lz": "Kapitel 9 · Verkauf",
+  "qs": [
+   {
+    "q": "Was sind Versandkosten? Auf welchem Konto und auf welcher Seite werden sie vom Verkäufer verbucht?",
+    "a": "Versandkosten sind Kosten für den Versand an den Kunden (z. B. Porto, Fracht, Verpackung), die der Verkäufer trägt. Sie werden im Soll auf Warenerlöse gebucht und vermindern den Erlös.",
+    "why": "Versandkosten gehören zum Verkauf und mindern den Erlös. Bezugskosten gehören zum Einkauf und erhöhen den Warenaufwand.",
+    "n": 59
+   },
+   {
+    "q": "Wir bezahlen für den Versand verkaufter Waren an einen Kunden 180 aus der Kasse. Wie lautet der Buchungssatz?",
+    "a": "Warenerlöse / Kasse 180",
+    "why": "Die Versandkosten mindern den Erlös (Soll auf Warenerlöse). Die Kasse nimmt ab (Haben).",
+    "n": 60
+   },
+   {
+    "q": "Welche Wirkung haben Versandkosten, die der Verkäufer trägt, auf den Nettoerlös?",
+    "a": "Richtig: Sie vermindern den Nettoerlös.",
+    "mc": {
+     "o": [
+      "Sie vermindern den Nettoerlös.",
+      "Sie erhöhen den Nettoerlös.",
+      "Sie erhöhen den Einstandspreis.",
+      "Sie haben keinen Einfluss auf den Erlös."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Verkäufer hat die Kosten und erhält deshalb netto weniger.",
+      "Das wären Bezugskosten beim Einkauf.",
+      "Versandkosten werden im Soll auf Warenerlöse gebucht und mindern ihn."
+     ]
+    },
+    "n": 61
+   },
+   {
+    "q": "Wir verkaufen Waren zum Listenpreis von 15'000 mit 10 % Rabatt auf Rechnung. Wir bezahlen 270 Versandkosten vom Postkonto. Der Kunde sendet Waren für 1'350 zurück und zahlt den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche alle Geschäftsfälle und berechne den Nettoerlös.",
+    "a": "Verkauf: FLL / Warenerlöse 13'500\nVersandkosten: Warenerlöse / Post 270\nRücksendung: Warenerlöse / FLL 1'350\nZahlung: Bank / FLL 11'907\nSkonto: Warenerlöse / FLL 243\nNettoerlös = 13'500 − 1'350 − 243 − 270 = 11'637",
+    "why": "Rechnungsbetrag = 15'000 − 1'500 = 13'500. Rest nach Rücksendung = 12'150, Skonto 2 % = 243, Bankeingang = 11'907.",
+    "n": 62
+   },
+   {
+    "q": "Eine Verkaufsrechnung lautet auf 13'500. Der Kunde sendet Waren für 1'350 zurück, wir gewähren 243 Skonto und tragen 270 Versandkosten. Wie hoch ist der Nettoerlös?",
+    "a": "Richtig: 11'637",
+    "why": "13'500 − 1'350 − 243 − 270 = 11'637.",
+    "mc": {
+     "o": [
+      "11'637",
+      "11'907",
+      "12'150",
+      "13'500"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Versandkosten wurden vergessen.",
+      "Skonto und Versandkosten fehlen.",
+      "Das ist der Rechnungsbetrag. Rücksendung, Skonto und Versandkosten mindern den Erlös."
+     ]
+    },
+    "n": 63
+   },
+   {
+    "q": "Welche Posten stehen im Soll von Warenerlöse?",
+    "a": "Richtig: Rücksendungen von Kunden, gewährte Skonti und Versandkosten",
+    "mc": {
+     "o": [
+      "Rücksendungen von Kunden, gewährte Skonti und Versandkosten",
+      "Verkäufe auf Rechnung",
+      "Einkäufe und Bezugskosten",
+      "Nur die Rücksendungen"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Verkäufe sind Ertrag und stehen im Haben.",
+      "Das ist Warenaufwand, ein anderes Konto.",
+      "Auch Skonti und Versandkosten mindern die Erlöse."
+     ]
+    },
+    "n": 64
+   },
+   {
+    "q": "Auf dem Konto Warenerlöse stehen im Haben Verkäufe von 80'000, im Soll Rücksendungen von 3'000, Skonti von 1'200 und Versandkosten von 800. Wie hoch ist der Saldo, und wie heisst er?",
+    "a": "Soll: 3'000 + 1'200 + 800 = 5'000.\nSaldo = 80'000 − 5'000 = 75'000 (Haben). Das ist der Nettoerlös.",
+    "why": "Nettoerlös = Verkäufe − Rücksendungen − Skonti − Versandkosten.",
+    "n": 65
+   },
+   {
+    "q": "Ein Kunde schuldet 6'000 und überweist wegen 2 % Skonto 5'880 auf unser Bankkonto. Wie bucht der Verkäufer?",
+    "a": "Richtig: Bank / FLL 5'880 und Warenerlöse / FLL 120",
+    "mc": {
+     "o": [
+      "Bank / FLL 5'880 und Warenerlöse / FLL 120",
+      "Bank / FLL 6'000",
+      "Bank / FLL 5'880 und FLL / Warenerlöse 120",
+      "Bank / Warenerlöse 5'880 und FLL / Warenerlöse 120"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Es sind nur 5'880 eingegangen.",
+      "Der Skonto steht im Soll von Warenerlöse und im Haben von FLL.",
+      "Der Erlös wurde schon beim Verkauf gebucht. Jetzt wird die Forderung ausgeglichen."
+     ]
+    },
+    "n": 66
+   }
+  ],
+  "id": "f7"
+ },
+ {
+  "title": "Einkaufs- und Verkaufskalkulation",
+  "lz": "Kapitel 9 · BKAP bis EST, BKVP bis NE",
+  "qs": [
+   {
+    "q": "Erkläre die Begriffe der Einkaufskalkulation: BKAP, NKAP, NBAP, Bezugskosten und Einstandspreis (EST). Wie hängen sie zusammen?",
+    "a": "BKAP (Bruttokreditankaufspreis) = Listenpreis\n− Rabatt\n= NKAP (Nettokreditankaufspreis) = Rechnungsbetrag\n− Skonto\n= NBAP (Nettobarankaufspreis) = Betrag bei Zahlung innerhalb der Skontofrist\n+ Bezugskosten (Fracht, Zoll, …)\n= EST (Einstandspreis) = Wert, zu dem die Ware im Lager liegt",
+    "why": "Der Rabatt wird vom BKAP berechnet, der Skonto vom NKAP, die Bezugskosten werden addiert.",
+    "n": 67
+   },
+   {
+    "q": "Erkläre die Begriffe der Verkaufskalkulation: BKVP, NKVP, NBVP, Versandkosten und Nettoerlös (NE). Wie hängen sie zusammen?",
+    "a": "BKVP (Bruttokreditverkaufspreis) = Listenpreis\n− Rabatt\n= NKVP (Nettokreditverkaufspreis) = Rechnungsbetrag\n− Skonto\n= NBVP (Nettobarverkaufspreis) = Betrag bei Zahlung innerhalb der Skontofrist\n− Versandkosten\n= NE (Nettoerlös) = was dem Verkäufer wirklich bleibt",
+    "why": "Die Verkaufskalkulation spiegelt die Einkaufskalkulation. Beim Verkauf werden die Versandkosten abgezogen, beim Einkauf die Bezugskosten addiert.",
+    "n": 68
+   },
+   {
+    "q": "Was ist der Einstandspreis (EST)?",
+    "a": "Richtig: Nettobarankaufspreis plus Bezugskosten",
+    "mc": {
+     "o": [
+      "Nettobarankaufspreis plus Bezugskosten",
+      "Bruttokreditankaufspreis minus Rabatt",
+      "Nettokreditankaufspreis minus Skonto",
+      "Nettoerlös plus Bruttogewinn"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist der Nettokreditankaufspreis (NKAP).",
+      "Das ist der Nettobarankaufspreis (NBAP). Es fehlen die Bezugskosten.",
+      "Der Bruttogewinn wird vom Nettoerlös abgezogen, nicht addiert: EST = NE − Bruttogewinn."
+     ]
+    },
+    "n": 69
+   },
+   {
+    "q": "Einkaufskalkulation: Listenpreis 8'000, Rabatt 15 %, Skonto 2 %, Bezugskosten 250. Berechne NKAP, NBAP und EST.",
+    "a": "Rabatt = 1'200 → NKAP = 6'800\nSkonto = 136 → NBAP = 6'664\n+ Bezugskosten 250 → EST = 6'914",
+    "why": "Reihenfolge: Rabatt vom BKAP, Skonto vom NKAP, dann Bezugskosten addieren.",
+    "n": 70
+   },
+   {
+    "q": "Einkaufskalkulation: BKAP 20'000, Rabatt 10 %, Skonto 3 %, Bezugskosten 400. Wie hoch ist der Einstandspreis?",
+    "a": "Richtig: 17'860",
+    "why": "NKAP = 18'000; Skonto = 540; NBAP = 17'460; EST = 17'860.",
+    "mc": {
+     "o": [
+      "17'860",
+      "18'400",
+      "17'460",
+      "17'800"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Skonto wurde vergessen.",
+      "Das ist der NBAP. Die Bezugskosten fehlen.",
+      "Der Skonto wurde vom BKAP berechnet. Er gilt für den NKAP (nach Rabatt)."
+     ]
+    },
+    "n": 71
+   },
+   {
+    "q": "Rückwärtsrechnung: Der Einstandspreis beträgt 5'050. Darin sind 150 Bezugskosten enthalten. Der Lieferant gewährt 2 % Skonto und 20 % Rabatt. Wie hoch ist der Listenpreis (BKAP)?",
+    "a": "NBAP = 5'050 − 150 = 4'900.\nNBAP ist 98 % des NKAP → NKAP = 4'900 ÷ 0.98 = 5'000.\nNKAP ist 80 % des BKAP → BKAP = 5'000 ÷ 0.8 = 6'250.",
+    "why": "Rückwärts rechnet man mit dem Prozentsatz, der übrig bleibt (98 % bzw. 80 %), und teilt durch ihn.",
+    "n": 72
+   },
+   {
+    "q": "Verkaufskalkulation: Listenpreis 10'000, Rabatt 10 %, Skonto 2 %, Versandkosten 120. Berechne NKVP, NBVP und Nettoerlös.",
+    "a": "Rabatt = 1'000 → NKVP = 9'000\nSkonto = 180 → NBVP = 8'820\n− Versandkosten 120 → NE = 8'700",
+    "why": "Rabatt vom BKVP, Skonto vom NKVP, dann Versandkosten abziehen.",
+    "n": 73
+   },
+   {
+    "q": "Der Nettobarverkaufspreis beträgt 14'700, die Versandkosten betragen 300. Wie hoch ist der Nettoerlös?",
+    "a": "Richtig: 14'400",
+    "mc": {
+     "o": [
+      "14'400",
+      "15'000",
+      "14'700",
+      "14'100"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Versandkosten werden abgezogen, nicht addiert.",
+      "Das ist der NBVP. Die Versandkosten fehlen.",
+      "Die Versandkosten wurden zweimal abgezogen."
+     ]
+    },
+    "n": 74
+   },
+   {
+    "q": "Welche Reihenfolge der Einkaufskalkulation ist richtig?",
+    "a": "Richtig: BKAP − Rabatt = NKAP; NKAP − Skonto = NBAP; NBAP + Bezugskosten = EST",
+    "mc": {
+     "o": [
+      "BKAP − Rabatt = NKAP; NKAP − Skonto = NBAP; NBAP + Bezugskosten = EST",
+      "BKAP − Skonto = NKAP; NKAP − Rabatt = NBAP; NBAP + Bezugskosten = EST",
+      "BKAP − Rabatt = NKAP; NKAP + Skonto = NBAP; NBAP + Bezugskosten = EST",
+      "BKAP − Rabatt = NBAP; NBAP − Skonto = NKAP; NKAP − Bezugskosten = EST"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Zuerst der Rabatt (steht auf der Rechnung), dann der Skonto (bei der Zahlung).",
+      "Der Skonto wird abgezogen.",
+      "Die Bezeichnungen sind vertauscht, und die Bezugskosten werden addiert."
+     ]
+    },
+    "n": 75
+   },
+   {
+    "q": "Von welchem Betrag wird beim Einkauf der Skonto berechnet?",
+    "a": "Richtig: Vom Nettokreditankaufspreis (NKAP)",
+    "mc": {
+     "o": [
+      "Vom Nettokreditankaufspreis (NKAP)",
+      "Vom Bruttokreditankaufspreis (BKAP)",
+      "Vom Einstandspreis (EST)",
+      "Vom Nettobarankaufspreis (NBAP)"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Rabatt ist beim Skonto bereits abgezogen.",
+      "Die Bezugskosten sind nicht Teil der Rechnung des Lieferanten.",
+      "Das ist das Ergebnis nach dem Skonto."
+     ]
+    },
+    "n": 76
+   },
+   {
+    "q": "Ein Artikel hat einen Einstandspreis von 76. Gewünscht ist ein Bruttogewinnzuschlag von 25 % auf den Einstandspreis. Der Verkäufer trägt 3 Versandkosten und gewährt 2 % Skonto und 20 % Rabatt. Wie hoch ist der Listenverkaufspreis (BKVP)?",
+    "a": "Bruttogewinn = 76 × 25 % = 19 → NE = 76 + 19 = 95\n+ Versandkosten 3 → NBVP = 98\nNBVP ist 98 % des NKVP → NKVP = 98 ÷ 0.98 = 100\nNKVP ist 80 % des BKVP → BKVP = 100 ÷ 0.8 = 125",
+    "why": "Der Nettoerlös ist der Einstandspreis plus der Bruttogewinn. Von dort rechnet man rückwärts bis zum Listenpreis.",
+    "n": 77
+   }
+  ],
+  "id": "f8"
+ },
+ {
+  "title": "Warenkonten führen und abschliessen",
+  "lz": "Kapitel 9 · Warenaufwand, Warenerlöse, Warenvorrat",
+  "qs": [
+   {
+    "q": "Was wird im Konto Warenaufwand im Soll und im Haben gebucht?",
+    "a": "Soll: Einkäufe (zum Rechnungsbetrag nach Rabatt), Bezugskosten und eine Bestandesabnahme.\nHaben: Rücksendungen an Lieferanten, erhaltene Skonti und eine Bestandeszunahme.\nDer Saldo nach der Bestandesänderung ist der Einstandswert der verkauften Waren und kommt in die Erfolgsrechnung.",
+    "why": "Alles, was den Einkauf teurer macht, steht im Soll. Alles, was ihn billiger macht, steht im Haben.",
+    "n": 78
+   },
+   {
+    "q": "Was wird im Konto Warenerlöse im Soll und im Haben gebucht?",
+    "a": "Haben: Verkäufe (zum Rechnungsbetrag nach Rabatt).\nSoll: Rücksendungen von Kunden, gewährte Skonti und Versandkosten.\nDer Saldo ist der Nettoerlös und kommt in die Erfolgsrechnung.",
+    "why": "Verkäufe erhöhen den Erlös (Haben). Rücksendungen, Skonti und Versandkosten mindern ihn (Soll).",
+    "n": 79
+   },
+   {
+    "q": "Warum ist der Warenvorrat ein ruhendes Konto?",
+    "a": "Während des Jahres wird auf dem Konto Warenvorrat nichts gebucht: Einkäufe laufen über Warenaufwand, Verkäufe über Warenerlöse. Der Bestand wird erst am Jahresende durch die Inventur ermittelt, und die Differenz zum Anfangsbestand wird als Bestandesänderung gebucht. Bis dahin «ruht» das Konto.",
+    "why": "Das Konto bleibt das ganze Jahr beim Anfangsbestand. Erst beim Abschluss wird es angepasst.",
+    "n": 80
+   },
+   {
+    "q": "Wie lautet der Buchungssatz für einen Wareneinkauf auf Rechnung (4'000) während des Jahres?",
+    "a": "Richtig: Warenaufwand / VLL 4'000",
+    "mc": {
+     "o": [
+      "Warenaufwand / VLL 4'000",
+      "Warenvorrat / VLL 4'000",
+      "VLL / Warenaufwand 4'000",
+      "Warenaufwand / FLL 4'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Warenvorrat ist ein ruhendes Konto. Einkäufe werden auf Warenaufwand gebucht.",
+      "Soll und Haben sind vertauscht.",
+      "Beim Einkauf entsteht eine Schuld (VLL), keine Forderung."
+     ]
+    },
+    "n": 81
+   },
+   {
+    "q": "Woher stammt der Anfangsbestand des Warenvorrats?",
+    "a": "Richtig: Aus der Eröffnungsbilanz (= Schlussbestand des Vorjahrs)",
+    "mc": {
+     "o": [
+      "Aus der Eröffnungsbilanz (= Schlussbestand des Vorjahrs)",
+      "Aus der Inventur am Ende des laufenden Jahres",
+      "Aus dem Konto Warenaufwand",
+      "Er wird berechnet aus Einkäufen minus Verkäufen"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Inventur liefert den Schlussbestand.",
+      "Warenaufwand ist ein Erfolgskonto und enthält keinen Bestand.",
+      "Einkäufe und Verkäufe stehen auf anderen Konten. Der Anfangsbestand ist der Wert der Eröffnungsbilanz."
+     ]
+    },
+    "n": 82
+   },
+   {
+    "q": "Wie wird der Schlussbestand des Warenvorrats ermittelt?",
+    "a": "Richtig: Durch die Inventur (Zählen und Bewerten der Ware)",
+    "mc": {
+     "o": [
+      "Durch die Inventur (Zählen und Bewerten der Ware)",
+      "Er ergibt sich aus der Erfolgsrechnung.",
+      "Er entspricht dem Nettoerlös.",
+      "Er wird laufend bei jedem Verkauf gebucht."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Erfolgsrechnung entsteht erst nach der Bestandesänderung.",
+      "Der Nettoerlös ist der Verkaufswert, der Bestand wird zu Einstandspreisen bewertet.",
+      "Warenvorrat ist ein ruhendes Konto, es gibt keine laufenden Buchungen."
+     ]
+    },
+    "n": 83
+   },
+   {
+    "q": "Zu welchem Wert wird der Warenvorrat in der Bilanz geführt?",
+    "a": "Richtig: Zu Einstandspreisen",
+    "mc": {
+     "o": [
+      "Zu Einstandspreisen",
+      "Zu Verkaufspreisen",
+      "Zum Listenverkaufspreis (BKVP)",
+      "Zum Nettoerlös"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Vorrat wird nicht höher bewertet, als er gekostet hat. Der Gewinn entsteht erst beim Verkauf.",
+      "Der Listenverkaufspreis enthält noch Rabatt und Gewinn.",
+      "Der Nettoerlös gehört zum Verkauf, nicht zum Bestand."
+     ]
+    },
+    "n": 84
+   },
+   {
+    "q": "Das Konto Warenaufwand zeigt im Soll Einkäufe von 140'000 und Bezugskosten von 3'000, im Haben Rücksendungen von 4'000 und Skonti von 2'000. Wie hoch ist der Saldo (vor Bestandesänderung)?",
+    "a": "Soll: 140'000 + 3'000 = 143'000. Haben: 4'000 + 2'000 = 6'000.\nSaldo = 137'000 im Soll. Das ist der Einstandswert der eingekauften Waren.",
+    "why": "Saldo = Soll − Haben.",
+    "n": 85
+   },
+   {
+    "q": "Welches dieser Konten wird am Jahresende nicht in die Erfolgsrechnung, sondern in die Schlussbilanz abgeschlossen?",
+    "a": "Richtig: Warenvorrat",
+    "mc": {
+     "o": [
+      "Warenvorrat",
+      "Warenaufwand",
+      "Warenerlöse",
+      "Keines von ihnen"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Warenaufwand ist ein Aufwandkonto und kommt in die Erfolgsrechnung.",
+      "Warenerlöse ist ein Ertragskonto und kommt in die Erfolgsrechnung.",
+      "Der Warenvorrat ist ein Bestandeskonto (Aktiven) und wird in die Schlussbilanz abgeschlossen."
+     ]
+    },
+    "n": 86
+   },
+   {
+    "q": "Wie werden die Konten Warenaufwand, Warenerlöse und Warenvorrat am Jahresende abgeschlossen?",
+    "a": "Warenaufwand: Saldo (nach Bestandesänderung) in die Erfolgsrechnung (Aufwand).\nWarenerlöse: Saldo in die Erfolgsrechnung (Ertrag).\nWarenvorrat: Schlussbestand in die Schlussbilanz (Aktiven).",
+    "why": "Erfolgskonten gehen in die Erfolgsrechnung, Bestandeskonten in die Schlussbilanz.",
+    "n": 87
+   }
+  ],
+  "id": "f9"
+ },
+ {
+  "title": "Bestandesänderungen und Einstandswerte",
+  "lz": "Kapitel 9 · Bestandesänderung",
+  "qs": [
+   {
+    "q": "Was ist eine Bestandesänderung beim Warenvorrat, und wie berechnet man sie?",
+    "a": "Die Bestandesänderung ist der Unterschied zwischen Schlussbestand und Anfangsbestand des Warenvorrats.\nBestandesänderung = Schlussbestand − Anfangsbestand.\nPositiv = Bestandeszunahme, negativ = Bestandesabnahme.",
+    "why": "Sie zeigt, ob wir am Jahresende mehr oder weniger Ware auf Lager haben als am Anfang.",
+    "n": 88
+   },
+   {
+    "q": "Der Anfangsbestand des Warenvorrats beträgt 40'000, der Schlussbestand laut Inventur 52'000. Berechne die Bestandesänderung und buche sie.",
+    "a": "52'000 − 40'000 = 12'000 Bestandeszunahme.\nWarenvorrat / Warenaufwand 12'000",
+    "why": "Bei einer Zunahme steigt der Warenvorrat (Soll) und der Warenaufwand sinkt (Haben).",
+    "n": 89
+   },
+   {
+    "q": "Der Anfangsbestand des Warenvorrats beträgt 60'000, der Schlussbestand laut Inventur 45'000. Berechne die Bestandesänderung und buche sie.",
+    "a": "45'000 − 60'000 = -15'000, also eine Bestandesabnahme von 15'000.\nWarenaufwand / Warenvorrat 15'000",
+    "why": "Bei einer Abnahme sinkt der Warenvorrat (Haben) und der Warenaufwand steigt (Soll).",
+    "n": 90
+   },
+   {
+    "q": "Der Schlussbestand ist höher als der Anfangsbestand. Wie wirkt sich das auf den Warenaufwand aus?",
+    "a": "Richtig: Der Warenaufwand sinkt, weil ein Teil der eingekauften Ware noch im Lager liegt.",
+    "mc": {
+     "o": [
+      "Der Warenaufwand sinkt, weil ein Teil der eingekauften Ware noch im Lager liegt.",
+      "Der Warenaufwand steigt.",
+      "Der Warenaufwand ändert sich nicht.",
+      "Der Warenerlös sinkt."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das wäre bei einer Bestandesabnahme der Fall.",
+      "Die Bestandesänderung wird auf Warenaufwand gebucht und verändert ihn.",
+      "Die Bestandesänderung betrifft den Aufwand, nicht den Erlös."
+     ]
+    },
+    "n": 91
+   },
+   {
+    "q": "Der Warenvorrat nimmt um 8'000 zu. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Warenvorrat / Warenaufwand 8'000",
+    "mc": {
+     "o": [
+      "Warenvorrat / Warenaufwand 8'000",
+      "Warenaufwand / Warenvorrat 8'000",
+      "Warenvorrat / Warenerlöse 8'000",
+      "Warenvorrat / VLL 8'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das wäre die Buchung bei einer Bestandesabnahme.",
+      "Die Bestandesänderung wird auf Warenaufwand gebucht, nicht auf Warenerlöse.",
+      "Es entsteht keine Schuld. Es wird nur der Bestand angepasst."
+     ]
+    },
+    "n": 92
+   },
+   {
+    "q": "Der Warenvorrat nimmt um 5'000 ab. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Warenaufwand / Warenvorrat 5'000",
+    "mc": {
+     "o": [
+      "Warenaufwand / Warenvorrat 5'000",
+      "Warenvorrat / Warenaufwand 5'000",
+      "Warenerlöse / Warenvorrat 5'000",
+      "Warenvorrat / Kasse 5'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das wäre die Buchung bei einer Bestandeszunahme.",
+      "Die Bestandesänderung wird auf Warenaufwand gebucht, nicht auf Warenerlöse.",
+      "Es fliesst kein Geld. Es wird nur der Bestand angepasst."
+     ]
+    },
+    "n": 93
+   },
+   {
+    "q": "Erkläre den Unterschied zwischen dem Einstandswert der eingekauften Waren und dem Einstandswert der verkauften Waren.",
+    "a": "Einstandswert der eingekauften Waren: alles, was im Jahr eingekauft wurde (Einkäufe + Bezugskosten − Rücksendungen − Skonti). Das ist der Saldo von Warenaufwand vor der Bestandesänderung.\nEinstandswert der verkauften Waren: nur der Teil, der auch verkauft wurde.\nEW verkaufte = EW eingekaufte + Bestandesabnahme bzw. − Bestandeszunahme, also Anfangsbestand + EW eingekaufte − Schlussbestand.",
+    "why": "Was eingekauft wurde und nicht mehr im Lager liegt, ist verkauft worden.",
+    "n": 94
+   },
+   {
+    "q": "Der Einstandswert der eingekauften Waren beträgt 137'000. Der Warenvorrat steigt von 40'000 auf 52'000. Wie hoch ist der Einstandswert der verkauften Waren?",
+    "a": "Bestandeszunahme = 52'000 − 40'000 = 12'000.\nEW verkaufte = 137'000 − 12'000 = 125'000.",
+    "why": "Nimmt der Bestand zu, wurde weniger verkauft als eingekauft.",
+    "n": 95
+   },
+   {
+    "q": "Der Einstandswert der eingekauften Waren beträgt 90'000. Der Warenvorrat sinkt von 30'000 auf 24'000. Wie hoch ist der Einstandswert der verkauften Waren?",
+    "a": "Richtig: 96'000",
+    "why": "EW verkaufte = Anfangsbestand + EW eingekaufte − Schlussbestand = 30'000 + 90'000 − 24'000 = 96'000.",
+    "mc": {
+     "o": [
+      "96'000",
+      "84'000",
+      "90'000",
+      "144'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Bestandesabnahme wurde abgezogen statt addiert. Es wurde mehr verkauft als eingekauft.",
+      "Die Bestandesänderung wurde vergessen.",
+      "Der Schlussbestand wird nicht addiert, sondern abgezogen."
+     ]
+    },
+    "n": 96
+   },
+   {
+    "q": "Erkläre, wie sich eine Bestandeszunahme auf die Bilanz und auf die Erfolgsrechnung auswirkt.",
+    "a": "Bilanz: Der Warenvorrat (Aktiven) steigt vom Anfangs- auf den Schlussbestand.\nErfolgsrechnung: Der Warenaufwand sinkt um die Bestandeszunahme. Dadurch steigt der Gewinn, weil nicht alles Eingekaufte verbraucht oder verkauft wurde.",
+    "why": "Was noch im Lager liegt, ist Vermögen und kein Aufwand.",
+    "n": 97
+   },
+   {
+    "q": "Warum erhöht eine Bestandeszunahme den Gewinn?",
+    "a": "Richtig: Weil ein Teil der eingekauften Waren noch im Lager liegt und deshalb nicht als Aufwand zählt.",
+    "mc": {
+     "o": [
+      "Weil ein Teil der eingekauften Waren noch im Lager liegt und deshalb nicht als Aufwand zählt.",
+      "Weil mehr Waren verkauft wurden.",
+      "Weil der Warenvorrat Ertrag ist.",
+      "Weil Skonti und Rabatte höher ausfallen."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Bei einer Zunahme wurde weniger verkauft, als eingekauft wurde.",
+      "Der Warenvorrat ist Vermögen, kein Ertrag.",
+      "Mit Skonti und Rabatten hat die Bestandesänderung nichts zu tun."
+     ]
+    },
+    "n": 98
+   }
+  ],
+  "id": "f10"
+ },
+ {
+  "title": "Bruttogewinn, Zuschlag, Quote und Reingewinn",
+  "lz": "Kapitel 9 · Gewinnberechnung",
+  "qs": [
+   {
+    "q": "Definiere Bruttogewinn, Bruttogewinnzuschlag (BGZ) und Bruttogewinnquote (BGQ) mit Formeln.",
+    "a": "Bruttogewinn = Nettoerlös − Einstandswert der verkauften Waren.\nBruttogewinnzuschlag = Bruttogewinn ÷ Einstandswert der verkauften Waren × 100 %.\nBruttogewinnquote = Bruttogewinn ÷ Nettoerlös × 100 %.",
+    "why": "Der BGZ misst den Gewinn im Verhältnis zum Einstand, die BGQ im Verhältnis zum Erlös.",
+    "n": 99
+   },
+   {
+    "q": "Nettoerlös 125'000, Einstandswert der verkauften Waren 100'000. Berechne Bruttogewinn, Bruttogewinnzuschlag und Bruttogewinnquote.",
+    "a": "Bruttogewinn = 125'000 − 100'000 = 25'000.\nBGZ = 25'000 ÷ 100'000 = 25.0 %.\nBGQ = 25'000 ÷ 125'000 = 20.0 %.",
+    "why": "BGZ hat den Einstandswert im Nenner, BGQ den Nettoerlös.",
+    "n": 100
+   },
+   {
+    "q": "Nettoerlös 180'000, Einstandswert der verkauften Waren 120'000. Wie hoch ist der Bruttogewinnzuschlag?",
+    "a": "Richtig: 50.0 %",
+    "why": "Bruttogewinn = 180'000 − 120'000 = 60'000. BGZ = 60'000 ÷ 120'000 = 50 %.",
+    "mc": {
+     "o": [
+      "50.0 %",
+      "33.3 %",
+      "150 %",
+      "40.0 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist die Bruttogewinnquote (Bezug auf den Nettoerlös).",
+      "Das ist Nettoerlös ÷ Einstandswert. Der Zuschlag ist nur der Gewinn ÷ Einstandswert.",
+      "Falsche Bezugsgrösse. Der Bruttogewinn wird durch den Einstandswert geteilt."
+     ]
+    },
+    "n": 101
+   },
+   {
+    "q": "Nettoerlös 180'000, Einstandswert der verkauften Waren 120'000. Wie hoch ist die Bruttogewinnquote?",
+    "a": "Richtig: 33.3 %",
+    "why": "BGQ = 60'000 ÷ 180'000 = 33.3 %.",
+    "mc": {
+     "o": [
+      "33.3 %",
+      "50.0 %",
+      "150 %",
+      "16.7 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist der Bruttogewinnzuschlag (Bezug auf den Einstandswert).",
+      "Das ist Nettoerlös ÷ Einstandswert.",
+      "Falsch gerechnet. BGQ = Bruttogewinn ÷ Nettoerlös."
+     ]
+    },
+    "n": 102
+   },
+   {
+    "q": "Worin unterscheiden sich Bruttogewinnzuschlag und Bruttogewinnquote?",
+    "a": "Richtig: Der BGZ bezieht sich auf den Einstandswert der verkauften Waren, die BGQ auf den Nettoerlös.",
+    "mc": {
+     "o": [
+      "Der BGZ bezieht sich auf den Einstandswert der verkauften Waren, die BGQ auf den Nettoerlös.",
+      "Der BGZ bezieht sich auf den Nettoerlös, die BGQ auf den Einstandswert.",
+      "Beide beziehen sich auf den Nettoerlös.",
+      "Beide beziehen sich auf den Einstandswert."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist vertauscht.",
+      "Der BGZ hat den Einstandswert im Nenner.",
+      "Die BGQ hat den Nettoerlös im Nenner."
+     ]
+    },
+    "n": 103
+   },
+   {
+    "q": "Der Bruttogewinn beträgt 25'000. Übriger Aufwand: Personalaufwand 12'000, Mietaufwand 4'000, Werbeaufwand 1'500. Übriger Ertrag: Zinsertrag 500. Wie hoch ist der Reingewinn bzw. Reinverlust?",
+    "a": "Übriger Aufwand = 12'000 + 4'000 + 1'500 = 17'500.\nReingewinn = 25'000 − 17'500 + 500 = 8'000.",
+    "why": "Reingewinn = Bruttogewinn − übriger Aufwand + übriger Ertrag. Ist das Ergebnis negativ, ist es ein Reinverlust.",
+    "n": 104
+   },
+   {
+    "q": "Der Bruttogewinn beträgt 30'000, der übrige Aufwand 34'500, es gibt keinen übrigen Ertrag. Gewinn oder Verlust? Wie hoch?",
+    "a": "30'000 − 34'500 = -4'500, also ein Reinverlust von 4'500.",
+    "why": "Der Bruttogewinn deckt den übrigen Aufwand nicht: Es entsteht ein Reinverlust.",
+    "n": 105
+   },
+   {
+    "q": "Wann entsteht ein Reinverlust?",
+    "a": "Richtig: Wenn der übrige Aufwand grösser ist als Bruttogewinn plus übriger Ertrag.",
+    "mc": {
+     "o": [
+      "Wenn der übrige Aufwand grösser ist als Bruttogewinn plus übriger Ertrag.",
+      "Nur wenn der Bruttogewinn negativ ist.",
+      "Wenn der Warenvorrat zunimmt.",
+      "Wenn die Skonti höher sind als die Rabatte."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Ein Reinverlust kann auch bei positivem Bruttogewinn entstehen, wenn der übrige Aufwand höher ist.",
+      "Eine Bestandeszunahme erhöht den Gewinn.",
+      "Skonti und Rabatte sind keine Vergleichsgrössen für den Reinverlust."
+     ]
+    },
+    "n": 106
+   },
+   {
+    "q": "Der Einstandswert der verkauften Waren beträgt 90'000, der Bruttogewinnzuschlag 40 %. Wie hoch sind Bruttogewinn, Nettoerlös und Bruttogewinnquote?",
+    "a": "Bruttogewinn = 90'000 × 40 % = 36'000.\nNettoerlös = 90'000 + 36'000 = 126'000.\nBGQ = 36'000 ÷ 126'000 = 28.6 %.",
+    "why": "Nettoerlös = Einstandswert + Bruttogewinn.",
+    "n": 107
+   },
+   {
+    "q": "Warenerlöse netto 210'000. Warenaufwand vor Bestandesänderung 150'000. Der Warenvorrat steigt von 30'000 auf 38'000. Berechne Einstandswert der verkauften Waren, Bruttogewinn, BGZ und BGQ.",
+    "a": "Bestandeszunahme = 38'000 − 30'000 = 8'000.\nEW verkaufte = 150'000 − 8'000 = 142'000.\nBruttogewinn = 210'000 − 142'000 = 68'000.\nBGZ = 68'000 ÷ 142'000 = 47.9 %.\nBGQ = 68'000 ÷ 210'000 = 32.4 %.",
+    "why": "Zuerst die Bestandesänderung, dann der Einstandswert der verkauften Waren, dann der Gewinn.",
+    "n": 108
+   }
+  ],
+  "id": "f11"
+ },
+ {
+  "title": "Gesamtfälle und Repetition Kapitel 1–9",
+  "lz": "Kapitelübergreifend",
+  "qs": [
+   {
+    "q": "Wir kaufen Büromobiliar für 1'800 gegen bar. Wie lautet der Buchungssatz?",
+    "a": "Mobiliar / Kasse 1'800",
+    "why": "Mobiliar ist Vermögen (Soll). Die Kasse nimmt ab (Haben).",
+    "n": 109
+   },
+   {
+    "q": "Wir überweisen den Mietzins von 2'000 vom Bankkonto. Wie lautet der Buchungssatz?",
+    "a": "Mietaufwand / Bank 2'000",
+    "why": "Miete ist Aufwand (Soll). Das Bankguthaben nimmt ab (Haben).",
+    "n": 110
+   },
+   {
+    "q": "Wir bezahlen die Löhne von 5'500 über das Bankkonto. Wie lautet der Buchungssatz?",
+    "a": "Lohnaufwand / Bank 5'500",
+    "why": "Löhne sind Aufwand (Soll). Das Bankguthaben nimmt ab (Haben).",
+    "n": 111
+   },
+   {
+    "q": "Wir heben 3'000 vom Bankkonto ab und legen sie in die Kasse. Wie lautet der Buchungssatz?",
+    "a": "Kasse / Bank 3'000",
+    "why": "Aktivtausch: Die Kasse nimmt zu (Soll), die Bank nimmt ab (Haben).",
+    "n": 112
+   },
+   {
+    "q": "Buche: a) Wir kaufen Waren für 2'300 gegen bar. b) Wir verkaufen Waren für 2'450 gegen bar.",
+    "a": "a) Warenaufwand / Kasse 2'300\nb) Kasse / Warenerlöse 2'450",
+    "why": "Bei Barzahlung entsteht keine Forderung und keine Schuld. Das Geld fliesst direkt über die Kasse.",
+    "n": 113
+   },
+   {
+    "q": "Welche Aussage über Aufwand und Ertrag stimmt?",
+    "a": "Richtig: Aufwand steht im Soll und mindert den Gewinn, Ertrag steht im Haben und erhöht den Gewinn.",
+    "mc": {
+     "o": [
+      "Aufwand steht im Soll und mindert den Gewinn, Ertrag steht im Haben und erhöht den Gewinn.",
+      "Aufwand steht im Haben und Ertrag im Soll.",
+      "Aufwand und Ertrag stehen beide im Soll.",
+      "Aufwand und Ertrag sind Bestandeskonten der Bilanz."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist vertauscht.",
+      "Ertrag steht im Haben.",
+      "Aufwand und Ertrag sind Erfolgskonten der Erfolgsrechnung."
+     ]
+    },
+    "n": 114
+   },
+   {
+    "q": "Wir zahlen 1'500 von der Kasse auf das Postkonto ein. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Post / Kasse 1'500",
+    "mc": {
+     "o": [
+      "Post / Kasse 1'500",
+      "Kasse / Post 1'500",
+      "Post / Warenerlöse 1'500",
+      "Bank / Kasse 1'500"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht.",
+      "Es ist kein Ertrag. Das Geld wird nur von einem Konto auf ein anderes verschoben.",
+      "Die Einzahlung geht auf das Postkonto, nicht auf die Bank."
+     ]
+    },
+    "n": 115
+   },
+   {
+    "q": "Welcher Geschäftsfall ist ein Aktivtausch?",
+    "a": "Richtig: Ein Kunde bezahlt eine offene Rechnung per Bank.",
+    "why": "Aktivtausch: Ein Aktivkonto nimmt zu, ein anderes nimmt ab (Bank / FLL).",
+    "mc": {
+     "o": [
+      "Ein Kunde bezahlt eine offene Rechnung per Bank.",
+      "Wir kaufen Mobiliar auf Rechnung.",
+      "Wir bezahlen eine Lieferantenrechnung per Bank.",
+      "Wir kaufen Waren auf Rechnung."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Mobiliar und VLL nehmen zu: Bilanzverlängerung.",
+      "Bank und VLL nehmen ab: Bilanzverkürzung.",
+      "Das ist erfolgswirksam: Aufwand und Schuld entstehen."
+     ]
+    },
+    "n": 116
+   },
+   {
+    "q": "Gesamtfall, Teil 1 (Einkauf): a) Wir kaufen Waren zum Listenpreis von 20'000 mit 10 % Rabatt auf Rechnung. b) Wir bezahlen 400 Fracht vom Postkonto. c) Wir senden Waren für 1'000 zurück. d) Wir bezahlen den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche a) bis d).",
+    "a": "a) Warenaufwand / VLL 18'000\nb) Warenaufwand / Post 400\nc) VLL / Warenaufwand 1'000\nd) VLL / Bank 16'660\n    VLL / Warenaufwand 340  (Skonto)",
+    "why": "Rechnungsbetrag = 20'000 − 2'000 = 18'000. Rest nach Rücksendung = 17'000. Skonto = 17'000 × 2 % = 340. Überweisung = 16'660.",
+    "n": 117
+   },
+   {
+    "q": "Gesamtfall, Teil 2 (Verkauf): e) Wir verkaufen Waren für 24'000 (Rechnungsbetrag nach Rabatt) auf Rechnung. f) Der Kunde sendet Waren für 1'000 zurück. g) Wir bezahlen 200 Versandkosten aus der Kasse. h) Der Kunde zahlt den Rest innerhalb der Skontofrist per Bank mit 2 % Skonto. Buche e) bis h).",
+    "a": "e) FLL / Warenerlöse 24'000\nf) Warenerlöse / FLL 1'000\ng) Warenerlöse / Kasse 200\nh) Bank / FLL 22'540\n    Warenerlöse / FLL 460  (Skonto)",
+    "why": "Rest nach Rücksendung = 23'000. Skonto = 23'000 × 2 % = 460. Bankeingang = 22'540.",
+    "n": 118
+   },
+   {
+    "q": "Gesamtfall, Teil 3 (Abschluss): Warenaufwand: Einkauf 18'000, Fracht 400, Rücksendung 1'000, Skonto 340. Warenerlöse: Verkauf 24'000, Rücksendung 1'000, Versandkosten 200, Skonto 460. Warenvorrat: Anfangsbestand 6'000, Schlussbestand 8'000. Berechne den Einstandswert der eingekauften Waren, den Nettoerlös, buche die Bestandesänderung und berechne Einstandswert der verkauften Waren, Bruttogewinn, BGZ und BGQ.",
+    "a": "EW eingekaufte = 18'000 + 400 − 1'000 − 340 = 17'060.\nNettoerlös = 24'000 − 1'000 − 200 − 460 = 22'340.\nBestandeszunahme = 8'000 − 6'000 = 2'000: Warenvorrat / Warenaufwand 2'000\nEW verkaufte = 17'060 − 2'000 = 15'060.\nBruttogewinn = 22'340 − 15'060 = 7'280.\nBGZ = 7'280 ÷ 15'060 = 48.3 %.\nBGQ = 7'280 ÷ 22'340 = 32.6 %.",
+    "why": "Reihenfolge: Salden von Warenaufwand und Warenerlöse, Bestandesänderung buchen, Einstandswert der verkauften Waren, Bruttogewinn, Kennzahlen.",
+    "n": 119
+   }
+  ],
+  "id": "f12"
+ },
+ {
+  "title": "Aufgabenserie: Buchungssätze zu Geschäftsfällen",
+  "lz": "Kapitel 8–9 · Typ «Nennen Sie die Buchungssätze»",
+  "qs": [
+   {
+    "q": "Die Papeterie Seeblick AG kauft Büromobiliar für 7'400 auf Rechnung. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Mobiliar / VLL 7'400",
+    "why": "Mobiliar ist eine Sachanlage (Aktivkonto). Auf Rechnung bedeutet: Die Schuld bei VLL nimmt zu.",
+    "mc": {
+     "o": [
+      "Mobiliar / VLL 7'400",
+      "Warenaufwand / VLL 7'400",
+      "VLL / Mobiliar 7'400",
+      "Mobiliar / Bank 7'400"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Mobiliar wird nicht weiterverkauft. Es ist Vermögen und kein Warenaufwand.",
+      "Soll und Haben sind vertauscht.",
+      "Die Rechnung ist noch nicht bezahlt. Es entsteht eine Schuld (VLL)."
+     ]
+    },
+    "n": 120
+   },
+   {
+    "q": "Die Papeterie Seeblick AG erhält eine Warenlieferung über 15'600 auf Rechnung. Wie lautet der Buchungssatz?",
+    "a": "Warenaufwand / VLL 15'600",
+    "why": "Handelswaren werden auf Warenaufwand gebucht, die Schuld steht bei VLL.",
+    "n": 121
+   },
+   {
+    "q": "Die Papeterie bezahlt die Warenrechnung über 15'600 innerhalb der Skontofrist per Bank und zieht 2 % Skonto ab. Wie lauten die Buchungssätze?",
+    "a": "Richtig: VLL / Bank 15'288 und VLL / Warenaufwand 312",
+    "why": "Skonto = 15'600 × 2 % = 312. Überweisung = 15'600 − 312 = 15'288. Die Schuld nimmt um die ganzen 15'600 ab.",
+    "mc": {
+     "o": [
+      "VLL / Bank 15'288 und VLL / Warenaufwand 312",
+      "VLL / Bank 15'600",
+      "VLL / Bank 15'288 und Warenaufwand / VLL 312",
+      "VLL / Bank 15'288 und Warenerlöse / VLL 312"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Es wurden nur 15'288 überwiesen. Der Skonto muss ebenfalls gebucht werden.",
+      "Der Skonto mindert den Warenaufwand (Haben) und die Schuld (Soll).",
+      "Der Käufer hat keinen Erlös. Der Skonto mindert seinen Warenaufwand."
+     ]
+    },
+    "n": 122
+   },
+   {
+    "q": "Am Abend werden die Tageseinnahmen aus der Kasse abgerechnet: insgesamt 3'870 Warenverkäufe gegen bar. Wie lautet der Buchungssatz?",
+    "a": "Kasse / Warenerlöse 3'870",
+    "why": "Barverkäufe erhöhen die Kasse (Soll) und die Warenerlöse (Haben). Es entsteht keine Forderung.",
+    "n": 123
+   },
+   {
+    "q": "Vom Lieferanten trifft eine Gutschrift über 425 für zurückgeschickte Waren ein. Die Rechnung ist noch offen. Wie lautet der Buchungssatz?",
+    "a": "Richtig: VLL / Warenaufwand 425",
+    "why": "Die Schuld sinkt (VLL im Soll), und der Einkauf wird teilweise rückgängig gemacht (Warenaufwand im Haben).",
+    "mc": {
+     "o": [
+      "VLL / Warenaufwand 425",
+      "Warenaufwand / VLL 425",
+      "FLL / Warenerlöse 425",
+      "Bank / Warenaufwand 425"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht.",
+      "Das ist ein Verkauf. Hier geht es um eine Gutschrift des Lieferanten.",
+      "Es fliesst noch kein Geld. Die offene Rechnung wird gekürzt."
+     ]
+    },
+    "n": 124
+   },
+   {
+    "q": "Ein Kunde bezahlt Einkäufe von 236 mit der Kreditkarte. Die Gutschrift auf das Bankkonto erhält das Unternehmen erst Ende Monat. Wie lautet der Buchungssatz?",
+    "a": "Richtig: FLL / Warenerlöse 236",
+    "why": "Bis zur Gutschrift besteht eine Forderung gegenüber dem Kreditkartenunternehmen. Sie wird auf FLL gebucht.",
+    "mc": {
+     "o": [
+      "FLL / Warenerlöse 236",
+      "Bank / Warenerlöse 236",
+      "Kasse / Warenerlöse 236",
+      "Warenerlöse / FLL 236"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das Geld ist noch nicht auf der Bank. Es ist erst eine Forderung.",
+      "Der Kunde hat nicht bar bezahlt.",
+      "Soll und Haben sind vertauscht."
+     ]
+    },
+    "n": 125
+   },
+   {
+    "q": "Die Papeterie stellt einem Kunden verschiedene Warenlieferungen über insgesamt 940 in Rechnung. Wie lautet der Buchungssatz?",
+    "a": "FLL / Warenerlöse 940",
+    "why": "Verkauf auf Rechnung: Forderung nimmt zu (Soll), Ertrag entsteht (Haben).",
+    "n": 126
+   },
+   {
+    "q": "Dem Kunden (Rechnung über 940) wird nachträglich ein Mengenrabatt von 5 % gewährt. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Warenerlöse / FLL 47",
+    "why": "Rabatt = 940 × 5 % = 47. Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung: Der Erlös sinkt (Soll), die Forderung sinkt (Haben).",
+    "mc": {
+     "o": [
+      "Warenerlöse / FLL 47",
+      "FLL / Warenerlöse 47",
+      "Warenerlöse / FLL 940",
+      "Warenaufwand / FLL 47"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht.",
+      "Gebucht wird nur der Rabatt (5 % von 940), nicht die ganze Rechnung.",
+      "Der Verkäufer korrigiert seinen Erlös, nicht seinen Aufwand."
+     ]
+    },
+    "n": 127
+   },
+   {
+    "q": "Eine Mitarbeiterin kauft diverse Waren zu einem reduzierten Verkaufspreis von 143 und bezahlt bar. Wie lautet der Buchungssatz?",
+    "a": "Kasse / Warenerlöse 143",
+    "why": "Es zählt der tatsächlich bezahlte Preis. Barzahlung: Kasse im Soll, Warenerlöse im Haben.",
+    "n": 128
+   },
+   {
+    "q": "Die Papeterie erhält eine Rechnung über 385 für den Kauf von Büromaterial. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Büromaterialaufwand / VLL 385",
+    "why": "Büromaterial wird verbraucht, nicht weiterverkauft. Es ist Aufwand (Soll), die Rechnung steht in VLL (Haben).",
+    "mc": {
+     "o": [
+      "Büromaterialaufwand / VLL 385",
+      "Warenaufwand / VLL 385",
+      "VLL / Büromaterialaufwand 385",
+      "Mobiliar / VLL 385"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Warenaufwand ist nur für Handelswaren, die weiterverkauft werden.",
+      "Soll und Haben sind vertauscht.",
+      "Büromaterial ist kein Anlagevermögen. Es wird als Aufwand verbucht."
+     ]
+    },
+    "n": 129
+   },
+   {
+    "q": "Beim Eintreffen einer Warenlieferung bezahlt die Papeterie 96 Transportkosten in bar. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Warenaufwand / Kasse 96",
+    "why": "Transportkosten beim Einkauf sind Bezugskosten. Sie erhöhen den Warenaufwand (Soll).",
+    "mc": {
+     "o": [
+      "Warenaufwand / Kasse 96",
+      "Transportaufwand / Kasse 96",
+      "Kasse / Warenaufwand 96",
+      "Warenerlöse / Kasse 96"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Bezugskosten gehören zum Einstandspreis der Ware und werden auf Warenaufwand gebucht.",
+      "Soll und Haben sind vertauscht.",
+      "Das wären Versandkosten des Verkäufers. Hier kauft die Papeterie ein."
+     ]
+    },
+    "n": 130
+   },
+   {
+    "q": "Ein Kunde bezahlt die verbuchte Rechnung über 760 unter Abzug von 2 % Skonto auf das Bankkonto. Wie lauten die Buchungssätze?",
+    "a": "Bank / FLL 744.80\nWarenerlöse / FLL 15.20",
+    "why": "Skonto = 760 × 2 % = 15.20. Bankeingang = 744.80. Die Forderung sinkt um die ganzen 760.",
+    "n": 131
+   },
+   {
+    "q": "Die Papeterie bezahlt einem Mitarbeiter die Kosten eines Weiterbildungskurses von 240 in bar. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Weiterbildungsaufwand / Kasse 240",
+    "why": "Kosten für Kurse sind Aufwand (Soll). Die Kasse nimmt ab (Haben).",
+    "mc": {
+     "o": [
+      "Weiterbildungsaufwand / Kasse 240",
+      "Kasse / Weiterbildungsaufwand 240",
+      "Warenaufwand / Kasse 240",
+      "Mobiliar / Kasse 240"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht.",
+      "Ein Kurs hat nichts mit dem Einkauf von Handelswaren zu tun.",
+      "Ein Kurs ist kein Vermögenswert, sondern Aufwand."
+     ]
+    },
+    "n": 132
+   },
+   {
+    "q": "Die Papeterie begleicht eine bereits verbuchte Lieferantenrechnung von 4'380 durch Banküberweisung (ohne Skonto). Wie lautet der Buchungssatz?",
+    "a": "VLL / Bank 4'380",
+    "why": "Die Schuld nimmt ab (VLL im Soll), das Bankguthaben nimmt ab (Haben).",
+    "n": 133
+   },
+   {
+    "q": "Die Papeterie stellt einem Unternehmen den Verkauf diverser Produkte über 2'150 in Rechnung. Wie lautet der Buchungssatz?",
+    "a": "FLL / Warenerlöse 2'150",
+    "why": "Verkauf auf Rechnung: FLL im Soll, Warenerlöse im Haben.",
+    "n": 134
+   },
+   {
+    "q": "Das Unternehmen (Rechnung über 2'150) schickt mangelhafte Waren im Wert von 310 zurück. Wie lautet der Buchungssatz?",
+    "a": "Richtig: Warenerlöse / FLL 310",
+    "why": "Rücksendung beim Verkäufer: Erlös sinkt (Soll), Forderung sinkt (Haben).",
+    "mc": {
+     "o": [
+      "Warenerlöse / FLL 310",
+      "FLL / Warenerlöse 310",
+      "VLL / Warenaufwand 310",
+      "Warenaufwand / FLL 310"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht.",
+      "Das ist die Buchung des Käufers. Die Papeterie ist hier die Verkäuferin.",
+      "Der Verkäufer korrigiert seine Warenerlöse, nicht den Warenaufwand."
+     ]
+    },
+    "n": 135
+   },
+   {
+    "q": "Das Unternehmen (Rechnung 2'150, Rücksendung 310) zieht vom Restbetrag vereinbarungsgemäss einen Sonderrabatt von 5 % ab und überweist den Rest auf das Bankkonto. Wie lauten die Buchungssätze?",
+    "a": "Richtig: Bank / FLL 1'748 und Warenerlöse / FLL 92",
+    "why": "Restbetrag = 2'150 − 310 = 1'840. Sonderrabatt = 1'840 × 5 % = 92. Bankeingang = 1'748. Der Sonderrabatt wird wie ein Skonto auf Warenerlöse gebucht.",
+    "mc": {
+     "o": [
+      "Bank / FLL 1'748 und Warenerlöse / FLL 92",
+      "Bank / FLL 2'042.50 und Warenerlöse / FLL 107.50",
+      "Bank / FLL 1'840",
+      "Bank / FLL 1'748 und FLL / Warenerlöse 92"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Rabatt wird nur auf dem Restbetrag nach der Rücksendung berechnet, nicht auf 2'150.",
+      "Es wurde weniger überwiesen. Der Sonderrabatt muss gebucht werden.",
+      "Der Rabatt mindert den Erlös (Soll auf Warenerlöse) und die Forderung (Haben auf FLL)."
+     ]
+    },
+    "n": 136
+   },
+   {
+    "q": "Die Papeterie bezahlt für den Versand verkaufter Waren an einen Kunden 85 vom Postkonto. Wie lautet der Buchungssatz?",
+    "a": "Warenerlöse / Post 85",
+    "why": "Versandkosten, die der Verkäufer trägt, mindern den Erlös (Soll auf Warenerlöse).",
+    "n": 137
+   },
+   {
+    "q": "Ein Kunde kauft Waren zum Listenpreis von 620 auf Rechnung. Auf der Rechnung ist bereits ein Rabatt von 10 % abgezogen. Wie lautet der Buchungssatz?",
+    "a": "Richtig: FLL / Warenerlöse 558",
+    "why": "Rabatt = 62. Rechnungsbetrag = 620 − 62 = 558. Bei einem Rabatt auf der Rechnung wird nur der Nettobetrag gebucht.",
+    "mc": {
+     "o": [
+      "FLL / Warenerlöse 558",
+      "FLL / Warenerlöse 620",
+      "FLL / Warenerlöse 558 und Warenerlöse / FLL 62",
+      "FLL / Warenerlöse 62"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Rabatt ist schon abgezogen. Gebucht wird 558.",
+      "Ein Rabatt, der schon auf der Rechnung abgezogen ist, wird nicht noch einmal gebucht.",
+      "62 ist nur der Rabatt. Der Rechnungsbetrag ist 558."
+     ]
+    },
+    "n": 138
+   },
+   {
+    "q": "Die Papeterie zahlt 6'000 aus der Kasse auf das Bankkonto ein. Wie lautet der Buchungssatz?",
+    "a": "Bank / Kasse 6'000",
+    "why": "Aktivtausch: Die Bank nimmt zu (Soll), die Kasse nimmt ab (Haben).",
+    "n": 139
+   },
+   {
+    "q": "Der Lieferant gewährt der Papeterie nachträglich einen Rabatt von 5 % auf eine verbuchte, noch offene Rechnung über 4'000. Wie lautet der Buchungssatz?",
+    "a": "Richtig: VLL / Warenaufwand 200",
+    "why": "Rabatt = 4'000 × 5 % = 200. Beim Käufer mindert der nachträgliche Rabatt die Schuld (VLL im Soll) und den Warenaufwand (Haben).",
+    "mc": {
+     "o": [
+      "VLL / Warenaufwand 200",
+      "Warenaufwand / VLL 200",
+      "VLL / Warenerlöse 200",
+      "VLL / Warenaufwand 4'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Soll und Haben sind vertauscht.",
+      "Der Käufer hat keine Warenerlöse. Er korrigiert seinen Warenaufwand.",
+      "Gebucht wird nur der Rabatt (5 % von 4'000)."
+     ]
+    },
+    "n": 140
+   },
+   {
+    "q": "Die Papeterie bezahlt eine Rechnung über 3'000 per Bank und darf vereinbarungsgemäss einen Sonderrabatt von 4 % abziehen. Wie lauten die Buchungssätze?",
+    "a": "VLL / Bank 2'880\nVLL / Warenaufwand 120",
+    "why": "Sonderrabatt = 3'000 × 4 % = 120. Überweisung = 2'880. Die Schuld nimmt um 3'000 ab.",
+    "n": 141
+   },
+   {
+    "q": "Auf welchem Konto und auf welcher Seite bucht der Verkäufer einen nachträglich gewährten Rabatt?",
+    "a": "Richtig: Warenerlöse, Soll (Erlösminderung)",
+    "mc": {
+     "o": [
+      "Warenerlöse, Soll (Erlösminderung)",
+      "Warenerlöse, Haben",
+      "Warenaufwand, Haben",
+      "Er wird nicht gebucht."
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Haben würde den Erlös erhöhen. Der Verkäufer erhält aber weniger.",
+      "Warenaufwand gehört zum Einkauf.",
+      "Ein nachträglicher Rabatt wird gebucht wie eine Rücksendung."
+     ]
+    },
+    "n": 142
+   }
+  ],
+  "id": "f13"
+ },
+ {
+  "title": "Komplexe Fälle: Einstandspreis",
+  "lz": "Kapitel 9 · Komplexe Fälle (mehrstufig)",
+  "qs": [
+   {
+    "q": "Komplex · Einstandspreis: Die Papeterie Seeblick AG bestellt Waren zum Bruttokatalogeinkaufspreis von 24'000. Der Lieferant gewährt 25 % Rabatt und 2 % Skonto. Beim Eintreffen bezahlt die Papeterie 540 Fracht. Berechne den Einstandspreis.",
+    "a": "Richtig: 18'180",
+    "why": "Bruttokatalogeinkaufspreis 24'000\n− Rabatt 25 %: 6'000\n= Nettokatalogeinkaufspreis 18'000\n− Skonto: 360\n= Nettobareinkaufspreis 17'640\n+ Bezugskosten 540\n= Einstandspreis 18'180",
+    "mc": {
+     "o": [
+      "18'180",
+      "18'540",
+      "18'060",
+      "17'640"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Skonto fehlt. Er wird vom Nettokatalogpreis abgezogen.",
+      "Rabatt und Skonto haben verschiedene Basen: Der Skonto wird vom Nettokatalogpreis (18'000) berechnet, nicht vom Brutto.",
+      "Die Bezugskosten fehlen. Sie werden zum Nettobareinkaufspreis addiert."
+     ]
+    },
+    "n": 143
+   },
+   {
+    "q": "Komplex · Einstandspreis: Die Papeterie Seeblick AG bestellt Waren zum Bruttokatalogeinkaufspreis von 18'600. Der Lieferant gewährt 10 % Rabatt und 3 % Skonto. Beim Eintreffen bezahlt die Papeterie 330 Fracht. Berechne den Einstandspreis.",
+    "a": "Bruttokatalogeinkaufspreis 18'600\n− Rabatt 10 %: 1'860\n= Nettokatalogeinkaufspreis 16'740\n− Skonto: 502.20\n= Nettobareinkaufspreis 16'237.80\n+ Bezugskosten 330\n= Einstandspreis 16'567.80",
+    "why": "Reihenfolge: Rabatt (auf BKAP), dann Skonto (auf NKAP), dann Bezugskosten addieren.",
+    "n": 144
+   },
+   {
+    "q": "Komplex · Einstandspreis: Die Papeterie Seeblick AG bestellt Waren zum Bruttokatalogeinkaufspreis von 52'000. Der Lieferant gewährt 20 % Rabatt und 2 % Skonto. Beim Eintreffen bezahlt die Papeterie 1'480 Fracht. Berechne den Einstandspreis.",
+    "a": "Richtig: 42'248",
+    "why": "Bruttokatalogeinkaufspreis 52'000\n− Rabatt 20 %: 10'400\n= Nettokatalogeinkaufspreis 41'600\n− Skonto: 832\n= Nettobareinkaufspreis 40'768\n+ Bezugskosten 1'480\n= Einstandspreis 42'248",
+    "mc": {
+     "o": [
+      "42'248",
+      "43'080",
+      "42'040",
+      "40'768"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Skonto fehlt. Er wird vom Nettokatalogpreis abgezogen.",
+      "Rabatt und Skonto haben verschiedene Basen: Der Skonto wird vom Nettokatalogpreis (41'600) berechnet, nicht vom Brutto.",
+      "Die Bezugskosten fehlen. Sie werden zum Nettobareinkaufspreis addiert."
+     ]
+    },
+    "n": 145
+   },
+   {
+    "q": "Komplex · Einstandspreis: Die Papeterie Seeblick AG bestellt Waren zum Bruttokatalogeinkaufspreis von 9'800. Der Lieferant gewährt 15 % Rabatt und 1 % Skonto. Beim Eintreffen bezahlt die Papeterie 215 Fracht. Berechne den Einstandspreis.",
+    "a": "Bruttokatalogeinkaufspreis 9'800\n− Rabatt 15 %: 1'470\n= Nettokatalogeinkaufspreis 8'330\n− Skonto: 83.30\n= Nettobareinkaufspreis 8'246.70\n+ Bezugskosten 215\n= Einstandspreis 8'461.70",
+    "why": "Reihenfolge: Rabatt (auf BKAP), dann Skonto (auf NKAP), dann Bezugskosten addieren.",
+    "n": 146
+   },
+   {
+    "q": "Komplex · Einstandspreis: Die Papeterie Seeblick AG bestellt Waren zum Bruttokatalogeinkaufspreis von 36'400. Der Lieferant gewährt 12 % Rabatt und 2 % Skonto. Beim Eintreffen bezahlt die Papeterie 910 Fracht. Berechne den Einstandspreis.",
+    "a": "Richtig: 32'301.36",
+    "why": "Bruttokatalogeinkaufspreis 36'400\n− Rabatt 12 %: 4'368\n= Nettokatalogeinkaufspreis 32'032\n− Skonto: 640.64\n= Nettobareinkaufspreis 31'391.36\n+ Bezugskosten 910\n= Einstandspreis 32'301.36",
+    "mc": {
+     "o": [
+      "32'301.36",
+      "32'942",
+      "32'214",
+      "31'391.36"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Skonto fehlt. Er wird vom Nettokatalogpreis abgezogen.",
+      "Rabatt und Skonto haben verschiedene Basen: Der Skonto wird vom Nettokatalogpreis (32'032) berechnet, nicht vom Brutto.",
+      "Die Bezugskosten fehlen. Sie werden zum Nettobareinkaufspreis addiert."
+     ]
+    },
+    "n": 147
+   },
+   {
+    "q": "Komplex · Einstandspreis: Die Papeterie Seeblick AG bestellt Waren zum Bruttokatalogeinkaufspreis von 15'500. Der Lieferant gewährt 30 % Rabatt und 3 % Skonto. Beim Eintreffen bezahlt die Papeterie 640 Fracht. Berechne den Einstandspreis.",
+    "a": "Bruttokatalogeinkaufspreis 15'500\n− Rabatt 30 %: 4'650\n= Nettokatalogeinkaufspreis 10'850\n− Skonto: 325.50\n= Nettobareinkaufspreis 10'524.50\n+ Bezugskosten 640\n= Einstandspreis 11'164.50",
+    "why": "Reihenfolge: Rabatt (auf BKAP), dann Skonto (auf NKAP), dann Bezugskosten addieren.",
+    "n": 148
+   },
+   {
+    "q": "Komplex · Einstandspreis (rückwärts): Der Einstandspreis einer Lieferung beträgt 16'160. Darin enthalten sind 480 Bezugskosten. Der Lieferant gewährte 20 % Rabatt und 2 % Skonto. Wie hoch war der Bruttokatalogeinkaufspreis?",
+    "a": "Richtig: 20'000",
+    "why": "Einstandspreis − Bezugskosten = 15'680 (NBAP). NBAP ÷ 0.98 = 16'000 (NKAP). NKAP ÷ 0.80 = 20'000 (BKAP).",
+    "mc": {
+     "o": [
+      "20'000",
+      "20'612.24",
+      "19'129.60",
+      "15'680"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Bezugskosten müssen zuerst abgezogen werden.",
+      "Rabatt und Skonto dürfen nicht addiert (22 %) werden. Sie wirken nacheinander.",
+      "Das ist der Nettobareinkaufspreis, nicht der Bruttokatalogpreis."
+     ]
+    },
+    "n": 149
+   },
+   {
+    "q": "Komplex · Einstandspreis pro Stück: Die Papeterie kauft 400 Stück zu je 37.50 (Bruttokatalogpreis), erhält 20 % Rabatt und 2 % Skonto und trägt 360 Bezugskosten. Wie hoch ist der Einstandspreis insgesamt und pro Stück?",
+    "a": "Bruttokatalogeinkaufspreis 15'000\n− Rabatt 20 %: 3'000\n= Nettokatalogeinkaufspreis 12'000\n− Skonto: 240\n= Nettobareinkaufspreis 11'760\n+ Bezugskosten 360\n= Einstandspreis 12'120\nEinstandspreis pro Stück = 12'120 ÷ 400 = 30.30",
+    "why": "Pro Stück = Einstandspreis total ÷ Menge.",
+    "n": 150
+   }
+  ],
+  "id": "f14"
+ },
+ {
+  "title": "Komplexe Fälle: Nettoerlös",
+  "lz": "Kapitel 9 · Komplexe Fälle (mehrstufig)",
+  "qs": [
+   {
+    "q": "Komplex · Nettoerlös: Die Papeterie verkauft Waren zum Bruttokatalogverkaufspreis von 30'000. Dem Kunden werden 10 % Rabatt und 2 % Skonto gewährt. Die Papeterie übernimmt 450 Versandkosten. Berechne den Nettoerlös.",
+    "a": "Richtig: 26'010",
+    "why": "Bruttokatalogverkaufspreis 30'000\n− Rabatt 10 %: 3'000\n= Nettokatalogverkaufspreis 27'000\n− Skonto: 540\n= Nettobarverkaufspreis 26'460\n− Versandkosten 450\n= Nettoerlös 26'010",
+    "mc": {
+     "o": [
+      "26'010",
+      "26'460",
+      "26'910",
+      "25'950"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Versandkosten fehlen. Sie mindern den Erlös.",
+      "Versandkosten werden abgezogen, nicht addiert.",
+      "Der Skonto wird vom Nettokatalogpreis (27'000) berechnet, nicht vom Brutto."
+     ]
+    },
+    "n": 151
+   },
+   {
+    "q": "Komplex · Nettoerlös: Die Papeterie verkauft Waren zum Bruttokatalogverkaufspreis von 12'800. Dem Kunden werden 5 % Rabatt und 3 % Skonto gewährt. Die Papeterie übernimmt 240 Versandkosten. Berechne den Nettoerlös.",
+    "a": "Bruttokatalogverkaufspreis 12'800\n− Rabatt 5 %: 640\n= Nettokatalogverkaufspreis 12'160\n− Skonto: 364.80\n= Nettobarverkaufspreis 11'795.20\n− Versandkosten 240\n= Nettoerlös 11'555.20",
+    "why": "Reihenfolge: Rabatt, Skonto, dann Versandkosten abziehen.",
+    "n": 152
+   },
+   {
+    "q": "Komplex · Nettoerlös: Die Papeterie verkauft Waren zum Bruttokatalogverkaufspreis von 47'500. Dem Kunden werden 20 % Rabatt und 2 % Skonto gewährt. Die Papeterie übernimmt 900 Versandkosten. Berechne den Nettoerlös.",
+    "a": "Richtig: 36'340",
+    "why": "Bruttokatalogverkaufspreis 47'500\n− Rabatt 20 %: 9'500\n= Nettokatalogverkaufspreis 38'000\n− Skonto: 760\n= Nettobarverkaufspreis 37'240\n− Versandkosten 900\n= Nettoerlös 36'340",
+    "mc": {
+     "o": [
+      "36'340",
+      "37'240",
+      "38'140",
+      "36'150"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Versandkosten fehlen. Sie mindern den Erlös.",
+      "Versandkosten werden abgezogen, nicht addiert.",
+      "Der Skonto wird vom Nettokatalogpreis (38'000) berechnet, nicht vom Brutto."
+     ]
+    },
+    "n": 153
+   },
+   {
+    "q": "Komplex · Nettoerlös: Die Papeterie verkauft Waren zum Bruttokatalogverkaufspreis von 8'600. Dem Kunden werden 10 % Rabatt und 2 % Skonto gewährt. Die Papeterie übernimmt 120 Versandkosten. Berechne den Nettoerlös.",
+    "a": "Bruttokatalogverkaufspreis 8'600\n− Rabatt 10 %: 860\n= Nettokatalogverkaufspreis 7'740\n− Skonto: 154.80\n= Nettobarverkaufspreis 7'585.20\n− Versandkosten 120\n= Nettoerlös 7'465.20",
+    "why": "Reihenfolge: Rabatt, Skonto, dann Versandkosten abziehen.",
+    "n": 154
+   },
+   {
+    "q": "Komplex · Nettoerlös: Die Papeterie verkauft Waren zum Bruttokatalogverkaufspreis von 26'400. Dem Kunden werden 15 % Rabatt und 3 % Skonto gewährt. Die Papeterie übernimmt 380 Versandkosten. Berechne den Nettoerlös.",
+    "a": "Richtig: 21'386.80",
+    "why": "Bruttokatalogverkaufspreis 26'400\n− Rabatt 15 %: 3'960\n= Nettokatalogverkaufspreis 22'440\n− Skonto: 673.20\n= Nettobarverkaufspreis 21'766.80\n− Versandkosten 380\n= Nettoerlös 21'386.80",
+    "mc": {
+     "o": [
+      "21'386.80",
+      "21'766.80",
+      "22'146.80",
+      "21'268"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Versandkosten fehlen. Sie mindern den Erlös.",
+      "Versandkosten werden abgezogen, nicht addiert.",
+      "Der Skonto wird vom Nettokatalogpreis (22'440) berechnet, nicht vom Brutto."
+     ]
+    },
+    "n": 155
+   },
+   {
+    "q": "Komplex · Nettoerlös: Die Papeterie verkauft Waren zum Bruttokatalogverkaufspreis von 61'000. Dem Kunden werden 25 % Rabatt und 2 % Skonto gewährt. Die Papeterie übernimmt 1'250 Versandkosten. Berechne den Nettoerlös.",
+    "a": "Bruttokatalogverkaufspreis 61'000\n− Rabatt 25 %: 15'250\n= Nettokatalogverkaufspreis 45'750\n− Skonto: 915\n= Nettobarverkaufspreis 44'835\n− Versandkosten 1'250\n= Nettoerlös 43'585",
+    "why": "Reihenfolge: Rabatt, Skonto, dann Versandkosten abziehen.",
+    "n": 156
+   },
+   {
+    "q": "Komplex · Nettoerlös (rückwärts): Der Nettoerlös einer Lieferung beträgt 19'208. Darin berücksichtigt sind 392 Versandkosten, 20 % Rabatt und 2 % Skonto. Wie hoch war der Bruttokatalogverkaufspreis?",
+    "a": "Richtig: 25'000",
+    "why": "Nettoerlös + Versandkosten = 19'600 (NBVP). NBVP ÷ 0.98 = 20'000. NKVP ÷ 0.80 = 25'000.",
+    "mc": {
+     "o": [
+      "25'000",
+      "24'500",
+      "19'600",
+      "25'128.21"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Versandkosten müssen zuerst addiert werden.",
+      "Das ist der Nettobarverkaufspreis. Rabatt und Skonto fehlen noch.",
+      "Rabatt und Skonto dürfen nicht addiert (22 %) werden. Sie wirken nacheinander."
+     ]
+    },
+    "n": 157
+   }
+  ],
+  "id": "f15"
+ },
+ {
+  "title": "Komplexe Fälle: Bruttogewinn",
+  "lz": "Kapitel 9 · Komplexe Fälle (mehrstufig)",
+  "qs": [
+   {
+    "q": "Komplex · Bruttogewinn: Anfangsbestand Waren 42'000, Wareneinkäufe (Einstandswert) 118'000, Schlussbestand Waren 38'000. Der Nettoerlös aus Warenverkäufen beträgt 236'000. Wie hoch ist der Bruttogewinn?",
+    "a": "Richtig: 114'000",
+    "why": "Einstandswert verkaufte Waren = 42'000 + 118'000 − 38'000 = 122'000\nBruttogewinn = 236'000 − 122'000 = 114'000",
+    "mc": {
+     "o": [
+      "114'000",
+      "118'000",
+      "38'000",
+      "122'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Warenbestand wurde nicht berücksichtigt. Der Einstandswert der verkauften Waren ist AB + Einkäufe − SB.",
+      "Der Schlussbestand wird subtrahiert, nicht addiert.",
+      "Das ist der Einstandswert der verkauften Waren, nicht der Bruttogewinn."
+     ]
+    },
+    "n": 158
+   },
+   {
+    "q": "Komplex · Bruttogewinn: Anfangsbestand Waren 15'500, Wareneinkäufe (Einstandswert) 64'200, Schlussbestand Waren 18'900. Der Nettoerlös aus Warenverkäufen beträgt 98'000. Wie hoch ist der Bruttogewinn?",
+    "a": "Einstandswert verkaufte Waren = 15'500 + 64'200 − 18'900 = 60'800\nBruttogewinn = 98'000 − 60'800 = 37'200",
+    "why": "Bruttogewinn = Nettoerlös − Einstandswert der verkauften Waren.",
+    "n": 159
+   },
+   {
+    "q": "Komplex · Bruttogewinn: Anfangsbestand Waren 90'000, Wareneinkäufe (Einstandswert) 310'000, Schlussbestand Waren 85'000. Der Nettoerlös aus Warenverkäufen beträgt 520'000. Wie hoch ist der Bruttogewinn?",
+    "a": "Richtig: 205'000",
+    "why": "Einstandswert verkaufte Waren = 90'000 + 310'000 − 85'000 = 315'000\nBruttogewinn = 520'000 − 315'000 = 205'000",
+    "mc": {
+     "o": [
+      "205'000",
+      "210'000",
+      "35'000",
+      "315'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Warenbestand wurde nicht berücksichtigt. Der Einstandswert der verkauften Waren ist AB + Einkäufe − SB.",
+      "Der Schlussbestand wird subtrahiert, nicht addiert.",
+      "Das ist der Einstandswert der verkauften Waren, nicht der Bruttogewinn."
+     ]
+    },
+    "n": 160
+   },
+   {
+    "q": "Komplex · Bruttogewinn: Anfangsbestand Waren 7'800, Wareneinkäufe (Einstandswert) 41'600, Schlussbestand Waren 9'400. Der Nettoerlös aus Warenverkäufen beträgt 63'500. Wie hoch ist der Bruttogewinn?",
+    "a": "Einstandswert verkaufte Waren = 7'800 + 41'600 − 9'400 = 40'000\nBruttogewinn = 63'500 − 40'000 = 23'500",
+    "why": "Bruttogewinn = Nettoerlös − Einstandswert der verkauften Waren.",
+    "n": 161
+   },
+   {
+    "q": "Komplex · Bruttogewinn aus Kontenstand: Der Saldo Warenaufwand vor Bestandesänderung beträgt 187'000, der Warenvorrat (Anfangsbestand) 31'000, der Schlussbestand lt. Inventur 24'500. Die Warenerlöse (netto) betragen 301'000. Wie lautet der Buchungssatz für die Bestandesänderung und wie hoch ist der Bruttogewinn?",
+    "a": "Richtig: Warenaufwand / Warenvorrat 6'500; Bruttogewinn 107'500",
+    "why": "Bestandesabnahme = 31'000 − 24'500 = 6'500 → Warenaufwand / Warenvorrat. Warenaufwand neu = 187'000 + 6'500 = 193'500. Bruttogewinn = 301'000 − 193'500 = 107'500.",
+    "mc": {
+     "o": [
+      "Warenaufwand / Warenvorrat 6'500; Bruttogewinn 107'500",
+      "Warenvorrat / Warenaufwand 6'500; Bruttogewinn 107'500",
+      "Warenaufwand / Warenvorrat 6'500; Bruttogewinn 114'000",
+      "Warenaufwand / Warenvorrat 24'500; Bruttogewinn 107'500"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Bestand hat abgenommen. Dann steigt der Warenaufwand (Soll).",
+      "Der Bruttogewinn muss mit dem Warenaufwand nach der Bestandesänderung berechnet werden.",
+      "Gebucht wird nur die Differenz zwischen Anfangs- und Schlussbestand."
+     ]
+    },
+    "n": 162
+   },
+   {
+    "q": "Komplex · Bruttogewinn einer Lieferung: Eine Ware wird zum Bruttokatalogpreis von 40'000 (25 % Rabatt, 2 % Skonto, 600 Bezugskosten) eingekauft und zum Bruttokatalogverkaufspreis von 78'000 (10 % Rabatt, 2 % Skonto, 800 Versandkosten) vollständig verkauft. Wie hoch ist der Bruttogewinn?",
+    "a": "Einstandspreis:\nBruttokatalogeinkaufspreis 40'000\n− Rabatt 25 %: 10'000\n= Nettokatalogeinkaufspreis 30'000\n− Skonto: 600\n= Nettobareinkaufspreis 29'400\n+ Bezugskosten 600\n= Einstandspreis 30'000\n\nNettoerlös:\nBruttokatalogverkaufspreis 78'000\n− Rabatt 10 %: 7'800\n= Nettokatalogverkaufspreis 70'200\n− Skonto: 1'404\n= Nettobarverkaufspreis 68'796\n− Versandkosten 800\n= Nettoerlös 67'996\n\nBruttogewinn = 67'996 − 30'000 = 37'996",
+    "why": "Zuerst Einstandspreis und Nettoerlös getrennt berechnen, dann die Differenz bilden.",
+    "n": 163
+   }
+  ],
+  "id": "f16"
+ },
+ {
+  "title": "Komplexe Fälle: Bruttogewinnquote (BGQ)",
+  "lz": "Kapitel 9 · Komplexe Fälle (mehrstufig)",
+  "qs": [
+   {
+    "q": "Komplex · BGQ: Der Nettoerlös beträgt 236'000, der Einstandswert der verkauften Waren 150'000. Wie hoch ist die Bruttogewinnquote?",
+    "a": "Richtig: 36.4 %",
+    "why": "Bruttogewinn = 236'000 − 150'000 = 86'000\nBGQ = 86'000 ÷ 236'000 × 100 = 36.4 %",
+    "mc": {
+     "o": [
+      "36.4 %",
+      "57.3 %",
+      "63.6 %",
+      "18.2 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist der Bruttogewinnzuschlag (BGZ). Die BGQ bezieht sich auf den Nettoerlös.",
+      "Das ist der Anteil des Einstandswerts am Erlös, nicht der Gewinn.",
+      "Falsch gerechnet. BGQ = Bruttogewinn ÷ Nettoerlös × 100."
+     ]
+    },
+    "n": 164
+   },
+   {
+    "q": "Komplex · BGQ: Der Nettoerlös beträgt 98'000, der Einstandswert der verkauften Waren 61'250. Wie hoch ist die Bruttogewinnquote?",
+    "a": "Bruttogewinn = 98'000 − 61'250 = 36'750\nBGQ = 36'750 ÷ 98'000 × 100 = 37.5 %",
+    "why": "Die BGQ hat den Nettoerlös im Nenner und ist immer kleiner als 100 %.",
+    "n": 165
+   },
+   {
+    "q": "Komplex · BGQ: Der Nettoerlös beträgt 520'000, der Einstandswert der verkauften Waren 390'000. Wie hoch ist die Bruttogewinnquote?",
+    "a": "Richtig: 25.0 %",
+    "why": "Bruttogewinn = 520'000 − 390'000 = 130'000\nBGQ = 130'000 ÷ 520'000 × 100 = 25.0 %",
+    "mc": {
+     "o": [
+      "25.0 %",
+      "33.3 %",
+      "75.0 %",
+      "12.5 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist der Bruttogewinnzuschlag (BGZ). Die BGQ bezieht sich auf den Nettoerlös.",
+      "Das ist der Anteil des Einstandswerts am Erlös, nicht der Gewinn.",
+      "Falsch gerechnet. BGQ = Bruttogewinn ÷ Nettoerlös × 100."
+     ]
+    },
+    "n": 166
+   },
+   {
+    "q": "Komplex · BGQ: Der Nettoerlös beträgt 63'500, der Einstandswert der verkauften Waren 40'640. Wie hoch ist die Bruttogewinnquote?",
+    "a": "Bruttogewinn = 63'500 − 40'640 = 22'860\nBGQ = 22'860 ÷ 63'500 × 100 = 36.0 %",
+    "why": "Die BGQ hat den Nettoerlös im Nenner und ist immer kleiner als 100 %.",
+    "n": 167
+   },
+   {
+    "q": "Komplex · BGQ: Der Nettoerlös beträgt 184'000, der Einstandswert der verkauften Waren 115'000. Wie hoch ist die Bruttogewinnquote?",
+    "a": "Richtig: 37.5 %",
+    "why": "Bruttogewinn = 184'000 − 115'000 = 69'000\nBGQ = 69'000 ÷ 184'000 × 100 = 37.5 %",
+    "mc": {
+     "o": [
+      "37.5 %",
+      "60.0 %",
+      "62.5 %",
+      "18.8 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist der Bruttogewinnzuschlag (BGZ). Die BGQ bezieht sich auf den Nettoerlös.",
+      "Das ist der Anteil des Einstandswerts am Erlös, nicht der Gewinn.",
+      "Falsch gerechnet. BGQ = Bruttogewinn ÷ Nettoerlös × 100."
+     ]
+    },
+    "n": 168
+   },
+   {
+    "q": "Komplex · BGQ: Der Nettoerlös beträgt 312'000, der Einstandswert der verkauften Waren 249'600. Wie hoch ist die Bruttogewinnquote?",
+    "a": "Bruttogewinn = 312'000 − 249'600 = 62'400\nBGQ = 62'400 ÷ 312'000 × 100 = 20.0 %",
+    "why": "Die BGQ hat den Nettoerlös im Nenner und ist immer kleiner als 100 %.",
+    "n": 169
+   },
+   {
+    "q": "Komplex · BGQ rückwärts: Die BGQ beträgt 25 %. Der Einstandswert der verkauften Waren ist 90'000. Wie hoch ist der Nettoerlös?",
+    "a": "Richtig: 120'000",
+    "why": "Einstandswert = 100 % − 25 % = 75 % des Nettoerlöses. Nettoerlös = 90'000 ÷ 0.75 = 120'000.",
+    "mc": {
+     "o": [
+      "120'000",
+      "112'500",
+      "360'000",
+      "67'500"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das wäre mit einem Zuschlag von 25 % (BGZ) gerechnet. Bei der BGQ gilt: Einstandswert = 75 % des Nettoerlöses.",
+      "25 % ist der Gewinnanteil, nicht der Einstandsanteil.",
+      "Der Einstandswert ist 75 % des Erlöses, nicht umgekehrt."
+     ]
+    },
+    "n": 170
+   },
+   {
+    "q": "Komplex · BGQ aus Kalkulation: Einkauf zum Bruttokatalogpreis 32'000 (20 % Rabatt, 2 % Skonto, 560 Bezugskosten). Verkauf zum Bruttokatalogverkaufspreis 52'000 (10 % Rabatt, 2 % Skonto, 640 Versandkosten). Berechne die BGQ.",
+    "a": "Einstandspreis:\nBruttokatalogeinkaufspreis 32'000\n− Rabatt 20 %: 6'400\n= Nettokatalogeinkaufspreis 25'600\n− Skonto: 512\n= Nettobareinkaufspreis 25'088\n+ Bezugskosten 560\n= Einstandspreis 25'648\n\nNettoerlös:\nBruttokatalogverkaufspreis 52'000\n− Rabatt 10 %: 5'200\n= Nettokatalogverkaufspreis 46'800\n− Skonto: 936\n= Nettobarverkaufspreis 45'864\n− Versandkosten 640\n= Nettoerlös 45'224\n\nBruttogewinn = 45'224 − 25'648 = 19'576\nBGQ = 19'576 ÷ 45'224 × 100 = 43.3 %",
+    "n": 171
+   }
+  ],
+  "id": "f17"
+ },
+ {
+  "title": "Komplexe Fälle: Bruttogewinnzuschlag (BGZ)",
+  "lz": "Kapitel 9 · Komplexe Fälle (mehrstufig)",
+  "qs": [
+   {
+    "q": "Komplex · BGZ: Der Nettoerlös beträgt 236'000, der Einstandswert der verkauften Waren 150'000. Wie hoch ist der Bruttogewinnzuschlag?",
+    "a": "Richtig: 57.3 %",
+    "why": "Bruttogewinn = 236'000 − 150'000 = 86'000\nBGZ = 86'000 ÷ 150'000 × 100 = 57.3 %",
+    "mc": {
+     "o": [
+      "57.3 %",
+      "36.4 %",
+      "157.3 %",
+      "28.7 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist die Bruttogewinnquote (BGQ). Der BGZ bezieht sich auf den Einstandswert.",
+      "Das ist der Erlös im Verhältnis zum Einstand (inkl. 100 %), nicht der Zuschlag.",
+      "Falsch gerechnet. BGZ = Bruttogewinn ÷ Einstandswert × 100."
+     ]
+    },
+    "n": 172
+   },
+   {
+    "q": "Komplex · BGZ: Der Nettoerlös beträgt 98'000, der Einstandswert der verkauften Waren 61'250. Wie hoch ist der Bruttogewinnzuschlag?",
+    "a": "Bruttogewinn = 98'000 − 61'250 = 36'750\nBGZ = 36'750 ÷ 61'250 × 100 = 60.0 %",
+    "why": "Der BGZ hat den Einstandswert im Nenner und kann über 100 % liegen.",
+    "n": 173
+   },
+   {
+    "q": "Komplex · BGZ: Der Nettoerlös beträgt 520'000, der Einstandswert der verkauften Waren 390'000. Wie hoch ist der Bruttogewinnzuschlag?",
+    "a": "Richtig: 33.3 %",
+    "why": "Bruttogewinn = 520'000 − 390'000 = 130'000\nBGZ = 130'000 ÷ 390'000 × 100 = 33.3 %",
+    "mc": {
+     "o": [
+      "33.3 %",
+      "25.0 %",
+      "133.3 %",
+      "16.7 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist die Bruttogewinnquote (BGQ). Der BGZ bezieht sich auf den Einstandswert.",
+      "Das ist der Erlös im Verhältnis zum Einstand (inkl. 100 %), nicht der Zuschlag.",
+      "Falsch gerechnet. BGZ = Bruttogewinn ÷ Einstandswert × 100."
+     ]
+    },
+    "n": 174
+   },
+   {
+    "q": "Komplex · BGZ: Der Nettoerlös beträgt 63'500, der Einstandswert der verkauften Waren 40'640. Wie hoch ist der Bruttogewinnzuschlag?",
+    "a": "Bruttogewinn = 63'500 − 40'640 = 22'860\nBGZ = 22'860 ÷ 40'640 × 100 = 56.3 %",
+    "why": "Der BGZ hat den Einstandswert im Nenner und kann über 100 % liegen.",
+    "n": 175
+   },
+   {
+    "q": "Komplex · BGZ: Der Nettoerlös beträgt 184'000, der Einstandswert der verkauften Waren 115'000. Wie hoch ist der Bruttogewinnzuschlag?",
+    "a": "Richtig: 60.0 %",
+    "why": "Bruttogewinn = 184'000 − 115'000 = 69'000\nBGZ = 69'000 ÷ 115'000 × 100 = 60.0 %",
+    "mc": {
+     "o": [
+      "60.0 %",
+      "37.5 %",
+      "160.0 %",
+      "30.0 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Das ist die Bruttogewinnquote (BGQ). Der BGZ bezieht sich auf den Einstandswert.",
+      "Das ist der Erlös im Verhältnis zum Einstand (inkl. 100 %), nicht der Zuschlag.",
+      "Falsch gerechnet. BGZ = Bruttogewinn ÷ Einstandswert × 100."
+     ]
+    },
+    "n": 176
+   },
+   {
+    "q": "Komplex · BGZ: Der Nettoerlös beträgt 312'000, der Einstandswert der verkauften Waren 249'600. Wie hoch ist der Bruttogewinnzuschlag?",
+    "a": "Bruttogewinn = 312'000 − 249'600 = 62'400\nBGZ = 62'400 ÷ 249'600 × 100 = 25.0 %",
+    "why": "Der BGZ hat den Einstandswert im Nenner und kann über 100 % liegen.",
+    "n": 177
+   },
+   {
+    "q": "Komplex · BGZ rückwärts: Der BGZ beträgt 40 %. Der Einstandswert der verkauften Waren ist 85'000. Wie hoch sind Bruttogewinn und Nettoerlös?",
+    "a": "Richtig: Bruttogewinn 34'000; Nettoerlös 119'000",
+    "why": "Bruttogewinn = 85'000 × 40 % = 34'000. Nettoerlös = 85'000 + 34'000 = 119'000.",
+    "mc": {
+     "o": [
+      "Bruttogewinn 34'000; Nettoerlös 119'000",
+      "Bruttogewinn 34'000; Nettoerlös 85'000",
+      "Bruttogewinn 56'667; Nettoerlös 141'667",
+      "Bruttogewinn 40'000; Nettoerlös 125'000"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Der Nettoerlös ist Einstandswert plus Bruttogewinn.",
+      "Der BGZ wird vom Einstandswert gerechnet, nicht vom Erlös.",
+      "40 % ist ein Prozentsatz, kein Betrag. Bruttogewinn = 85'000 × 40 %."
+     ]
+    },
+    "n": 178
+   },
+   {
+    "q": "Komplex · Umrechnung: Der BGZ beträgt 40 %. Wie hoch ist die BGQ?",
+    "a": "Richtig: 28.6 %",
+    "why": "Einstandswert = 100, Bruttogewinn = 40, Nettoerlös = 140. BGQ = 40 ÷ 140 = 28.6 %.",
+    "mc": {
+     "o": [
+      "28.6 %",
+      "40 %",
+      "60 %",
+      "28.0 %"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "BGZ und BGQ sind nicht gleich. Die Basis ist verschieden (Einstand bzw. Erlös).",
+      "Falsch. 100 % − 40 % gilt nicht, die Basis ist verschieden.",
+      "Falsch gerechnet. BGQ = BGZ ÷ (100 % + BGZ)."
+     ]
+    },
+    "n": 179
+   },
+   {
+    "q": "Komplex · BGZ aus Kalkulation: Einkauf zum Bruttokatalogpreis 48'000 (25 % Rabatt, 2 % Skonto, 720 Bezugskosten). Verkauf zum Bruttokatalogverkaufspreis 70'000 (10 % Rabatt, 3 % Skonto, 900 Versandkosten). Berechne den BGZ.",
+    "a": "Einstandspreis:\nBruttokatalogeinkaufspreis 48'000\n− Rabatt 25 %: 12'000\n= Nettokatalogeinkaufspreis 36'000\n− Skonto: 720\n= Nettobareinkaufspreis 35'280\n+ Bezugskosten 720\n= Einstandspreis 36'000\n\nNettoerlös:\nBruttokatalogverkaufspreis 70'000\n− Rabatt 10 %: 7'000\n= Nettokatalogverkaufspreis 63'000\n− Skonto: 1'890\n= Nettobarverkaufspreis 61'110\n− Versandkosten 900\n= Nettoerlös 60'210\n\nBruttogewinn = 60'210 − 36'000 = 24'210\nBGZ = 24'210 ÷ 36'000 × 100 = 67.3 %",
+    "n": 180
+   }
+  ],
+  "id": "f18"
+ },
+ {
+  "title": "Komplexe Fälle: Alles kombiniert (Einstandspreis bis Reingewinn)",
+  "lz": "Kapitel 9 · Komplexe Fälle (mehrstufig)",
+  "qs": [
+   {
+    "q": "Komplex · Gesamtfall 1: Die Papeterie kauft Waren zum Bruttokatalogpreis 36'000 (25 % Rabatt, 2 % Skonto, 540 Bezugskosten) und verkauft sie vollständig zum Bruttokatalogverkaufspreis 60'000 (10 % Rabatt, 2 % Skonto, 720 Versandkosten). Übriger Aufwand 6'200, übriger Ertrag 1'100. Berechne: a) Einstandspreis, b) Nettoerlös, c) Bruttogewinn, d) BGZ, e) BGQ, f) Reingewinn.",
+    "a": "a) Einstandspreis:\nBruttokatalogeinkaufspreis 36'000\n− Rabatt 25 %: 9'000\n= Nettokatalogeinkaufspreis 27'000\n− Skonto: 540\n= Nettobareinkaufspreis 26'460\n+ Bezugskosten 540\n= Einstandspreis 27'000\n\nb) Nettoerlös:\nBruttokatalogverkaufspreis 60'000\n− Rabatt 10 %: 6'000\n= Nettokatalogverkaufspreis 54'000\n− Skonto: 1'080\n= Nettobarverkaufspreis 52'920\n− Versandkosten 720\n= Nettoerlös 52'200\n\nc) Bruttogewinn = 52'200 − 27'000 = 25'200\nd) BGZ = 25'200 ÷ 27'000 × 100 = 93.3 %\ne) BGQ = 25'200 ÷ 52'200 × 100 = 48.3 %\nf) Reingewinn = 25'200 − 6'200 + 1'100 = 20'100",
+    "why": "Immer in dieser Reihenfolge: EST, NE, BG, BGZ/BGQ, dann Reingewinn = BG − übriger Aufwand + übriger Ertrag.",
+    "n": 181
+   },
+   {
+    "q": "Komplex · Gesamtfall 2: Die Papeterie kauft Waren zum Bruttokatalogpreis 22'400 (20 % Rabatt, 3 % Skonto, 380 Bezugskosten) und verkauft sie vollständig zum Bruttokatalogverkaufspreis 38'000 (5 % Rabatt, 2 % Skonto, 410 Versandkosten). Übriger Aufwand 3'800, übriger Ertrag 600. Berechne: a) Einstandspreis, b) Nettoerlös, c) Bruttogewinn, d) BGZ, e) BGQ, f) Reingewinn.",
+    "a": "a) Einstandspreis:\nBruttokatalogeinkaufspreis 22'400\n− Rabatt 20 %: 4'480\n= Nettokatalogeinkaufspreis 17'920\n− Skonto: 537.60\n= Nettobareinkaufspreis 17'382.40\n+ Bezugskosten 380\n= Einstandspreis 17'762.40\n\nb) Nettoerlös:\nBruttokatalogverkaufspreis 38'000\n− Rabatt 5 %: 1'900\n= Nettokatalogverkaufspreis 36'100\n− Skonto: 722\n= Nettobarverkaufspreis 35'378\n− Versandkosten 410\n= Nettoerlös 34'968\n\nc) Bruttogewinn = 34'968 − 17'762.40 = 17'205.60\nd) BGZ = 17'205.60 ÷ 17'762.40 × 100 = 96.9 %\ne) BGQ = 17'205.60 ÷ 34'968 × 100 = 49.2 %\nf) Reingewinn = 17'205.60 − 3'800 + 600 = 14'005.60",
+    "why": "Immer in dieser Reihenfolge: EST, NE, BG, BGZ/BGQ, dann Reingewinn = BG − übriger Aufwand + übriger Ertrag.",
+    "n": 182
+   },
+   {
+    "q": "Komplex · Gesamtfall 3: Die Papeterie kauft Waren zum Bruttokatalogpreis 58'000 (30 % Rabatt, 2 % Skonto, 1'150 Bezugskosten) und verkauft sie vollständig zum Bruttokatalogverkaufspreis 96'000 (15 % Rabatt, 3 % Skonto, 1'300 Versandkosten). Übriger Aufwand 9'400, übriger Ertrag 2'250. Berechne: a) Einstandspreis, b) Nettoerlös, c) Bruttogewinn, d) BGZ, e) BGQ, f) Reingewinn.",
+    "a": "a) Einstandspreis:\nBruttokatalogeinkaufspreis 58'000\n− Rabatt 30 %: 17'400\n= Nettokatalogeinkaufspreis 40'600\n− Skonto: 812\n= Nettobareinkaufspreis 39'788\n+ Bezugskosten 1'150\n= Einstandspreis 40'938\n\nb) Nettoerlös:\nBruttokatalogverkaufspreis 96'000\n− Rabatt 15 %: 14'400\n= Nettokatalogverkaufspreis 81'600\n− Skonto: 2'448\n= Nettobarverkaufspreis 79'152\n− Versandkosten 1'300\n= Nettoerlös 77'852\n\nc) Bruttogewinn = 77'852 − 40'938 = 36'914\nd) BGZ = 36'914 ÷ 40'938 × 100 = 90.2 %\ne) BGQ = 36'914 ÷ 77'852 × 100 = 47.4 %\nf) Reingewinn = 36'914 − 9'400 + 2'250 = 29'764",
+    "why": "Immer in dieser Reihenfolge: EST, NE, BG, BGZ/BGQ, dann Reingewinn = BG − übriger Aufwand + übriger Ertrag.",
+    "n": 183
+   },
+   {
+    "q": "Komplex · Buchungssätze zum Einkauf: Die Papeterie kauft Waren zum Bruttokatalogpreis 36'000 mit 25 % Rabatt auf der Rechnung. Die Fracht von 540 wird bar bezahlt. Später zahlt sie die Rechnung per Bank unter Abzug von 2 % Skonto. Nennen Sie alle Buchungssätze.",
+    "a": "Warenaufwand / VLL 27'000\nWarenaufwand / Kasse 540\nVLL / Bank 26'460\nVLL / Warenaufwand 540",
+    "why": "Rabatt auf der Rechnung: nur der Nettobetrag 27'000 wird gebucht. Skonto = 27'000 × 2 % = 540.",
+    "n": 184
+   },
+   {
+    "q": "Komplex · Buchungssätze zum Verkauf: Die Papeterie verkauft Waren zum Bruttokatalogverkaufspreis 60'000 mit 10 % Rabatt auf der Rechnung. Die Versandkosten von 720 bezahlt sie vom Postkonto. Der Kunde überweist später auf das Bankkonto unter Abzug von 2 % Skonto. Nennen Sie alle Buchungssätze.",
+    "a": "FLL / Warenerlöse 54'000\nWarenerlöse / Post 720\nBank / FLL 52'920\nWarenerlöse / FLL 1'080",
+    "why": "Nettorechnung = 54'000. Skonto = 54'000 × 2 % = 1'080. Versandkosten und Skonto mindern die Warenerlöse.",
+    "n": 185
+   }
+  ],
+  "id": "f19"
+ },
+ {
+  "title": "Komplexe Fälle: Warenkonten abschliessen und Kennzahlen (Typ A 9.17 / A 9.18)",
+  "lz": "Kapitel 9 · Typ «Tragen Sie die Beträge in die Konten Warenvorrat, Warenaufwand und Warenerlöse ein und schliessen Sie ab»",
+  "qs": [
+   {
+    "q": "Komplex · Aufgabe 1: Die Papeterie Seeblick AG hat folgende Beträge (Kurzzahlen). Tragen Sie sie gedanklich in die Konten Warenvorrat, Warenaufwand und Warenerlöse ein und schliessen Sie ab.\n\nAnfangsbestand Waren: 311\nBezugskosten: 33\nEinfuhrzölle: 47\nRabatte von Lieferanten: 14\nRücksendungen an Lieferanten: 28\nSkontoabzüge bei Lieferantenrechnungen: 11\nSchlussbestand Waren: 323\nWareneinkäufe gegen bar: 380\nWareneinkäufe auf Kredit: 245\nWarenverkäufe gegen bar: 640\nWarenverkäufe auf Kredit: 470\nRücksendungen von Kunden: 16\nSkontoabzüge von Kunden: 22\n\nBerechnen Sie: a) Einstandspreis der eingekauften Waren, b) Einstandspreis der verkauften Waren, c) Nettoerlös, d) Bruttogewinn, e) Bruttogewinnquote (BGQ) in %.",
+    "a": "Bestandesänderung: Bestandeszunahme 12 → Warenvorrat / Warenaufwand 12\na) Einstandspreis der eingekauften Waren = 380 + 245 + 33 + 47 − 14 − 28 − 11 = 652\nb) Einstandspreis der verkauften Waren = 311 + 652 − 323 = 640\nc) Nettoerlös = 640 + 470 − 16 − 22 = 1'072\nd) Bruttogewinn = 1'072 − 640 = 432\ne) BGQ = 432 ÷ 1'072 × 100 = 40.30 %",
+    "why": "Einstandspreis eingekaufte Waren = Wareneinkäufe + Bezugskosten + Zölle − Aufwandsminderungen (Rabatte, Rücksendungen, Skonti). Verkaufte Waren = AB + eingekaufte − SB.",
+    "n": 186
+   },
+   {
+    "q": "Komplex · Aufgabe 2: Die Papeterie Seeblick AG hat folgende Beträge (Kurzzahlen). Tragen Sie sie gedanklich in die Konten Warenvorrat, Warenaufwand und Warenerlöse ein und schliessen Sie ab.\n\nAnfangsbestand Waren: 339\nBezugskosten: 38\nEinfuhrzölle: 25\nRabatte von Lieferanten: 19\nQualitätsrabatte von Lieferanten: 31\nRücksendungen an Lieferanten: 35\nSkontoabzüge bei Lieferantenrechnungen: 22\nSchlussbestand Waren: 287\nWareneinkäufe gegen bar: 285\nWareneinkäufe auf Kredit: 210\nWarenverkäufe gegen bar: 560\nWarenverkäufe auf Kredit: 310\nRücksendungen von Kunden: 31\nSkontoabzüge von Kunden: 24\n\nBerechnen Sie: a) Einstandspreis der eingekauften Waren, b) Einstandspreis der verkauften Waren, c) Aufwandsminderungen, d) Bruttogewinn, e) Bruttogewinnzuschlag (BGZ) in %.\n\nWelche Werte sind richtig (a, b, d)?",
+    "a": "Richtig: a) 451; b) 503; d) 312",
+    "why": "Bestandesänderung: Bestandesabnahme 52 → Warenaufwand / Warenvorrat 52\na) Einstandspreis der eingekauften Waren = 285 + 210 + 38 + 25 − 19 − 35 − 22 − 31 = 451\nb) Einstandspreis der verkauften Waren = 339 + 451 − 287 = 503\nc) Aufwandsminderungen = 19 + 35 + 22 + 31 = 107\nNettoerlös = 560 + 310 − 31 − 24 = 815\nd) Bruttogewinn = 815 − 503 = 312\ne) BGZ = 312 ÷ 503 × 100 = 62.03 %",
+    "mc": {
+     "o": [
+      "a) 451; b) 503; d) 312",
+      "a) 527; b) 579; d) 236",
+      "a) 451; b) 451; d) 364",
+      "a) 451; b) 1'077; d) -262"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Aufwandsminderungen (Rabatte, Rücksendungen, Skonti) wurden nicht abgezogen.",
+      "Die Bestandesänderung wurde vergessen: verkaufte Waren = AB + eingekaufte Waren − SB.",
+      "Der Schlussbestand wird subtrahiert, nicht addiert."
+     ]
+    },
+    "n": 187
+   },
+   {
+    "q": "Komplex · Aufgabe 3: Die Papeterie Seeblick AG hat folgende Beträge (Kurzzahlen). Tragen Sie sie gedanklich in die Konten Warenvorrat, Warenaufwand und Warenerlöse ein und schliessen Sie ab.\n\nAnfangsbestand Waren: 420\nBezugskosten: 52\nEinfuhrzölle: 31\nRabatte von Lieferanten: 22\nRücksendungen an Lieferanten: 40\nSkontoabzüge bei Lieferantenrechnungen: 18\nSchlussbestand Waren: 395\nWareneinkäufe gegen bar: 430\nWareneinkäufe auf Kredit: 310\nWarenverkäufe gegen bar: 760\nWarenverkäufe auf Kredit: 540\nRücksendungen von Kunden: 45\nSkontoabzüge von Kunden: 27\n\nBerechnen Sie: a) Einstandspreis der eingekauften Waren, b) Einstandspreis der verkauften Waren, c) Nettoerlös, d) Bruttogewinn, e) Bruttogewinnquote (BGQ) in %.",
+    "a": "Bestandesänderung: Bestandesabnahme 25 → Warenaufwand / Warenvorrat 25\na) Einstandspreis der eingekauften Waren = 430 + 310 + 52 + 31 − 22 − 40 − 18 = 743\nb) Einstandspreis der verkauften Waren = 420 + 743 − 395 = 768\nc) Nettoerlös = 760 + 540 − 45 − 27 = 1'228\nd) Bruttogewinn = 1'228 − 768 = 460\ne) BGQ = 460 ÷ 1'228 × 100 = 37.46 %",
+    "why": "Einstandspreis eingekaufte Waren = Wareneinkäufe + Bezugskosten + Zölle − Aufwandsminderungen (Rabatte, Rücksendungen, Skonti). Verkaufte Waren = AB + eingekaufte − SB.",
+    "n": 188
+   },
+   {
+    "q": "Komplex · Aufgabe 4: Die Papeterie Seeblick AG hat folgende Beträge (Kurzzahlen). Tragen Sie sie gedanklich in die Konten Warenvorrat, Warenaufwand und Warenerlöse ein und schliessen Sie ab.\n\nAnfangsbestand Waren: 280\nBezugskosten: 27\nEinfuhrzölle: 60\nRabatte von Lieferanten: 35\nRücksendungen an Lieferanten: 21\nSkontoabzüge bei Lieferantenrechnungen: 14\nSchlussbestand Waren: 340\nWareneinkäufe gegen bar: 330\nWareneinkäufe auf Kredit: 270\nWarenverkäufe gegen bar: 620\nWarenverkäufe auf Kredit: 410\nRücksendungen von Kunden: 38\nSkontoabzüge von Kunden: 19\n\nBerechnen Sie: a) Einstandspreis der eingekauften Waren, b) Einstandspreis der verkauften Waren, c) Nettoerlös, d) Bruttogewinn, e) Bruttogewinnquote (BGQ) in %.\n\nWelche Werte sind richtig (a, b, d)?",
+    "a": "Richtig: a) 617; b) 557; d) 416",
+    "why": "Bestandesänderung: Bestandeszunahme 60 → Warenvorrat / Warenaufwand 60\na) Einstandspreis der eingekauften Waren = 330 + 270 + 27 + 60 − 35 − 21 − 14 = 617\nb) Einstandspreis der verkauften Waren = 280 + 617 − 340 = 557\nc) Nettoerlös = 620 + 410 − 38 − 19 = 973\nd) Bruttogewinn = 973 − 557 = 416\ne) BGQ = 416 ÷ 973 × 100 = 42.75 %",
+    "mc": {
+     "o": [
+      "a) 617; b) 557; d) 416",
+      "a) 687; b) 627; d) 346",
+      "a) 617; b) 617; d) 356",
+      "a) 617; b) 1'237; d) -264"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Aufwandsminderungen (Rabatte, Rücksendungen, Skonti) wurden nicht abgezogen.",
+      "Die Bestandesänderung wurde vergessen: verkaufte Waren = AB + eingekaufte Waren − SB.",
+      "Der Schlussbestand wird subtrahiert, nicht addiert."
+     ]
+    },
+    "n": 189
+   },
+   {
+    "q": "Komplex · Aufgabe 5: Die Papeterie Seeblick AG hat folgende Beträge (Kurzzahlen). Tragen Sie sie gedanklich in die Konten Warenvorrat, Warenaufwand und Warenerlöse ein und schliessen Sie ab.\n\nAnfangsbestand Waren: 510\nBezugskosten: 44\nEinfuhrzölle: 29\nRabatte von Lieferanten: 26\nQualitätsrabatte von Lieferanten: 18\nRücksendungen an Lieferanten: 33\nSkontoabzüge bei Lieferantenrechnungen: 17\nSchlussbestand Waren: 468\nWareneinkäufe gegen bar: 390\nWareneinkäufe auf Kredit: 330\nWarenverkäufe gegen bar: 720\nWarenverkäufe auf Kredit: 560\nRücksendungen von Kunden: 52\nSkontoabzüge von Kunden: 30\n\nBerechnen Sie: a) Einstandspreis der eingekauften Waren, b) Einstandspreis der verkauften Waren, c) Aufwandsminderungen, d) Bruttogewinn, e) Bruttogewinnzuschlag (BGZ) in %.",
+    "a": "Bestandesänderung: Bestandesabnahme 42 → Warenaufwand / Warenvorrat 42\na) Einstandspreis der eingekauften Waren = 390 + 330 + 44 + 29 − 26 − 33 − 17 − 18 = 699\nb) Einstandspreis der verkauften Waren = 510 + 699 − 468 = 741\nc) Aufwandsminderungen = 26 + 33 + 17 + 18 = 94\nNettoerlös = 720 + 560 − 52 − 30 = 1'198\nd) Bruttogewinn = 1'198 − 741 = 457\ne) BGZ = 457 ÷ 741 × 100 = 61.67 %",
+    "why": "Einstandspreis eingekaufte Waren = Wareneinkäufe + Bezugskosten + Zölle − Aufwandsminderungen (Rabatte, Rücksendungen, Skonti). Verkaufte Waren = AB + eingekaufte − SB.",
+    "n": 190
+   },
+   {
+    "q": "Komplex · Aufgabe 6: Die Papeterie Seeblick AG hat folgende Beträge (Kurzzahlen). Tragen Sie sie gedanklich in die Konten Warenvorrat, Warenaufwand und Warenerlöse ein und schliessen Sie ab.\n\nAnfangsbestand Waren: 295\nBezugskosten: 36\nEinfuhrzölle: 19\nRabatte von Lieferanten: 15\nRücksendungen an Lieferanten: 24\nSkontoabzüge bei Lieferantenrechnungen: 11\nSchlussbestand Waren: 330\nWareneinkäufe gegen bar: 300\nWareneinkäufe auf Kredit: 240\nWarenverkäufe gegen bar: 480\nWarenverkäufe auf Kredit: 320\nRücksendungen von Kunden: 29\nSkontoabzüge von Kunden: 16\n\nBerechnen Sie: a) Einstandspreis der eingekauften Waren, b) Einstandspreis der verkauften Waren, c) Aufwandsminderungen, d) Bruttogewinn, e) Bruttogewinnzuschlag (BGZ) in %.\n\nWelche Werte sind richtig (a, b, d)?",
+    "a": "Richtig: a) 545; b) 510; d) 245",
+    "why": "Bestandesänderung: Bestandeszunahme 35 → Warenvorrat / Warenaufwand 35\na) Einstandspreis der eingekauften Waren = 300 + 240 + 36 + 19 − 15 − 24 − 11 = 545\nb) Einstandspreis der verkauften Waren = 295 + 545 − 330 = 510\nc) Aufwandsminderungen = 15 + 24 + 11 = 50\nNettoerlös = 480 + 320 − 29 − 16 = 755\nd) Bruttogewinn = 755 − 510 = 245\ne) BGZ = 245 ÷ 510 × 100 = 48.04 %",
+    "mc": {
+     "o": [
+      "a) 545; b) 510; d) 245",
+      "a) 595; b) 560; d) 195",
+      "a) 545; b) 545; d) 210",
+      "a) 545; b) 1'170; d) -415"
+     ],
+     "c": 0,
+     "f": [
+      null,
+      "Die Aufwandsminderungen (Rabatte, Rücksendungen, Skonti) wurden nicht abgezogen.",
+      "Die Bestandesänderung wurde vergessen: verkaufte Waren = AB + eingekaufte Waren − SB.",
+      "Der Schlussbestand wird subtrahiert, nicht addiert."
+     ]
+    },
+    "n": 191
+   }
+  ],
+  "id": "f20"
+ }
 ];
 var SUBJECTS = [
   { id: "bio", name: "Biologie", hash: "biologie", eyebrow: "Biologie · Ernährung und Verdauung", groups: GROUPS_BIO, key: function (q) { return String(q.n); } },
@@ -3314,7 +4000,7 @@ var DIAG = (function () {
     return svg(700, 165, s);
   };
   var BIO = { g1: "b1", g2: "b2", g3: "b3", g4: "b4", g5: "b5", g6: "b6", g7: "b7", g8: "b8", g9: "b9" };
-  var FIN = { f1: "t", f2: "b", f3: "z", f4: "w", f5: "o", f6: "w:e", f7: "w:v", f8: "k", f9: "v", f10: "h", f11: "g", f12: "j", f13: "b" };
+  var FIN = { f1: "t", f2: "b", f3: "z", f4: "w", f5: "o", f6: "w:e", f7: "w:v", f8: "k", f9: "v", f10: "h", f11: "g", f12: "j", f13: "b", f14: "k", f15: "k", f16: "g", f17: "g", f18: "g", f19: "g", f20: "v" };
   return {
     html: function (q) {
       var m = (q.sj === "fin" ? FIN : BIO)[q.g];
